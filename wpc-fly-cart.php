@@ -3,22 +3,22 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.5.3
+Version: 5.5.4
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
 Domain Path: /languages/
 Requires at least: 4.0
-Tested up to: 6.2
+Tested up to: 6.3
 WC requires at least: 3.0
-WC tested up to: 7.8
+WC tested up to: 7.9
 */
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.3' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.4' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -79,14 +79,14 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					add_filter( 'wpcsm_locations', [ $this, 'wpcsm_locations' ] );
 
 					// ajax
-					add_action( 'wp_ajax_woofc_update_qty', [ $this, 'update_qty' ] );
-					add_action( 'wp_ajax_nopriv_woofc_update_qty', [ $this, 'update_qty' ] );
-					add_action( 'wp_ajax_woofc_remove_item', [ $this, 'remove_item' ] );
-					add_action( 'wp_ajax_nopriv_woofc_remove_item', [ $this, 'remove_item' ] );
-					add_action( 'wp_ajax_woofc_undo_remove', [ $this, 'undo_remove' ] );
-					add_action( 'wp_ajax_nopriv_woofc_undo_remove', [ $this, 'undo_remove' ] );
-					add_action( 'wp_ajax_woofc_empty_cart', [ $this, 'empty_cart' ] );
-					add_action( 'wp_ajax_nopriv_woofc_empty_cart', [ $this, 'empty_cart' ] );
+					add_action( 'wp_ajax_woofc_update_qty', [ $this, 'ajax_update_qty' ] );
+					add_action( 'wp_ajax_nopriv_woofc_update_qty', [ $this, 'ajax_update_qty' ] );
+					add_action( 'wp_ajax_woofc_remove_item', [ $this, 'ajax_remove_item' ] );
+					add_action( 'wp_ajax_nopriv_woofc_remove_item', [ $this, 'ajax_remove_item' ] );
+					add_action( 'wp_ajax_woofc_undo_remove', [ $this, 'ajax_undo_remove' ] );
+					add_action( 'wp_ajax_nopriv_woofc_undo_remove', [ $this, 'ajax_undo_remove' ] );
+					add_action( 'wp_ajax_woofc_empty_cart', [ $this, 'ajax_empty_cart' ] );
+					add_action( 'wp_ajax_nopriv_woofc_empty_cart', [ $this, 'ajax_empty_cart' ] );
 
 					// HPOS compatibility
 					add_action( 'before_woocommerce_init', function () {
@@ -1045,7 +1045,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					<?php
 				}
 
-				function update_qty() {
+				function ajax_update_qty() {
+					check_ajax_referer( 'woofc-security', 'nonce' );
+
 					if ( isset( $_POST['cart_item_key'], $_POST['cart_item_qty'] ) && ! empty( $_POST['cart_item_key'] ) ) {
 						if ( WC()->cart->get_cart_item( sanitize_text_field( $_POST['cart_item_key'] ) ) ) {
 							if ( (float) sanitize_text_field( $_POST['cart_item_qty'] ) > 0 ) {
@@ -1061,7 +1063,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					wp_die();
 				}
 
-				function remove_item() {
+				function ajax_remove_item() {
+					check_ajax_referer( 'woofc-security', 'nonce' );
+
 					if ( isset( $_POST['cart_item_key'] ) ) {
 						WC()->cart->remove_cart_item( sanitize_text_field( $_POST['cart_item_key'] ) );
 						WC_AJAX::get_refreshed_fragments();
@@ -1070,7 +1074,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					wp_die();
 				}
 
-				function undo_remove() {
+				function ajax_undo_remove() {
+					check_ajax_referer( 'woofc-security', 'nonce' );
+
 					if ( isset( $_POST['item_key'] ) ) {
 						if ( WC()->cart->restore_cart_item( sanitize_text_field( $_POST['item_key'] ) ) ) {
 							echo 'true';
@@ -1082,7 +1088,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					wp_die();
 				}
 
-				function empty_cart() {
+				function ajax_empty_cart() {
+					check_ajax_referer( 'woofc-security', 'nonce' );
+
 					WC()->cart->empty_cart();
 					WC_AJAX::get_refreshed_fragments();
 

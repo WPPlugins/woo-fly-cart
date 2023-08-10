@@ -175,7 +175,7 @@
 
   $(document).on('click touch', '.woofc-empty-cart', function() {
     var data = {
-      action: 'woofc_empty_cart', security: woofc_vars.nonce,
+      action: 'woofc_empty_cart', nonce: woofc_vars.nonce,
     };
 
     if (woofc_vars.confirm_empty === 'yes') {
@@ -246,7 +246,7 @@
     var data = {
       action: 'woofc_undo_remove',
       item_key: undo_key,
-      security: woofc_vars.nonce,
+      nonce: woofc_vars.nonce,
     };
 
     $.post(woofc_vars.ajax_url, data, function(response) {
@@ -278,7 +278,7 @@ function woofc_update_qty(cart_item_key, cart_item_qty) {
     action: 'woofc_update_qty',
     cart_item_key: cart_item_key,
     cart_item_qty: cart_item_qty,
-    security: woofc_vars.nonce,
+    nonce: woofc_vars.nonce,
   };
 
   jQuery.post(woofc_vars.ajax_url, data, function(response) {
@@ -298,7 +298,7 @@ function woofc_remove_item($item) {
   var data = {
     action: 'woofc_remove_item',
     cart_item_key: cart_item_key,
-    security: woofc_vars.nonce,
+    nonce: woofc_vars.nonce,
   };
 
   jQuery.post(woofc_vars.ajax_url, data, function(response) {
