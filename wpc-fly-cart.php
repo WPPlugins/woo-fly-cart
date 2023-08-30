@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.5.5
+Version: 5.5.6
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.5' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.6' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -183,16 +183,37 @@ if ( ! function_exists( 'woofc_init' ) ) {
                         }";
 					wp_add_inline_style( 'woofc-frontend', $inline_css );
 
+					$added_to_cart = 'no';
+					$requests      = apply_filters( 'woofc_auto_show_requests', [
+						'add-to-cart',
+						'product_added_to_cart',
+						'added_to_cart',
+						'set_cart',
+						'fill_cart'
+					] );
+
+					if ( is_array( $requests ) && ! empty( $requests ) ) {
+						foreach ( $requests as $request ) {
+							if ( isset( $_REQUEST[ $request ] ) ) {
+								$added_to_cart = 'yes';
+								break;
+							}
+						}
+					}
+
 					// js
 					wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', [
 						'jquery',
 						'wc-cart-fragments'
 					], WOOFC_VERSION, true );
-					wp_localize_script( 'woofc-frontend', 'woofc_vars', [
+					wp_localize_script( 'woofc-frontend', 'woofc_vars', apply_filters( 'woofc_vars', [
 							'ajax_url'              => admin_url( 'admin-ajax.php' ),
 							'nonce'                 => wp_create_nonce( 'woofc-security' ),
 							'scrollbar'             => self::get_setting( 'perfect_scrollbar', 'yes' ),
 							'auto_show'             => self::get_setting( 'auto_show_ajax', 'yes' ),
+							'auto_show_normal'      => self::get_setting( 'auto_show_normal', 'yes' ),
+							'added_to_cart'         => esc_attr( $added_to_cart ),
+							'delay'                 => (int) apply_filters( 'woofc_delay', 300 ),
 							'undo_remove'           => self::get_setting( 'undo_remove', 'yes' ),
 							'confirm_remove'        => self::get_setting( 'confirm_remove', 'no' ),
 							'instant_checkout'      => self::get_setting( 'instant_checkout', 'no' ),
@@ -219,7 +240,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							'cart_url'              => ( ( self::get_setting( 'hide_cart_checkout', 'no' ) === 'yes' ) && ( is_cart() || is_checkout() ) ) ? wc_get_cart_url() : '',
 							'hide_count_empty'      => self::get_setting( 'count_hide_empty', 'no' ),
 							'wc_checkout_js'        => defined( 'WC_PLUGIN_FILE' ) ? plugins_url( 'assets/js/frontend/checkout.js', WC_PLUGIN_FILE ) : '',
-						]
+						] )
 					);
 				}
 
@@ -1549,38 +1570,6 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 					if ( self::get_setting( 'overlay_layer', 'yes' ) === 'yes' ) {
 						echo '<div class="woofc-overlay"></div>';
-					}
-
-					if ( self::get_setting( 'auto_show_normal', 'yes' ) === 'yes' ) {
-						$requests = apply_filters( 'woofc_auto_show_requests', [
-							'add-to-cart',
-							'product_added_to_cart',
-							'added_to_cart',
-							'set_cart',
-							'fill_cart'
-						] );
-
-						if ( is_array( $requests ) && ! empty( $requests ) ) {
-							foreach ( $requests as $request ) {
-								if ( isset( $_REQUEST[ $request ] ) ) {
-									?>
-                                    <script>
-                                      jQuery(document).ready(function() {
-                                        setTimeout(function() {
-                                          if (woofc_vars.instant_checkout === 'yes' &&
-                                              woofc_vars.instant_checkout_open === 'yes') {
-                                            woofc_show_cart('checkout');
-                                          } else {
-                                            woofc_show_cart();
-                                          }
-                                        }, 1000);
-                                      });
-                                    </script>
-									<?php
-									break;
-								}
-							}
-						}
 					}
 				}
 

@@ -8,6 +8,19 @@
     if (woofc_vars.reload == 'yes') {
       woofc_cart_reload();
     }
+
+    // Auto show
+    if ((woofc_vars.auto_show_normal === 'yes') &&
+        (woofc_vars.added_to_cart === 'yes')) {
+      setTimeout(function() {
+        if (woofc_vars.instant_checkout === 'yes' &&
+            woofc_vars.instant_checkout_open === 'yes') {
+          woofc_show_cart('checkout');
+        } else {
+          woofc_show_cart();
+        }
+      }, woofc_vars.delay);
+    }
   });
 
   // Quick view
@@ -24,7 +37,7 @@
         if (woofc_vars.auto_show === 'yes') {
           setTimeout(function() {
             woofc_show_cart();
-          }, 100);
+          }, woofc_vars.delay);
         }
 
         if ($button && $button.closest('.woofc-save-for-later').length) {
