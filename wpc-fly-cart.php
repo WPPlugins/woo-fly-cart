@@ -3,13 +3,13 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.4.4
+Version: 5.4.5
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
 Domain Path: /languages/
 Requires at least: 4.0
-Tested up to: 6.1
+Tested up to: 6.2
 WC requires at least: 3.0
 WC tested up to: 7.5
 */
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.4' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.5' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -1360,10 +1360,28 @@ if ( ! function_exists( 'woofc_init' ) ) {
 									$suggested_product = wc_get_product( $suggested_product_id );
 
 									if ( $suggested_product ) {
+										$suggested_product_link = $suggested_product->is_visible() ? $suggested_product->get_permalink() : '';
+
 										echo '<div class="woofc-suggested-product">';
-										echo '<div class="woofc-suggested-product-image">' . $suggested_product->get_image() . '</div>';
+										echo '<div class="woofc-suggested-product-image">';
+
+										if ( ( $link !== 'no' ) && ! empty( $suggested_product_link ) ) {
+											echo sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $suggested_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $suggested_product_link ), $suggested_product->get_image() );
+										} else {
+											echo $suggested_product->get_image();
+										}
+
+										echo '</div>';
 										echo '<div class="woofc-suggested-product-info">';
-										echo '<div class="woofc-suggested-product-name"><a href="' . esc_url( $suggested_product->get_permalink() ) . '">' . $suggested_product->get_name() . '</a></div>';
+										echo '<div class="woofc-suggested-product-name">';
+
+										if ( ( $link !== 'no' ) && ! empty( $suggested_product_link ) ) {
+											echo sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $suggested_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $suggested_product_link ), $suggested_product->get_name() );
+										} else {
+											echo $suggested_product->get_name();
+										}
+
+										echo '</div>';
 										echo '<div class="woofc-suggested-product-price">' . $suggested_product->get_price_html() . '</div>';
 										echo '<div class="woofc-suggested-product-atc">' . do_shortcode( '[add_to_cart style="" show_price="false" id="' . esc_attr( $suggested_product->get_id() ) . '"]' ) . '</div>';
 										echo '</div>';

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the WPC Fly Cart for WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPC Fly Cart for WooCommerce 5.4.4\n"
+"Project-Id-Version: WPC Fly Cart for WooCommerce 5.4.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-fly-cart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-03-28T14:54:26+00:00\n"
+"POT-Creation-Date: 2023-04-04T14:23:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: woo-fly-cart\n"
@@ -483,7 +483,7 @@ msgstr ""
 #: wpc-fly-cart.php:735
 #: wpc-fly-cart.php:992
 #: wpc-fly-cart.php:994
-#: wpc-fly-cart.php:1382
+#: wpc-fly-cart.php:1400
 msgid "Continue shopping"
 msgstr ""
 
@@ -677,58 +677,58 @@ msgstr ""
 msgid "There are no products in the cart!"
 msgstr ""
 
-#: wpc-fly-cart.php:1538
+#: wpc-fly-cart.php:1556
 msgid "Before cart"
 msgstr ""
 
-#: wpc-fly-cart.php:1539
+#: wpc-fly-cart.php:1557
 msgid "After cart"
 msgstr ""
 
-#: wpc-fly-cart.php:1540
+#: wpc-fly-cart.php:1558
 msgid "Before cart items"
 msgstr ""
 
-#: wpc-fly-cart.php:1541
+#: wpc-fly-cart.php:1559
 msgid "After cart items"
 msgstr ""
 
-#: wpc-fly-cart.php:1542
+#: wpc-fly-cart.php:1560
 msgid "Before cart item"
 msgstr ""
 
-#: wpc-fly-cart.php:1543
+#: wpc-fly-cart.php:1561
 msgid "After cart item"
 msgstr ""
 
-#: wpc-fly-cart.php:1544
+#: wpc-fly-cart.php:1562
 msgid "Before cart item info"
 msgstr ""
 
-#: wpc-fly-cart.php:1545
+#: wpc-fly-cart.php:1563
 msgid "After cart item info"
 msgstr ""
 
-#: wpc-fly-cart.php:1546
+#: wpc-fly-cart.php:1564
 msgid "Before cart item name"
 msgstr ""
 
-#: wpc-fly-cart.php:1547
+#: wpc-fly-cart.php:1565
 msgid "After cart item name"
 msgstr ""
 
-#: wpc-fly-cart.php:1548
+#: wpc-fly-cart.php:1566
 msgid "Before suggested products"
 msgstr ""
 
-#: wpc-fly-cart.php:1549
+#: wpc-fly-cart.php:1567
 msgid "After suggested products"
 msgstr ""
 
-#: wpc-fly-cart.php:1550
+#: wpc-fly-cart.php:1568
 msgid "Before buttons"
 msgstr ""
 
-#: wpc-fly-cart.php:1551
+#: wpc-fly-cart.php:1569
 msgid "After buttons"
 msgstr ""
