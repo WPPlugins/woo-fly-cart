@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.4.9
+Version: 5.5.0
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.9' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.0' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -185,7 +185,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					wp_add_inline_style( 'woofc-frontend', $inline_css );
 
 					// js
-					wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', [ 'jquery', ], WOOFC_VERSION, true );
+					wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', [
+						'jquery',
+						'wc-cart-fragments'
+					], WOOFC_VERSION, true );
 					wp_localize_script( 'woofc-frontend', 'woofc_vars', [
 							'ajax_url'              => admin_url( 'admin-ajax.php' ),
 							'nonce'                 => wp_create_nonce( 'woofc-security' ),
@@ -1053,19 +1056,19 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							}
 						}
 
-						echo json_encode( [ 'action' => 'update_qty' ] );
-
-						wp_die();
+						wp_send_json( [ 'action' => 'update_qty' ] );
 					}
+
+					wp_die();
 				}
 
 				function remove_item() {
 					if ( isset( $_POST['cart_item_key'] ) ) {
 						WC()->cart->remove_cart_item( sanitize_text_field( $_POST['cart_item_key'] ) );
 						WC_AJAX::get_refreshed_fragments();
-
-						wp_die();
 					}
+
+					wp_die();
 				}
 
 				function undo_remove() {
@@ -1075,9 +1078,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						} else {
 							echo 'false';
 						}
-
-						wp_die();
 					}
+
+					wp_die();
 				}
 
 				function empty_cart() {
