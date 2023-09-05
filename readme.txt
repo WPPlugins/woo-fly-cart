@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, fly, cart, mini-cart
 Requires at least: 4.0
 Tested up to: 6.0
-Stable tag: 5.0.4
+Stable tag: 5.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,9 @@ Visit [plugin documentation website](https://wpclever.net?utm_source=doc&utm_med
 5. Now, whenever you add product into the cart, the mini cart will be shown
 
 == Changelog ==
+
+= 5.0.5 =
+* Added: Filter hook 'woofc_above_item_inner' & 'woofc_below_item_inner'
 
 = 5.0.4 =
 * Updated: Optimized the code
