@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.0.8
+Version: 5.0.9
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,12 +11,12 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.0
 WC requires at least: 3.0
-WC tested up to: 6.7
+WC tested up to: 6.8
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.8' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.9' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -251,6 +251,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					register_setting( 'woofc_settings', '_woofc_data' );
 					register_setting( 'woofc_settings', '_woofc_subtotal' );
 					register_setting( 'woofc_settings', '_woofc_coupon' );
+					register_setting( 'woofc_settings', '_woofc_coupon_listing' );
 					register_setting( 'woofc_settings', '_woofc_shipping_cost' );
 					register_setting( 'woofc_settings', '_woofc_shipping_calculator' );
 					register_setting( 'woofc_settings', '_woofc_free_shipping_bar' );
@@ -577,6 +578,22 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     </option>
                                                 </select>
                                                 <span style="color: #c9356e">This feature is available for Premium Version only.</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th><?php esc_html_e( 'Coupon listing', 'woo-fly-cart' ); ?></th>
+                                            <td>
+                                                <select name="_woofc_coupon_listing">
+                                                    <option value="yes" <?php echo esc_attr( get_option( '_woofc_coupon_listing', 'no' ) === 'yes' ? 'selected' : '' ); ?>>
+														<?php esc_html_e( 'Show', 'woo-fly-cart' ); ?>
+                                                    </option>
+                                                    <option value="no" <?php echo esc_attr( get_option( '_woofc_coupon_listing', 'no' ) === 'no' ? 'selected' : '' ); ?>>
+														<?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?>
+                                                    </option>
+                                                </select>
+                                                <span class="description">If you enable this option, please install and activate <a
+                                                            href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-coupon-listing&TB_iframe=true&width=800&height=550' ) ); ?>"
+                                                            class="thickbox" title="Install WPC Coupon Listing">WPC Coupon Listing</a> to make it work.</span>
                                             </td>
                                         </tr>
                                         <tr>
