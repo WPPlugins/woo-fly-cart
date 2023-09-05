@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, fly, cart, mini-cart
 Requires at least: 4.0
 Tested up to: 6.0
-Stable tag: 5.0.0
+Stable tag: 5.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ This strongly responsive **WPC Fly Cart for WooCommerce** plugin empowers your s
 
 = Live demo =
 
-Visit our [live demo](https://demo.wpclever.net/woofc/?utm_source=content&utm_medium=woofc&utm_campaign=wporg "live demo") here to see how this plugin works.
+Visit our [live demo 01](https://demo.wpclever.net/woofc/?utm_source=content&utm_medium=woofc&utm_campaign=wporg "live demo 01") or [live demo 02](https://demo.wpclever.net/wpcplant/?utm_source=content&utm_medium=woofc&utm_campaign=wporg "live demo 02") to see how this plugin works.
 
 = Features =
 
@@ -76,6 +76,9 @@ Visit [plugin documentation website](https://wpclever.net?utm_source=doc&utm_med
 5. Now, whenever you add product into the cart, the mini cart will be shown
 
 == Changelog ==
+
+= 5.0.1 =
+* Fixed: Minor CSS issues
 
 = 5.0.0 =
 * Added: Suggested products

@@ -533,7 +533,7 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     top: 0;
     left: 100%;
     width: 100%;
-    max-width: 380px;
+    max-width: 460px;
     box-sizing: border-box;
     text-align: start;
     -webkit-transform: translate3d(20px, 0, 0);
@@ -562,7 +562,7 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     top: 0;
     left: 0;
     width: 100%;
-    max-width: 380px;
+    max-width: 460px;
     box-sizing: border-box;
     text-align: start;
     -webkit-transform: translate3d(-100%, 0, 0);
@@ -591,7 +591,7 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     top: -100%;
     left: 50%;
     width: 100%;
-    max-width: 380px;
+    max-width: 460px;
     box-sizing: border-box;
     text-align: start;
     -webkit-transform: translate3d(-50%, 0, 0);
@@ -621,7 +621,7 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     bottom: -100%;
     left: 50%;
     width: 100%;
-    max-width: 380px;
+    max-width: 460px;
     box-sizing: border-box;
     text-align: start;
     -webkit-transform: translate3d(-50%, 0, 0);
@@ -652,7 +652,7 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     left: 50%;
     top: 0;
     width: 100%;
-    max-width: 380px;
+    max-width: 460px;
     box-sizing: border-box;
     text-align: start;
     -webkit-transform: translate3d(-50%, 0, 0);
