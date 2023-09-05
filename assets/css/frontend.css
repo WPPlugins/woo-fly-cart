@@ -119,6 +119,43 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     margin-bottom: 10px;
 }
 
+.woofc-save-for-later .woosl-heading {
+    overflow: hidden;
+}
+
+.woofc-save-for-later .woosl-heading span {
+    position: relative;
+}
+
+.woofc-save-for-later .woosl-heading span:before {
+    content: '';
+    width: 1000px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, .5);
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: -10px;
+    transform: translateX(-100%);
+}
+
+.woofc-save-for-later .woosl-heading span:after {
+    content: '';
+    width: 1000px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, .5);
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: auto;
+    right: -10px;
+    transform: translateX(100%);
+}
+
+.woofc-area.woofc-style-02 .woofc-save-for-later .woosl-heading span:before, .woofc-area.woofc-style-02 .woofc-save-for-later .woosl-heading span:after, .woofc-area.woofc-style-04 .woofc-save-for-later .woosl-heading span:before, .woofc-area.woofc-style-04 .woofc-save-for-later .woosl-heading span:after {
+    background-color: rgba(0, 0, 0, .5);
+}
+
 .woofc-area .woofc-save-for-later .woosl-product {
     display: flex !important;
     align-items: center;
@@ -239,6 +276,40 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
 .woofc-area .woofc-cross-sells-heading {
     text-align: center;
     margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.woofc-area .woofc-cross-sells-heading span {
+    position: relative;
+}
+
+.woofc-area .woofc-cross-sells-heading span:before {
+    content: '';
+    width: 1000px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, .5);
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: -10px;
+    transform: translateX(-100%);
+}
+
+.woofc-area .woofc-cross-sells-heading span:after {
+    content: '';
+    width: 1000px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, .5);
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: auto;
+    right: -10px;
+    transform: translateX(100%);
+}
+
+.woofc-area.woofc-style-02 .woofc-cross-sells-heading span:before, .woofc-area.woofc-style-02 .woofc-cross-sells-heading span:after, .woofc-area.woofc-style-04 .woofc-cross-sells-heading span:before, .woofc-area.woofc-style-04 .woofc-cross-sells-heading span:after {
+    background-color: rgba(0, 0, 0, .5);
 }
 
 .woofc-area .woofc-cross-sells .woofc-cross-sells-product {

@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.1.1
+Version: 5.1.2
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 6.9
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.1' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.2' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -162,6 +162,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							'undo_remove'         => get_option( '_woofc_undo_remove', 'yes' ),
 							'confirm_remove'      => get_option( '_woofc_confirm_remove', 'no' ),
 							'instant_checkout'    => get_option( '_woofc_instant_checkout', 'no' ),
+							'confirm_empty'       => get_option( '_woofc_confirm_empty', 'no' ),
+							'confirm_empty_text'  => self::localization( 'empty_confirm', esc_html__( 'Do you want to empty the cart?', 'woo-fly-cart' ) ),
 							'confirm_remove_text' => self::localization( 'remove_confirm', esc_html__( 'Do you want to remove this item?', 'woo-fly-cart' ) ),
 							'undo_remove_text'    => self::localization( 'remove_undo', esc_html__( 'Undo?', 'woo-fly-cart' ) ),
 							'removed_text'        => self::localization( 'removed', esc_html__( '%s was removed.', 'woo-fly-cart' ) ),
@@ -267,6 +269,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					register_setting( 'woofc_settings', '_woofc_suggested' );
 					register_setting( 'woofc_settings', '_woofc_suggested_limit' );
 					register_setting( 'woofc_settings', '_woofc_empty' );
+					register_setting( 'woofc_settings', '_woofc_confirm_empty' );
 					register_setting( 'woofc_settings', '_woofc_share' );
 					register_setting( 'woofc_settings', '_woofc_continue' );
 					register_setting( 'woofc_settings', '_woofc_continue_url' );
@@ -750,6 +753,20 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             </td>
                                         </tr>
                                         <tr>
+                                            <th><?php esc_html_e( 'Confirm empty', 'woo-fly-cart' ); ?></th>
+                                            <td>
+                                                <select name="_woofc_confirm_empty">
+                                                    <option value="yes" <?php echo esc_attr( get_option( '_woofc_confirm_empty', 'no' ) === 'yes' ? 'selected' : '' ); ?>>
+														<?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?>
+                                                    </option>
+                                                    <option value="no" <?php echo esc_attr( get_option( '_woofc_confirm_empty', 'no' ) === 'no' ? 'selected' : '' ); ?>>
+														<?php esc_html_e( 'No', 'woo-fly-cart' ); ?>
+                                                    </option>
+                                                </select>
+                                                <span class="description"><?php esc_html_e( 'Enable/disable confirm before emptying the cart.', 'woo-fly-cart' ); ?></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
                                             <th><?php esc_html_e( 'Share cart', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <select name="_woofc_share">
@@ -1021,6 +1038,15 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             </td>
                                         </tr>
                                         <tr>
+                                            <th><?php esc_html_e( 'Confirm empty', 'woo-fly-cart' ); ?></th>
+                                            <td>
+                                                <input type="text" class="regular-text"
+                                                       name="_woofc_localization[empty_confirm]"
+                                                       value="<?php echo esc_attr( self::localization( 'empty_confirm' ) ); ?>"
+                                                       placeholder="<?php esc_attr_e( 'Do you want to empty the cart?', 'woo-fly-cart' ); ?>"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
                                             <th><?php esc_html_e( 'Share cart', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
@@ -1218,7 +1244,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					$items     = WC()->cart->get_cart();
-					$related   = $cross_sells = $suggested_products = array();
+					$related   = $suggested_products = array();
 					$suggested = get_option( '_woofc_suggested', 'cross_sells' );
 
 					if ( is_array( $items ) && ( count( $items ) > 0 ) ) {
@@ -1314,6 +1340,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						}
 					} else {
 						$cart_html .= '<div class="woofc-no-item">' . self::localization( 'no_products', esc_html__( 'There are no products in the cart!', 'woo-fly-cart' ) ) . '</div>';
+
+						if ( ( get_option( '_woofc_save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {
+							$cart_html .= '<div class="woofc-save-for-later">' . do_shortcode( '[woosl_list context="woofc"]' ) . '</div>';
+						}
 					}
 
 					$cart_html .= apply_filters( 'woofc_below_items_content', '' );
@@ -1386,7 +1416,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							if ( ! empty( $suggested_products ) ) {
 								$cart_html .= apply_filters( 'woofc_above_cross_sells_content', '' );
 								$cart_html .= '<div class="woofc-cross-sells">';
-								$cart_html .= '<div class="woofc-cross-sells-heading">' . self::localization( 'cross_sells', esc_html__( 'You may be interested in&hellip;', 'woo-fly-cart' ) ) . '</div>';
+								$cart_html .= '<div class="woofc-cross-sells-heading"><span>' . self::localization( 'cross_sells', esc_html__( 'You may be interested in&hellip;', 'woo-fly-cart' ) ) . '</span></div>';
 								$cart_html .= '<div class="woofc-cross-sells-products ' . ( count( $suggested_products ) > 1 ? 'woofc-cross-sells-products-slick' : '' ) . '">';
 
 								foreach ( $suggested_products as $suggested_product_id ) {

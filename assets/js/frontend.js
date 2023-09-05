@@ -168,15 +168,27 @@
   });
 
   $(document).on('click touch', '.woofc-empty-cart', function() {
-    woofc_cart_loading();
-
     var data = {
       action: 'woofc_empty_cart', security: woofc_vars.nonce,
     };
 
-    $.post(woofc_vars.ajax_url, data, function(response) {
-      woofc_cart_reload();
-    });
+    if (woofc_vars.confirm_empty === 'yes') {
+      if (confirm(woofc_vars.confirm_empty_text)) {
+        woofc_cart_loading();
+
+        $.post(woofc_vars.ajax_url, data, function(response) {
+          woofc_cart_reload();
+          $(document.body).trigger('woofc_cart_emptied');
+        });
+      }
+    } else {
+      woofc_cart_loading();
+
+      $.post(woofc_vars.ajax_url, data, function(response) {
+        woofc_cart_reload();
+        $(document.body).trigger('woofc_cart_emptied');
+      });
+    }
   });
 
   // Count button
