@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.2.2
+Version: 5.3.0
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,12 +11,12 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.1
 WC requires at least: 3.0
-WC tested up to: 7.1
+WC tested up to: 7.2
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.2.2' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.3.0' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -75,6 +75,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					add_filter( 'wp_nav_menu_items', [ $this, 'nav_menu_items' ], 99, 2 );
 					add_filter( 'woocommerce_add_to_cart_fragments', [ $this, 'cart_fragment' ] );
 					add_filter( 'woocommerce_update_order_review_fragments', [ $this, 'cart_fragment' ] );
+					add_filter( 'wpcsm_locations', [ $this, 'wpcsm_locations' ] );
 
 					// ajax
 					add_action( 'wp_ajax_woofc_update_qty', [ $this, 'update_qty' ] );
@@ -85,6 +86,13 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					add_action( 'wp_ajax_nopriv_woofc_undo_remove', [ $this, 'undo_remove' ] );
 					add_action( 'wp_ajax_woofc_empty_cart', [ $this, 'empty_cart' ] );
 					add_action( 'wp_ajax_nopriv_woofc_empty_cart', [ $this, 'empty_cart' ] );
+
+					// HPOS compatibility
+					add_action( 'before_woocommerce_init', function () {
+						if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+							\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', WOOFC_FILE, true );
+						}
+					} );
 				}
 
 				public static function get_settings() {
@@ -870,6 +878,17 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                 <span class="description"><?php printf( esc_html__( 'The class or id of the custom menu. When clicking on it, the fly cart will show up. Example %s or %s', 'woo-fly-cart' ), '<code>.fly-cart-btn</code>', '<code>#fly-cart-btn</code>' ); ?></span>
                                             </td>
                                         </tr>
+                                        <tr class="heading">
+                                            <th colspan="2"><?php esc_html_e( 'Suggestion', 'woo-fly-cart' ); ?></th>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">
+                                                If you want to insert the message to some places on Fly Cart, please try
+                                                another free plugin from us <a
+                                                        href="https://wordpress.org/plugins/wpc-smart-messages/"
+                                                        target="_blank">WPC Smart Messages for WooCommerce</a>.
+                                            </td>
+                                        </tr>
                                         <tr class="submit">
                                             <th colspan="2">
 												<?php settings_fields( 'woofc_settings' ); ?>
@@ -1161,24 +1180,31 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						}
 					}
 
-					$cart_html = '<div class="woofc-inner woofc-cart-area">';
-					$cart_html .= apply_filters( 'woofc_above_area_content', '' );
-					$cart_html .= '<div class="woofc-area-top"><span>' . self::localization( 'heading', esc_html__( 'Shopping cart', 'woo-fly-cart' ) ) . '</span>';
+					ob_start();
+
+					echo '<div class="woofc-inner woofc-cart-area">';
+
+					do_action( 'woofc_above_area' );
+					echo apply_filters( 'woofc_above_area_content', '' );
+
+					echo '<div class="woofc-area-top"><span>' . self::localization( 'heading', esc_html__( 'Shopping cart', 'woo-fly-cart' ) ) . '</span>';
 
 					if ( self::get_setting( 'close', 'yes' ) === 'yes' ) {
-						$cart_html .= '<div class="woofc-close hint--left" aria-label="' . esc_attr( self::localization( 'close', esc_html__( 'Close', 'woo-fly-cart' ) ) ) . '"><i class="woofc-icon-icon10"></i></div>';
+						echo '<div class="woofc-close hint--left" aria-label="' . esc_attr( self::localization( 'close', esc_html__( 'Close', 'woo-fly-cart' ) ) ) . '"><i class="woofc-icon-icon10"></i></div>';
 					}
 
-					$cart_html .= '</div><!-- woofc-area-top -->';
-					$cart_html .= '<div class="woofc-area-mid woofc-items">';
-					$cart_html .= apply_filters( 'woofc_above_items_content', '' );
+					echo '</div><!-- woofc-area-top -->';
+					echo '<div class="woofc-area-mid woofc-items">';
+
+					do_action( 'woofc_above_items' );
+					echo apply_filters( 'woofc_above_items_content', '' );
 
 					// notices
 					if ( apply_filters( 'woofc_show_notices', true ) ) {
 						$notices = wc_print_notices( true );
 
 						if ( ! empty( $notices ) ) {
-							$cart_html .= '<div class="woofc-notices">' . $notices . '</div>';
+							echo '<div class="woofc-notices">' . $notices . '</div>';
 						}
 					}
 
@@ -1194,12 +1220,15 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$_product      = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
 								$_product_id   = apply_filters( 'woocommerce_cart_item_product_id', $cart_item['product_id'], $cart_item, $cart_item_key );
 								$_product_link = apply_filters( 'woocommerce_cart_item_permalink', $_product->is_visible() ? $_product->get_permalink( $cart_item ) : '', $cart_item, $cart_item_key );
-								$_class        = $remove ? 'woofc-item woofc-item-has-remove' : 'woofc-item';
+								$_item_class   = $remove ? 'woofc-item woofc-item-has-remove' : 'woofc-item';
 
-								$cart_html .= '<div class="' . esc_attr( apply_filters( 'woocommerce_cart_item_class', $_class, $cart_item, $cart_item_key ) ) . '" data-key="' . esc_attr( $cart_item_key ) . '" data-name="' . esc_attr( $_product->get_name() ) . '">';
-								$cart_html .= apply_filters( 'woofc_above_item_inner', '', $cart_item );
-								$cart_html .= '<div class="woofc-item-inner">';
-								$cart_html .= '<div class="woofc-item-thumb">';
+								echo '<div class="' . esc_attr( apply_filters( 'woocommerce_cart_item_class', $_item_class, $cart_item, $cart_item_key ) ) . '" data-key="' . esc_attr( $cart_item_key ) . '" data-name="' . esc_attr( $_product->get_name() ) . '">';
+
+								do_action( 'woofc_above_item', $cart_item );
+								echo apply_filters( 'woofc_above_item_inner', '', $cart_item );
+
+								echo '<div class="woofc-item-inner">';
+								echo '<div class="woofc-item-thumb">';
 
 								if ( ( $link !== 'no' ) && ! empty( $_product_link ) ) {
 									$cart_item_thumbnail = sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_image() );
@@ -1222,13 +1251,15 @@ if ( ! function_exists( 'woofc_init' ) ) {
 									}
 								}
 
-								$cart_html .= apply_filters( 'woocommerce_cart_item_thumbnail', $cart_item_thumbnail, $cart_item, $cart_item_key );
-								$cart_html .= '</div><!-- /.woofc-item-thumb -->';
+								echo apply_filters( 'woocommerce_cart_item_thumbnail', $cart_item_thumbnail, $cart_item, $cart_item_key );
+								echo '</div><!-- /.woofc-item-thumb -->';
 
-								$cart_html .= '<div class="woofc-item-info">';
-								$cart_html .= apply_filters( 'woofc_above_item_info', '', $_product );
+								echo '<div class="woofc-item-info">';
 
-								$cart_html .= '<span class="woofc-item-title">';
+								do_action( 'woofc_above_item_info', $_product, $cart_item );
+								echo apply_filters( 'woofc_above_item_info', '', $_product, $cart_item );
+
+								echo '<span class="woofc-item-title">';
 
 								if ( ( $link !== 'no' ) && ! empty( $_product_link ) ) {
 									$cart_item_name = sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_name() );
@@ -1236,25 +1267,27 @@ if ( ! function_exists( 'woofc_init' ) ) {
 									$cart_item_name = $_product->get_name();
 								}
 
-								$cart_html .= apply_filters( 'woocommerce_cart_item_name', $cart_item_name, $cart_item, $cart_item_key );
-								$cart_html .= '</span><!-- /.woofc-item-title -->';
+								echo apply_filters( 'woocommerce_cart_item_name', $cart_item_name, $cart_item, $cart_item_key );
+								echo '</span><!-- /.woofc-item-title -->';
 
 								if ( self::get_setting( 'data', 'no' ) === 'yes' ) {
-									$cart_html .= apply_filters( 'woofc_cart_item_data', '<span class="woofc-item-data">' . wc_get_formatted_cart_item_data( $cart_item, apply_filters( 'woofc_cart_item_data_flat', true ) ) . '</span>', $cart_item );
+									echo apply_filters( 'woofc_cart_item_data', '<span class="woofc-item-data">' . wc_get_formatted_cart_item_data( $cart_item, apply_filters( 'woofc_cart_item_data_flat', true ) ) . '</span>', $cart_item );
 								}
 
 								if ( self::get_setting( 'price', 'price' ) === 'price' ) {
-									$cart_html .= '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key ) . '</span>';
+									echo '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key ) . '</span>';
 								} elseif ( self::get_setting( 'price', 'price' ) === 'subtotal' ) {
-									$cart_html .= '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ) . '</span>';
+									echo '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ) . '</span>';
 								}
 
 								if ( ( self::get_setting( 'save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {
-									$cart_html .= '<span class="woofc-item-save">' . do_shortcode( '[woosl product_id="' . ( $cart_item['variation_id'] ?: $_product_id ) . '" cart_item_key="' . $cart_item_key . '" context="woofc"]' ) . '</span>';
+									echo '<span class="woofc-item-save">' . do_shortcode( '[woosl product_id="' . ( $cart_item['variation_id'] ?: $_product_id ) . '" cart_item_key="' . $cart_item_key . '" context="woofc"]' ) . '</span>';
 								}
 
-								$cart_html .= apply_filters( 'woofc_below_item_info', '', $_product );
-								$cart_html .= '</div><!-- /.woofc-item-info -->';
+								do_action( 'woofc_below_item_info', $_product, $cart_item );
+								echo apply_filters( 'woofc_below_item_info', '', $_product, $cart_item );
+
+								echo '</div><!-- /.woofc-item-info -->';
 
 								$min_value = apply_filters( 'woocommerce_quantity_input_min', $_product->get_min_purchase_quantity(), $_product );
 								$max_value = apply_filters( 'woocommerce_quantity_input_max', $_product->get_max_purchase_quantity(), $_product );
@@ -1283,80 +1316,91 @@ if ( ! function_exists( 'woofc_init' ) ) {
 									}
 								}
 
-								$cart_html .= '<div class="woofc-item-qty ' . ( $plus_minus ? 'woofc-item-qty-plus-minus' : '' ) . '"><div class="woofc-item-qty-inner">' . apply_filters( 'woocommerce_cart_item_quantity', $cart_item_quantity, $cart_item_key, $cart_item ) . '</div></div><!-- /.woofc-item-qty -->';
+								echo '<div class="woofc-item-qty ' . ( $plus_minus ? 'woofc-item-qty-plus-minus' : '' ) . '"><div class="woofc-item-qty-inner">' . apply_filters( 'woocommerce_cart_item_quantity', $cart_item_quantity, $cart_item_key, $cart_item ) . '</div></div><!-- /.woofc-item-qty -->';
 
 								if ( $remove ) {
-									$cart_html .= apply_filters( 'woocommerce_cart_item_remove_link', '<span class="woofc-item-remove"><span class="hint--left" aria-label="' . esc_attr( self::localization( 'remove', esc_html__( 'Remove', 'woo-fly-cart' ) ) ) . '"><i class="woofc-icon-icon10"></i></span></span>', $cart_item_key );
+									echo apply_filters( 'woocommerce_cart_item_remove_link', '<span class="woofc-item-remove"><span class="hint--left" aria-label="' . esc_attr( self::localization( 'remove', esc_html__( 'Remove', 'woo-fly-cart' ) ) ) . '"><i class="woofc-icon-icon10"></i></span></span>', $cart_item_key );
 								}
 
-								$cart_html .= '</div><!-- /.woofc-item-inner -->';
-								$cart_html .= apply_filters( 'woofc_below_item_inner', '', $cart_item );
-								$cart_html .= '</div><!-- /.woofc-item -->';
+								echo '</div><!-- /.woofc-item-inner -->';
+
+								do_action( 'woofc_below_item', $cart_item );
+								echo apply_filters( 'woofc_below_item_inner', '', $cart_item );
+
+								echo '</div><!-- /.woofc-item -->';
 							}
 						}
 					} else {
-						$cart_html .= '<div class="woofc-no-item">' . self::localization( 'no_products', esc_html__( 'There are no products in the cart!', 'woo-fly-cart' ) ) . '</div>';
+						echo '<div class="woofc-no-item">' . self::localization( 'no_products', esc_html__( 'There are no products in the cart!', 'woo-fly-cart' ) ) . '</div>';
 
 						if ( ( self::get_setting( 'save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {
-							$cart_html .= '<div class="woofc-save-for-later">' . do_shortcode( '[woosl_list context="woofc"]' ) . '</div>';
+							echo '<div class="woofc-save-for-later">' . do_shortcode( '[woosl_list context="woofc"]' ) . '</div>';
 						}
 					}
 
-					$cart_html .= apply_filters( 'woofc_below_items_content', '' );
-					$cart_html .= '</div><!-- woofc-area-mid -->';
+					do_action( 'woofc_below_items' );
+					echo apply_filters( 'woofc_below_items_content', '' );
 
-					$cart_html .= '<div class="woofc-area-bot">';
-					$cart_html .= apply_filters( 'woofc_above_bottom_content', '' );
+					echo '</div><!-- woofc-area-mid -->';
+
+					echo '<div class="woofc-area-bot">';
+
+					do_action( 'woofc_above_bottom' );
+					echo apply_filters( 'woofc_above_bottom_content', '' );
 
 					if ( ! empty( $items ) ) {
 						if ( self::get_setting( 'empty', 'no' ) === 'yes' || self::get_setting( 'share', 'yes' ) === 'yes' ) {
 							// enable empty or share
-							$cart_html .= '<div class="woofc-link">';
+							echo '<div class="woofc-link">';
 
 							if ( self::get_setting( 'empty', 'no' ) === 'yes' ) {
-								$cart_html .= '<div class="woofc-empty"><span class="woofc-empty-cart">' . self::localization( 'empty', esc_html__( 'Empty cart', 'woo-fly-cart' ) ) . '</span></div>';
+								echo '<div class="woofc-empty"><span class="woofc-empty-cart">' . self::localization( 'empty', esc_html__( 'Empty cart', 'woo-fly-cart' ) ) . '</span></div>';
 							}
 
 							if ( self::get_setting( 'share', 'yes' ) === 'yes' ) {
-								$cart_html .= '<div class="woofc-share"><span class="woofc-share-cart wpcss-btn" data-hash="' . esc_attr( WC()->cart->get_cart_hash() ) . '">' . self::localization( 'share', esc_html__( 'Share cart', 'woo-fly-cart' ) ) . '</span></div>';
+								echo '<div class="woofc-share"><span class="woofc-share-cart wpcss-btn" data-hash="' . esc_attr( WC()->cart->get_cart_hash() ) . '">' . self::localization( 'share', esc_html__( 'Share cart', 'woo-fly-cart' ) ) . '</span></div>';
 							}
 
-							$cart_html .= '</div>';
+							echo '</div>';
 						}
 
 						if ( self::get_setting( 'subtotal', 'yes' ) === 'yes' ) {
-							$cart_html .= apply_filters( 'woofc_above_subtotal_content', '' );
-							$cart_html .= '<div class="woofc-data"><div class="woofc-data-left">' . self::localization( 'subtotal', esc_html__( 'Subtotal', 'woo-fly-cart' ) ) . '</div><div id="woofc-subtotal" class="woofc-data-right">' . apply_filters( 'woofc_get_subtotal', WC()->cart->get_cart_subtotal() ) . '</div></div>';
-							$cart_html .= apply_filters( 'woofc_below_subtotal_content', '' );
+							echo apply_filters( 'woofc_above_subtotal_content', '' );
+							echo '<div class="woofc-data"><div class="woofc-data-left">' . self::localization( 'subtotal', esc_html__( 'Subtotal', 'woo-fly-cart' ) ) . '</div><div id="woofc-subtotal" class="woofc-data-right">' . apply_filters( 'woofc_get_subtotal', WC()->cart->get_cart_subtotal() ) . '</div></div>';
+							echo apply_filters( 'woofc_below_subtotal_content', '' );
 						}
 
 						if ( class_exists( 'WPCleverWpcfb' ) && ( self::get_setting( 'free_shipping_bar', 'yes' ) === 'yes' ) ) {
-							$cart_html .= '<div class="woofc-data">' . do_shortcode( '[wpcfb]' ) . '</div>';
+							echo '<div class="woofc-data">' . do_shortcode( '[wpcfb]' ) . '</div>';
 						}
 
 						if ( self::get_setting( 'total', 'yes' ) === 'yes' ) {
-							$cart_html .= apply_filters( 'woofc_above_total_content', '' );
-							$cart_html .= '<div class="woofc-data"><div class="woofc-data-left">' . self::localization( 'total', esc_html__( 'Total', 'woo-fly-cart' ) ) . '</div><div id="woofc-total" class="woofc-data-right">' . apply_filters( 'woofc_get_total', WC()->cart->get_total() ) . '</div></div>';
-							$cart_html .= apply_filters( 'woofc_below_total_content', '' );
+							echo apply_filters( 'woofc_above_total_content', '' );
+							echo '<div class="woofc-data"><div class="woofc-data-left">' . self::localization( 'total', esc_html__( 'Total', 'woo-fly-cart' ) ) . '</div><div id="woofc-total" class="woofc-data-right">' . apply_filters( 'woofc_get_total', WC()->cart->get_total() ) . '</div></div>';
+							echo apply_filters( 'woofc_below_total_content', '' );
 						}
+
+						do_action( 'woofc_above_buttons' );
 
 						if ( self::get_setting( 'buttons', '01' ) === '01' ) {
 							// both buttons
-							$cart_html .= '<div class="woofc-action"><div class="woofc-action-inner"><div class="woofc-action-left"><a class="woofc-action-cart" href="' . wc_get_cart_url() . '">' . self::localization( 'cart', esc_html__( 'Cart', 'woo-fly-cart' ) ) . '</a></div><div class="woofc-action-right"><a class="woofc-action-checkout" href="' . wc_get_checkout_url() . '">' . self::localization( 'checkout', esc_html__( 'Checkout', 'woo-fly-cart' ) ) . '</a></div></div></div>';
+							echo '<div class="woofc-action"><div class="woofc-action-inner"><div class="woofc-action-left"><a class="woofc-action-cart" href="' . wc_get_cart_url() . '">' . self::localization( 'cart', esc_html__( 'Cart', 'woo-fly-cart' ) ) . '</a></div><div class="woofc-action-right"><a class="woofc-action-checkout" href="' . wc_get_checkout_url() . '">' . self::localization( 'checkout', esc_html__( 'Checkout', 'woo-fly-cart' ) ) . '</a></div></div></div>';
 						} else {
 							if ( self::get_setting( 'buttons', '01' ) === '02' ) {
 								// cart
-								$cart_html .= '<div class="woofc-action"><div class="woofc-action-inner"><div class="woofc-action-full"><a class="woofc-action-cart" href="' . wc_get_cart_url() . '">' . self::localization( 'cart', esc_html__( 'Cart', 'woo-fly-cart' ) ) . '</a></div></div></div>';
+								echo '<div class="woofc-action"><div class="woofc-action-inner"><div class="woofc-action-full"><a class="woofc-action-cart" href="' . wc_get_cart_url() . '">' . self::localization( 'cart', esc_html__( 'Cart', 'woo-fly-cart' ) ) . '</a></div></div></div>';
 							}
 
 							if ( self::get_setting( 'buttons', '01' ) === '03' ) {
 								// checkout
-								$cart_html .= '<div class="woofc-action"><div class="woofc-action-inner"><div class="woofc-action-full"><a class="woofc-action-checkout" href="' . wc_get_checkout_url() . '">' . self::localization( 'checkout', esc_html__( 'Checkout', 'woo-fly-cart' ) ) . '</a></div></div></div>';
+								echo '<div class="woofc-action"><div class="woofc-action-inner"><div class="woofc-action-full"><a class="woofc-action-checkout" href="' . wc_get_checkout_url() . '">' . self::localization( 'checkout', esc_html__( 'Checkout', 'woo-fly-cart' ) ) . '</a></div></div></div>';
 							}
 						}
 
+						do_action( 'woofc_below_buttons' );
+
 						if ( ( self::get_setting( 'save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {
-							$cart_html .= '<div class="woofc-save-for-later">' . do_shortcode( '[woosl_list context="woofc"]' ) . '</div>';
+							echo '<div class="woofc-save-for-later">' . do_shortcode( '[woosl_list context="woofc"]' ) . '</div>';
 						}
 
 						if ( ! empty( $suggested ) ) {
@@ -1370,42 +1414,47 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							$suggested_products = apply_filters( 'woofc_suggested_products', $suggested_products );
 
 							if ( ! empty( $suggested_products ) ) {
-								$cart_html .= apply_filters( 'woofc_above_cross_sells_content', '' );
-								$cart_html .= '<div class="woofc-cross-sells">';
-								$cart_html .= '<div class="woofc-cross-sells-heading"><span>' . self::localization( 'cross_sells', esc_html__( 'You may be interested in&hellip;', 'woo-fly-cart' ) ) . '</span></div>';
-								$cart_html .= '<div class="woofc-cross-sells-products ' . ( count( $suggested_products ) > 1 ? 'woofc-cross-sells-products-slick' : '' ) . '">';
+								echo apply_filters( 'woofc_above_cross_sells_content', '' );
+								echo '<div class="woofc-cross-sells">';
+								echo '<div class="woofc-cross-sells-heading"><span>' . self::localization( 'cross_sells', esc_html__( 'You may be interested in&hellip;', 'woo-fly-cart' ) ) . '</span></div>';
+								echo '<div class="woofc-cross-sells-products ' . ( count( $suggested_products ) > 1 ? 'woofc-cross-sells-products-slick' : '' ) . '">';
 
 								foreach ( $suggested_products as $suggested_product_id ) {
 									$suggested_product = wc_get_product( $suggested_product_id );
 
 									if ( $suggested_product ) {
-										$cart_html .= '<div class="woofc-cross-sells-product">';
-										$cart_html .= '<div class="woofc-cross-sells-product-image">' . $suggested_product->get_image() . '</div>';
-										$cart_html .= '<div class="woofc-cross-sells-product-info">';
-										$cart_html .= '<div class="woofc-cross-sells-product-name"><a href="' . esc_url( $suggested_product->get_permalink() ) . '">' . $suggested_product->get_name() . '</a></div>';
-										$cart_html .= '<div class="woofc-cross-sells-product-price">' . $suggested_product->get_price_html() . '</div>';
-										$cart_html .= '<div class="woofc-cross-sells-product-atc">' . do_shortcode( '[add_to_cart style="" show_price="false" id="' . esc_attr( $suggested_product->get_id() ) . '"]' ) . '</div>';
-										$cart_html .= '</div>';
-										$cart_html .= '</div>';
+										echo '<div class="woofc-cross-sells-product">';
+										echo '<div class="woofc-cross-sells-product-image">' . $suggested_product->get_image() . '</div>';
+										echo '<div class="woofc-cross-sells-product-info">';
+										echo '<div class="woofc-cross-sells-product-name"><a href="' . esc_url( $suggested_product->get_permalink() ) . '">' . $suggested_product->get_name() . '</a></div>';
+										echo '<div class="woofc-cross-sells-product-price">' . $suggested_product->get_price_html() . '</div>';
+										echo '<div class="woofc-cross-sells-product-atc">' . do_shortcode( '[add_to_cart style="" show_price="false" id="' . esc_attr( $suggested_product->get_id() ) . '"]' ) . '</div>';
+										echo '</div>';
+										echo '</div>';
 									}
 								}
 
-								$cart_html .= '</div></div>';
-								$cart_html .= apply_filters( 'woofc_below_cross_sells_content', '' );
+								echo '</div></div>';
+								echo apply_filters( 'woofc_below_cross_sells_content', '' );
 							}
 						}
 					}
 
 					if ( self::get_setting( 'continue', 'yes' ) === 'yes' ) {
-						$cart_html .= '<div class="woofc-continue"><span class="woofc-continue-url" data-url="' . esc_url( self::get_setting( 'continue_url', '' ) ) . '">' . self::localization( 'continue', esc_html__( 'Continue shopping', 'woo-fly-cart' ) ) . '</span></div>';
+						echo '<div class="woofc-continue"><span class="woofc-continue-url" data-url="' . esc_url( self::get_setting( 'continue_url', '' ) ) . '">' . self::localization( 'continue', esc_html__( 'Continue shopping', 'woo-fly-cart' ) ) . '</span></div>';
 					}
 
-					$cart_html .= apply_filters( 'woofc_below_bottom_content', '' );
-					$cart_html .= '</div><!-- woofc-area-bot -->';
-					$cart_html .= apply_filters( 'woofc_below_area_content', '' );
-					$cart_html .= '</div>';
+					do_action( 'woofc_below_bottom' );
+					echo apply_filters( 'woofc_below_bottom_content', '' );
 
-					return $cart_html;
+					echo '</div><!-- woofc-area-bot -->';
+
+					do_action( 'woofc_below_area' );
+					echo apply_filters( 'woofc_below_area_content', '' );
+
+					echo '</div>';
+
+					return ob_get_clean();
 				}
 
 				function get_cart_count() {
@@ -1413,7 +1462,6 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						return '';
 					}
 
-					$cart_count  = '';
 					$count       = WC()->cart->get_cart_contents_count();
 					$icon        = self::get_setting( 'count_icon', 'woofc-icon-cart7' );
 					$count_class = 'woofc-count woofc-count-' . self::get_setting( 'count_position', 'bottom-left' );
@@ -1426,12 +1474,14 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						$count_class .= ' woofc-count-hide-empty';
 					}
 
-					$cart_count .= '<div id="woofc-count" class="' . esc_attr( $count_class ) . '">';
-					$cart_count .= '<i class="' . esc_attr( $icon ) . '"></i>';
-					$cart_count .= '<span id="woofc-count-number" class="woofc-count-number">' . esc_attr( $count ) . '</span>';
-					$cart_count .= '</div>';
+					ob_start();
 
-					return apply_filters( 'woofc_cart_count', $cart_count, $count, $icon );
+					echo '<div id="woofc-count" class="' . esc_attr( $count_class ) . '">';
+					echo '<i class="' . esc_attr( $icon ) . '"></i>';
+					echo '<span id="woofc-count-number" class="woofc-count-number">' . esc_attr( $count ) . '</span>';
+					echo '</div>';
+
+					return apply_filters( 'woofc_cart_count', ob_get_clean(), $count, $icon );
 				}
 
 				function get_cart_menu() {
@@ -1473,7 +1523,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							$menu = get_term_by( 'slug', $args->menu, 'nav_menu' );
 						}
 
-						if ( $menu && in_array( $menu->term_id, $saved_menus, false ) ) {
+						if ( $menu && in_array( $menu->term_id, $saved_menus ) ) {
 							$selected = true;
 						}
 					}
@@ -1538,6 +1588,53 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					$fragments['.woofc-cart-area'] = ob_get_clean();
 
 					return $fragments;
+				}
+
+				function wpcsm_locations( $locations ) {
+					$locations['WPC Fly Cart'] = array(
+						'woofc_above_area'    => array(
+							'hook'     => 'woofc_above_area',
+							'priority' => 10,
+							'name'     => esc_html__( 'Before cart', 'woo-fly-cart' ),
+						),
+						'woofc_below_area'    => array(
+							'hook'     => 'woofc_below_area',
+							'priority' => 10,
+							'name'     => esc_html__( 'After cart', 'woo-fly-cart' ),
+						),
+						'woofc_above_items'   => array(
+							'hook'     => 'woofc_above_items',
+							'priority' => 10,
+							'name'     => esc_html__( 'Before cart items', 'woo-fly-cart' ),
+						),
+						'woofc_below_items'   => array(
+							'hook'     => 'woofc_below_items',
+							'priority' => 10,
+							'name'     => esc_html__( 'After cart items', 'woo-fly-cart' ),
+						),
+						'woofc_above_item'    => array(
+							'hook'     => 'woofc_above_item',
+							'priority' => 10,
+							'name'     => esc_html__( 'Before cart item', 'woo-fly-cart' ),
+						),
+						'woofc_below_item'    => array(
+							'hook'     => 'woofc_below_item',
+							'priority' => 10,
+							'name'     => esc_html__( 'After cart item', 'woo-fly-cart' ),
+						),
+						'woofc_above_buttons' => array(
+							'hook'     => 'woofc_above_buttons',
+							'priority' => 10,
+							'name'     => esc_html__( 'Before buttons', 'woo-fly-cart' ),
+						),
+						'woofc_below_buttons' => array(
+							'hook'     => 'woofc_below_buttons',
+							'priority' => 10,
+							'name'     => esc_html__( 'After buttons', 'woo-fly-cart' ),
+						),
+					);
+
+					return $locations;
 				}
 
 				public static function get_cart_link( $echo = false ) {
