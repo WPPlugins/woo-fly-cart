@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.0.5
+Version: 5.0.6
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 6.6
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.5' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.6' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -102,7 +102,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					// slick
-					if ( apply_filters( 'woofc_slick', 'yes' ) === 'yes' ) {
+					if ( ( apply_filters( 'woofc_slick', 'yes' ) === 'yes' ) && ( get_option( '_woofc_suggested', 'cross_sells' ) !== 'none' ) ) {
 						wp_enqueue_style( 'slick', WOOFC_URI . 'assets/slick/slick.css' );
 						wp_enqueue_script( 'slick', WOOFC_URI . 'assets/slick/slick.min.js', array( 'jquery' ), WOOFC_VERSION, true );
 					}

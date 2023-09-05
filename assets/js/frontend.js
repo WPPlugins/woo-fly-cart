@@ -12,8 +12,7 @@
 
   // Quick view
   $(document).
-      on('click touch',
-          '#woofc-area .woosq-link, #woofc-area .woosq-btn',
+      on('click touch', '#woofc-area .woosq-link, #woofc-area .woosq-btn',
           function(e) {
             woofc_hide_cart();
             e.preventDefault();
@@ -57,66 +56,66 @@
   }
 
   // Qty minus & plus
-  $(document).on('click touch', '.woofc-item-qty-plus, .woofc-item-qty-minus',
-      function() {
-        // get values
-        var $qty = $(this).closest('.woofc-item-qty').find('.qty'),
-            val = parseFloat($qty.val()),
-            max = parseFloat($qty.attr('max')),
-            min = parseFloat($qty.attr('min')),
-            step = $qty.attr('step');
+  $(document).
+      on('click touch', '.woofc-item-qty-plus, .woofc-item-qty-minus',
+          function() {
+            // get values
+            var $qty = $(this).closest('.woofc-item-qty').find('.qty'),
+                val = parseFloat($qty.val()),
+                max = parseFloat($qty.attr('max')),
+                min = parseFloat($qty.attr('min')), step = $qty.attr('step');
 
-        // format values
-        if (!val || val === '' || val === 'NaN') {
-          val = 0;
-        }
-
-        if (max === '' || max === 'NaN') {
-          max = '';
-        }
-
-        if (min === '' || min === 'NaN') {
-          min = 0;
-        }
-
-        if (step === 'any' || step === '' || step === undefined ||
-            parseFloat(step) === 'NaN') {
-          step = 1;
-        } else {
-          step = parseFloat(step);
-        }
-
-        // change the value
-        if ($(this).is('.woofc-item-qty-plus')) {
-          if (max && (max === val || val > max)) {
-            $qty.val(max);
-          } else {
-            $qty.val((val + step).toFixed(woofc_decimal_places(step)));
-          }
-        } else {
-          if (val - step <= 0) {
-            // remove item
-            if ((woofc_vars.confirm_remove === 'yes')) {
-              if (confirm(woofc_vars.confirm_remove_text)) {
-                woofc_remove_item($qty.closest('.woofc-item'));
-              }
-            } else {
-              woofc_remove_item($qty.closest('.woofc-item'));
+            // format values
+            if (!val || val === '' || val === 'NaN') {
+              val = 0;
             }
 
-            return false;
-          }
+            if (max === '' || max === 'NaN') {
+              max = '';
+            }
 
-          if (min && (min === val || val < min)) {
-            $qty.val(min);
-          } else if (val > 0) {
-            $qty.val((val - step).toFixed(woofc_decimal_places(step)));
-          }
-        }
+            if (min === '' || min === 'NaN') {
+              min = 0;
+            }
 
-        // trigger change event
-        $qty.trigger('change');
-      });
+            if (step === 'any' || step === '' || step === undefined ||
+                parseFloat(step) === 'NaN') {
+              step = 1;
+            } else {
+              step = parseFloat(step);
+            }
+
+            // change the value
+            if ($(this).is('.woofc-item-qty-plus')) {
+              if (max && (max === val || val > max)) {
+                $qty.val(max);
+              } else {
+                $qty.val((val + step).toFixed(woofc_decimal_places(step)));
+              }
+            } else {
+              if (val - step <= 0) {
+                // remove item
+                if ((woofc_vars.confirm_remove === 'yes')) {
+                  if (confirm(woofc_vars.confirm_remove_text)) {
+                    woofc_remove_item($qty.closest('.woofc-item'));
+                  }
+                } else {
+                  woofc_remove_item($qty.closest('.woofc-item'));
+                }
+
+                return false;
+              }
+
+              if (min && (min === val || val < min)) {
+                $qty.val(min);
+              } else if (val > 0) {
+                $qty.val((val - step).toFixed(woofc_decimal_places(step)));
+              }
+            }
+
+            // trigger change event
+            $qty.trigger('change');
+          });
 
   // Qty on change
   $(document).on('change', '.woofc-area .qty', function() {
@@ -172,8 +171,7 @@
     woofc_cart_loading();
 
     var data = {
-      action: 'woofc_empty_cart',
-      security: woofc_vars.nonce,
+      action: 'woofc_empty_cart', security: woofc_vars.nonce,
     };
 
     $.post(woofc_vars.ajax_url, data, function(response) {
@@ -249,9 +247,7 @@ function woofc_decimal_places(num) {
     return 0;
   }
 
-  return Math.max(
-      0,
-      // Number of digits right of decimal point.
+  return Math.max(0, // Number of digits right of decimal point.
       (match[1] ? match[1].length : 0)
       // Adjust for scientific notation.
       - (match[2] ? +match[2] : 0));
@@ -336,11 +332,10 @@ function woofc_cart_loaded() {
     }
 
     jQuery('.woofc-cart-area .woofc-area-mid').find('.woofc-undo').remove();
-    jQuery('.woofc-cart-area .woofc-area-mid').prepend(
-        '<div class="woofc-undo"><div class="woofc-undo-inner">' +
-        woofc_vars.removed_text.replace('%s', undo_name) + ' <a href="#">' +
-        woofc_vars.undo_remove_text +
-        '</a></div></div>');
+    jQuery('.woofc-cart-area .woofc-area-mid').
+        prepend('<div class="woofc-undo"><div class="woofc-undo-inner">' +
+            woofc_vars.removed_text.replace('%s', undo_name) + ' <a href="#">' +
+            woofc_vars.undo_remove_text + '</a></div></div>');
   }
 
   woofc_slick();
@@ -356,17 +351,16 @@ function woofc_perfect_scrollbar() {
 }
 
 function woofc_slick() {
-  if (woofc_vars.slick === 'yes') {
-    if (jQuery('.woofc-cross-sells-product').length > 1) {
-      if (jQuery('.woofc-cross-sells-products').hasClass('slick-initialized')) {
-        // unslick first
-        jQuery('.woofc-cross-sells-products').slick('unslick');
-      }
-
-      // init slick
-      jQuery('.woofc-cross-sells-products').
-          slick(JSON.parse(woofc_vars.slick_params));
+  if ((woofc_vars.slick === 'yes') &&
+      (jQuery('.woofc-cross-sells-product').length > 1)) {
+    if (jQuery('.woofc-cross-sells-products').hasClass('slick-initialized')) {
+      // unslick first
+      jQuery('.woofc-cross-sells-products').slick('unslick');
     }
+
+    // init slick
+    jQuery('.woofc-cross-sells-products').
+        slick(JSON.parse(woofc_vars.slick_params));
   }
 }
 
@@ -423,9 +417,7 @@ function woofc_check_qty($qty) {
     val = min;
   }
 
-  if (!isNaN(max) && (
-      val > max
-  )) {
+  if (!isNaN(max) && (val > max)) {
     val = max;
   }
 
@@ -449,9 +441,7 @@ function woofc_decimal_places(num) {
     return 0;
   }
 
-  return Math.max(
-      0,
-      // Number of digits right of decimal point.
+  return Math.max(0, // Number of digits right of decimal point.
       (match[1] ? match[1].length : 0)
       // Adjust for scientific notation.
       - (match[2] ? +match[2] : 0));
