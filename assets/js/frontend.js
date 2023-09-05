@@ -351,16 +351,31 @@ function woofc_perfect_scrollbar() {
 }
 
 function woofc_slick() {
-  if ((woofc_vars.slick === 'yes') &&
-      (jQuery('.woofc-cross-sells-product').length > 1)) {
-    if (jQuery('.woofc-cross-sells-products').hasClass('slick-initialized')) {
-      // unslick first
-      jQuery('.woofc-cross-sells-products').slick('unslick');
+  if (woofc_vars.slick === 'yes') {
+    // cross sells
+    if (jQuery('.woofc-cross-sells-product').length > 1) {
+      if (jQuery('.woofc-cross-sells-products').hasClass('slick-initialized')) {
+        // unslick first
+        jQuery('.woofc-cross-sells-products').slick('unslick');
+      }
+
+      // init slick
+      jQuery('.woofc-cross-sells-products').
+          slick(JSON.parse(woofc_vars.slick_params));
     }
 
-    // init slick
-    jQuery('.woofc-cross-sells-products').
-        slick(JSON.parse(woofc_vars.slick_params));
+    // save for later
+    if (jQuery('.woofc-save-for-later .woosl-product').length > 1) {
+      if (jQuery('.woofc-save-for-later .woosl-products').
+          hasClass('slick-initialized')) {
+        // unslick first
+        jQuery('.woofc-save-for-later .woosl-products').slick('unslick');
+      }
+
+      // init slick
+      jQuery('.woofc-save-for-later .woosl-products').
+          slick(JSON.parse(woofc_vars.slick_params));
+    }
   }
 }
 

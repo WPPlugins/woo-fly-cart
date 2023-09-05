@@ -98,7 +98,124 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     display: none !important;
 }
 
-/* start cross sells */
+/* save for later */
+
+.woofc-area .woofc-item-save {
+    display: block;
+    margin-top: 5px;
+}
+
+.woofc-area .woofc-save-for-later {
+    padding: 0 20px;
+    margin-top: 15px;
+}
+
+.woofc-area .woofc-save-for-later, .woofc-area .woofc-save-for-later a {
+    color: #ffffff;
+}
+
+.woofc-save-for-later .woosl-heading {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product {
+    display: flex !important;
+    align-items: center;
+    outline: none;
+    margin-left: -5px;
+    margin-right: -5px;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-image {
+    width: 100px;
+    flex: 0 0 100px;
+    margin: 0 5px;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-info {
+    flex-grow: 1;
+    margin: 0 5px;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-name {
+    font-weight: 700;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-price {
+    opacity: .5;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-price * {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-atc .add_to_cart_inline {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 0;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-atc .add_to_cart_inline del, .woofc-area .woofc-save-for-later .woosl-product-atc .add_to_cart_inline ins, .woofc-area .woofc-save-for-later .woosl-product-atc .add_to_cart_inline .price, .woofc-area .woofc-save-for-later .woosl-product-atc .add_to_cart_inline .amount {
+    display: none;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-atc .button {
+    margin-top: 5px;
+    font-size: 12px;
+    height: 32px;
+    line-height: 30px;
+    padding: 0 15px;
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #ffffff;
+    text-transform: uppercase;
+    font-weight: normal;
+    border-radius: 0;
+    -moz-border-radius: 0;
+    -webkit-border-radius: 0;
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+
+.woofc-area .woofc-save-for-later .woosl-product-atc .button:hover {
+    color: #ffffff;
+    background-color: transparent;
+}
+
+.woofc-area.woofc-style-02 .woofc-save-for-later, .woofc-area.woofc-style-04 .woofc-save-for-later {
+    color: #222222;
+}
+
+.woofc-area.woofc-style-02 .woofc-save-for-later a, .woofc-area.woofc-style-04 .woofc-save-for-later a {
+    color: #222222;
+}
+
+.woofc-area.woofc-style-02 .woofc-save-for-later .woosl-product-atc .button, .woofc-area.woofc-style-04 .woofc-save-for-later .woosl-product-atc .button {
+    color: #222222;
+    border: 1px solid #eeeeee;
+    background-color: #eeeeee;
+}
+
+.woofc-area.woofc-style-02 .woofc-save-for-later .woosl-product-atc .button:hover, .woofc-area.woofc-style-04 .woofc-save-for-later .woosl-product-atc .button:hover {
+    color: #222222;
+    border: 1px solid #222222;
+    background-color: transparent;
+}
+
+/* cross sells */
 
 .woofc-area .woofc-cross-sells {
     padding: 0 20px;
@@ -200,36 +317,6 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     background-color: transparent;
 }
 
-.woofc-area .woofc-cross-sells .slick-dots {
-    list-style: none;
-    text-align: center;
-    margin: 0;
-    padding: 0;
-}
-
-.woofc-area .woofc-cross-sells .slick-dots li {
-    display: inline-block;
-    margin: 0 5px;
-    font-size: 0;
-}
-
-.woofc-area .woofc-cross-sells .slick-dots li button {
-    width: 8px;
-    height: 8px;
-    border-radius: 4px;
-    padding: 0;
-    font-size: 0;
-    line-height: 0;
-    border: none;
-    background-color: rgba(255, 255, 255, .5);
-    outline: none;
-    overflow: hidden;
-}
-
-.woofc-area .woofc-cross-sells .slick-dots li.slick-active button {
-    background-color: rgba(255, 255, 255, 1);
-}
-
 .woofc-area.woofc-style-02 .woofc-cross-sells, .woofc-area.woofc-style-04 .woofc-cross-sells {
     color: #222222;
 }
@@ -250,15 +337,47 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     background-color: transparent;
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells .slick-dots li button, .woofc-area.woofc-style-04 .woofc-cross-sells .slick-dots li button {
+/* slick */
+
+.woofc-area .slick-dots {
+    list-style: none;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.woofc-area .slick-dots li {
+    display: inline-block;
+    margin: 0 5px;
+    font-size: 0;
+}
+
+.woofc-area .slick-dots li button {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    border: none;
+    background-color: rgba(255, 255, 255, .5);
+    outline: none;
+    overflow: hidden;
+}
+
+.woofc-area .slick-dots li.slick-active button {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.woofc-area.woofc-style-02 .slick-dots li button, .woofc-area.woofc-style-04 .slick-dots li button {
     background-color: #eeeeee;
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells .slick-dots li.slick-active button, .woofc-area.woofc-style-04 .woofc-cross-sells .slick-dots li.slick-active button {
+.woofc-area.woofc-style-02 .slick-dots li.slick-active button, .woofc-area.woofc-style-04 .slick-dots li.slick-active button {
     background-color: #222222;
 }
 
-/* end cross sells */
+/* shipping */
 
 .woofc-shipping {
     cursor: pointer;
@@ -864,6 +983,10 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     font-weight: 400;
 }
 
+.woofc-area.woofc-style-01 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input:focus {
+    font-size: 12px;
+}
+
 .woofc-area.woofc-style-01 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input::-webkit-outer-spin-button, .woofc-area.woofc-style-01 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
@@ -1374,6 +1497,10 @@ body.rtl .woofc-area.woofc-style-02 .woofc-area-mid .woofc-item .woofc-item-inne
     font-weight: 400;
 }
 
+.woofc-area.woofc-style-02 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input:focus {
+    font-size: 12px;
+}
+
 .woofc-area.woofc-style-02 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input::-webkit-outer-spin-button, .woofc-area.woofc-style-02 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
@@ -1831,6 +1958,10 @@ body.rtl .woofc-area.woofc-style-03 .woofc-area-mid .woofc-item .woofc-item-inne
     -moz-appearance: textfield;
     box-shadow: none;
     font-weight: 400;
+    font-size: 12px;
+}
+
+.woofc-area.woofc-style-03 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input:focus {
     font-size: 12px;
 }
 
@@ -2341,6 +2472,10 @@ body.rtl .woofc-area.woofc-style-04 .woofc-area-mid .woofc-item .woofc-item-inne
     box-shadow: none;
     font-size: 12px;
     font-weight: 400;
+}
+
+.woofc-area.woofc-style-04 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input:focus {
+    font-size: 12px;
 }
 
 .woofc-area.woofc-style-04 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input::-webkit-outer-spin-button, .woofc-area.woofc-style-04 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input::-webkit-inner-spin-button {
@@ -2957,6 +3092,10 @@ body.rtl .woofc-area.woofc-style-04 .woofc-area-mid .woofc-item .woofc-item-inne
     box-shadow: none;
     font-size: 12px;
     font-weight: 400;
+}
+
+.woofc-area.woofc-style-05 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input:focus {
+    font-size: 12px;
 }
 
 .woofc-area.woofc-style-05 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input::-webkit-outer-spin-button, .woofc-area.woofc-style-05 .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .woofc-item-qty-inner input::-webkit-inner-spin-button {

@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.1.0
+Version: 5.1.1
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 6.9
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.0' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.1' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -152,10 +152,6 @@ if ( ! function_exists( 'woofc_init' ) ) {
                         }";
 					wp_add_inline_style( 'woofc-frontend', $inline_css );
 
-					if ( get_option( '_woofc_instant_checkout', 'no' ) === 'yes' ) {
-						wp_enqueue_script( 'wc-checkout' );
-					}
-
 					// js
 					wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', array( 'jquery', ), WOOFC_VERSION, true );
 					wp_localize_script( 'woofc-frontend', 'woofc_vars', array(
@@ -172,15 +168,15 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							'manual_show'         => get_option( '_woofc_manual_show', '' ),
 							'reload'              => get_option( '_woofc_reload', 'no' ),
 							'slick'               => apply_filters( 'woofc_slick', 'yes' ),
-							'slick_params'        => apply_filters( 'woofc_slick_params', json_encode( array(
+							'slick_params'        => apply_filters( 'woofc_slick_params', json_encode( apply_filters( 'woofc_slick_params_arr', array(
 								'slidesToShow'   => 1,
 								'slidesToScroll' => 1,
 								'dots'           => true,
 								'arrows'         => false,
-								'autoplay'       => true,
+								'autoplay'       => false,
 								'autoplaySpeed'  => 3000,
 								'rtl'            => is_rtl()
-							) ) ),
+							) ) ) ),
 							'is_cart'             => is_cart(),
 							'is_checkout'         => is_checkout(),
 							'cart_url'            => ( ( get_option( '_woofc_hide_cart_checkout', 'no' ) === 'yes' ) && ( is_cart() || is_checkout() ) ) ? wc_get_cart_url() : '',
@@ -258,6 +254,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					register_setting( 'woofc_settings', '_woofc_link' );
 					register_setting( 'woofc_settings', '_woofc_price' );
 					register_setting( 'woofc_settings', '_woofc_data' );
+					register_setting( 'woofc_settings', '_woofc_save_for_later' );
 					register_setting( 'woofc_settings', '_woofc_subtotal' );
 					register_setting( 'woofc_settings', '_woofc_coupon' );
 					register_setting( 'woofc_settings', '_woofc_coupon_listing' );
@@ -563,6 +560,22 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             </td>
                                         </tr>
                                         <tr>
+                                            <th><?php esc_html_e( 'Save for later', 'woo-fly-cart' ); ?></th>
+                                            <td>
+                                                <select name="_woofc_save_for_later">
+                                                    <option value="yes" <?php echo esc_attr( get_option( '_woofc_save_for_later', 'yes' ) === 'yes' ? 'selected' : '' ); ?>>
+														<?php esc_html_e( 'Show', 'woo-fly-cart' ); ?>
+                                                    </option>
+                                                    <option value="no" <?php echo esc_attr( get_option( '_woofc_save_for_later', 'yes' ) === 'no' ? 'selected' : '' ); ?>>
+														<?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?>
+                                                    </option>
+                                                </select>
+                                                <span class="description">Show/hide the save for later button for each product. If you enable this option, please install and activate <a
+                                                            href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wc-save-for-later&TB_iframe=true&width=800&height=550' ) ); ?>"
+                                                            class="thickbox" title="Install WPC Save For Later">WPC Save For Later</a> to make it work.</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
                                             <th><?php esc_html_e( 'Subtotal', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <select name="_woofc_subtotal">
@@ -693,8 +706,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     </option>
                                                 </select>
                                                 <span class="description"><?php esc_html_e( 'If enable this option, buyer can checkout directly on the fly cart.', 'woo-fly-cart' ); ?></span>
-                                                <p style="color: #c9356e">This feature is available for Premium Version
-                                                    only.</p>
+                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -1264,6 +1276,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 									$cart_html .= '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ) . '</span>';
 								}
 
+								if ( ( get_option( '_woofc_save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {
+									$cart_html .= '<span class="woofc-item-save">' . do_shortcode( '[woosl product_id="' . $_product_id . '" cart_item_key="' . $cart_item_key . '" context="woofc"]' ) . '</span>';
+								}
+
 								$cart_html .= apply_filters( 'woofc_below_item_info', '', $_product );
 								$cart_html .= '</div><!-- /.woofc-item-info -->';
 
@@ -1351,6 +1367,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								// checkout
 								$cart_html .= '<div class="woofc-action"><div class="woofc-action-inner"><div class="woofc-action-full"><a class="woofc-action-checkout" href="' . wc_get_checkout_url() . '">' . self::localization( 'checkout', esc_html__( 'Checkout', 'woo-fly-cart' ) ) . '</a></div></div></div>';
 							}
+						}
+
+						if ( ( get_option( '_woofc_save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {
+							$cart_html .= '<div class="woofc-save-for-later">' . do_shortcode( '[woosl_list context="woofc"]' ) . '</div>';
 						}
 
 						if ( $suggested !== 'none' ) {
