@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.5.0
+Version: 5.5.1
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.0' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.1' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -1537,16 +1537,34 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					if ( self::get_setting( 'auto_show_normal', 'yes' ) === 'yes' ) {
-						if ( isset( $_POST['add-to-cart'] ) || isset( $_GET['add-to-cart'] ) || isset( $_REQUEST['product_added_to_cart'] ) ) {
-							?>
-							<script>
-                              jQuery(document).ready(function() {
-                                setTimeout(function() {
-                                  woofc_show_cart();
-                                }, 1000);
-                              });
-							</script>
-							<?php
+						$requests = apply_filters( 'woofc_auto_show_requests', [
+							'add-to-cart',
+							'product_added_to_cart',
+							'added_to_cart',
+							'set_cart',
+							'fill_cart'
+						] );
+
+						if ( is_array( $requests ) && ! empty( $requests ) ) {
+							foreach ( $requests as $request ) {
+								if ( isset( $_REQUEST[ $request ] ) ) {
+									?>
+									<script>
+                                      jQuery(document).ready(function() {
+                                        setTimeout(function() {
+                                          if (woofc_vars.instant_checkout === 'yes' &&
+                                              woofc_vars.instant_checkout_open === 'yes') {
+                                            woofc_show_cart('checkout');
+                                          } else {
+                                            woofc_show_cart();
+                                          }
+                                        }, 1000);
+                                      });
+									</script>
+									<?php
+									break;
+								}
+							}
 						}
 					}
 				}

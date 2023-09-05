@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, fly, cart, mini-cart, floating-cart, side-cart
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 5.5.0
+Stable tag: 5.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,9 @@ Please try other plugins from us:
 5. Now, whenever you add product into the cart, the mini cart will be shown
 
 == Changelog ==
+
+= 5.5.1 =
+* Fixed: Instant Checkout doesn't work for some cases
 
 = 5.5.0 =
 * Fixed: Can't change quantity in some cases

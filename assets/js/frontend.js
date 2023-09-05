@@ -396,7 +396,7 @@ function woofc_slick() {
   }
 }
 
-function woofc_show_cart() {
+function woofc_show_cart(view = 'cart') {
   jQuery('body').addClass('woofc-show');
 
   jQuery(document.body).trigger('woofc_show_cart');
