@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.2.0
+Version: 5.2.1
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,12 +11,12 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.1
 WC requires at least: 3.0
-WC tested up to: 7.0
+WC tested up to: 7.1
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.2.0' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.2.1' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -58,7 +58,12 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 				function __construct() {
 					self::$settings     = (array) get_option( 'woofc_settings', [] );
-					self::$localization = (array) get_option( '_woofc_localization', [] );
+					self::$localization = (array) get_option( 'woofc_localization', [] );
+
+					if ( empty( self::$localization ) ) {
+						// version < 5.2
+						self::$localization = (array) get_option( '_woofc_localization', [] );
+					}
 
 					add_action( 'wp_footer', [ $this, 'footer' ] );
 					add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
@@ -258,7 +263,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					register_setting( 'woofc_settings', 'woofc_settings' );
 
 					// localization
-					register_setting( 'woofc_localization', '_woofc_localization' );
+					register_setting( 'woofc_localization', 'woofc_localization' );
 				}
 
 				function admin_menu() {
@@ -324,6 +329,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$link                  = self::get_setting( 'link', 'yes' );
 								$price                 = self::get_setting( 'price', 'price' );
 								$data                  = self::get_setting( 'data', 'no' );
+								$plus_minus            = self::get_setting( 'plus_minus', 'yes' );
+								$remove                = self::get_setting( 'remove', 'yes' );
 								$save_for_later        = self::get_setting( 'save_for_later', 'yes' );
 								$subtotal              = self::get_setting( 'subtotal', 'yes' );
 								$coupon                = self::get_setting( 'coupon', 'no' );
@@ -428,7 +435,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         <tr>
                                             <th><?php esc_html_e( 'Style', 'woo-fly-cart' ); ?></th>
                                             <td>
-                                                <select name="woofc_settings[style]">
+                                                <select name="woofc_settings[style]" class="woofc_style">
                                                     <option value="01" <?php selected( $style, '01' ); ?>><?php esc_html_e( 'Color background', 'woo-fly-cart' ); ?></option>
                                                     <option value="02" <?php selected( $style, '02' ); ?>><?php esc_html_e( 'White background', 'woo-fly-cart' ); ?></option>
                                                     <option value="03" <?php selected( $style, '03' ); ?>><?php esc_html_e( 'Color background, no thumbnail', 'woo-fly-cart' ); ?></option>
@@ -437,16 +444,16 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                 </select>
                                             </td>
                                         </tr>
-                                        <tr>
+                                        <tr class="woofc_hide_if_style woofc_show_if_style_01 woofc_show_if_style_02 woofc_show_if_style_03 woofc_show_if_style_04">
                                             <th><?php esc_html_e( 'Color', 'woo-fly-cart' ); ?></th>
                                             <td>
-                                                <input type="text" name="woofc_settings[color]" id="_woofc_color"
+                                                <input type="text" name="woofc_settings[color]" id="woofc_color"
                                                        value="<?php echo self::get_setting( 'color', '#cc6055' ); ?>"
                                                        class="woofc_color_picker"/>
-                                                <span class="description"><?php printf( esc_html__( 'Background & text color, default %s', 'woo-fly-cart' ), '<code>#cc6055</code>' ); ?></span>
+                                                <span class="description"><?php printf( esc_html__( 'Background or text color of selected style, default %s', 'woo-fly-cart' ), '<code>#cc6055</code>' ); ?></span>
                                             </td>
                                         </tr>
-                                        <tr>
+                                        <tr class="woofc_hide_if_style woofc_show_if_style_05">
                                             <th><?php esc_html_e( 'Background image', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <div class="woofc_image_preview" id="woofc_image_preview">
@@ -504,6 +511,26 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     <option value="no" <?php selected( $data, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
                                                 </select>
                                                 <span class="description"><?php esc_html_e( 'Show/hide the item data under title.', 'woo-fly-cart' ); ?></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th><?php esc_html_e( 'Plus/minus button', 'woo-fly-cart' ); ?></th>
+                                            <td>
+                                                <select name="woofc_settings[plus_minus]">
+                                                    <option value="yes" <?php selected( $plus_minus, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+                                                    <option value="no" <?php selected( $plus_minus, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+                                                </select>
+                                                <span class="description"><?php esc_html_e( 'Show/hide the plus/minus button.', 'woo-fly-cart' ); ?></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th><?php esc_html_e( 'Item remove', 'woo-fly-cart' ); ?></th>
+                                            <td>
+                                                <select name="woofc_settings[remove]">
+                                                    <option value="yes" <?php selected( $remove, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+                                                    <option value="no" <?php selected( $remove, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+                                                </select>
+                                                <span class="description"><?php esc_html_e( 'Show/hide the remove button for each item.', 'woo-fly-cart' ); ?></span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -604,7 +631,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         <tr>
                                             <th><?php esc_html_e( 'Instant checkout', 'woo-fly-cart' ); ?></th>
                                             <td>
-                                                <select name="woofc_settings[instant_checkout]">
+                                                <select name="woofc_settings[instant_checkout]"
+                                                        class="woofc_instant_checkout">
                                                     <option value="yes" <?php selected( $instant_checkout, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
                                                     <option value="no" <?php selected( $instant_checkout, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
                                                 </select>
@@ -612,7 +640,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                 <span style="color: #c9356e">This feature is available for Premium Version only.</span>
                                             </td>
                                         </tr>
-                                        <tr>
+                                        <tr class="woofc_hide_if_instant_checkout woofc_show_if_instant_checkout_yes">
                                             <th><?php esc_html_e( 'Open instant checkout immediately', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <select name="woofc_settings[instant_checkout_open]">
@@ -620,13 +648,12 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     <option value="no" <?php selected( $instant_checkout_open, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
                                                 </select>
                                                 <span class="description"><?php esc_html_e( 'Open instant checkout form immediately after adding a product to the cart.', 'woo-fly-cart' ); ?></span>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
                                             </td>
                                         </tr>
                                         <tr>
                                             <th><?php esc_html_e( 'Suggested products', 'woo-fly-cart' ); ?></th>
                                             <td>
-                                                <select name="woofc_settings[suggested]">
+                                                <select name="woofc_settings[suggested]" class="woofc_suggested">
                                                     <option value="cross_sells" <?php selected( $suggested, 'cross_sells' ); ?>><?php esc_html_e( 'Cross sells products', 'woo-fly-cart' ); ?></option>
                                                     <option value="related" <?php selected( $suggested, 'related' ); ?>><?php esc_html_e( 'Related products', 'woo-fly-cart' ); ?></option>
                                                     <option value="both" <?php selected( $suggested, 'both' ); ?>><?php esc_html_e( 'Cross sells & Related products', 'woo-fly-cart' ); ?></option>
@@ -634,7 +661,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                 </select>
                                             </td>
                                         </tr>
-                                        <tr>
+                                        <tr class="woofc_hide_if_suggested woofc_show_if_suggested_cross_sells woofc_show_if_suggested_related woofc_show_if_suggested_both">
                                             <th><?php esc_html_e( 'Suggested products limit', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="number" min="1" step="1"
@@ -836,7 +863,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Cart heading', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[heading]"
+                                                       name="woofc_localization[heading]"
                                                        value="<?php echo esc_attr( self::localization( 'heading' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Shopping cart', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -845,7 +872,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Close', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[close]"
+                                                       name="woofc_localization[close]"
                                                        value="<?php echo esc_attr( self::localization( 'close' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Close', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -854,7 +881,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Remove', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[remove]"
+                                                       name="woofc_localization[remove]"
                                                        value="<?php echo esc_attr( self::localization( 'remove' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Remove', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -863,7 +890,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Confirm remove', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[remove_confirm]"
+                                                       name="woofc_localization[remove_confirm]"
                                                        value="<?php echo esc_attr( self::localization( 'remove_confirm' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Do you want to remove this item?', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -872,7 +899,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Undo remove', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[remove_undo]"
+                                                       name="woofc_localization[remove_undo]"
                                                        value="<?php echo esc_attr( self::localization( 'remove_undo' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Undo?', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -881,7 +908,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Removed', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[removed]"
+                                                       name="woofc_localization[removed]"
                                                        value="<?php echo esc_attr( self::localization( 'removed' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( '%s was removed.', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -890,7 +917,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Empty cart', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[empty]"
+                                                       name="woofc_localization[empty]"
                                                        value="<?php echo esc_attr( self::localization( 'empty' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Empty cart', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -899,7 +926,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Confirm empty', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[empty_confirm]"
+                                                       name="woofc_localization[empty_confirm]"
                                                        value="<?php echo esc_attr( self::localization( 'empty_confirm' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Do you want to empty the cart?', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -908,7 +935,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Share cart', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[share]"
+                                                       name="woofc_localization[share]"
                                                        value="<?php echo esc_attr( self::localization( 'share' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Share cart', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -917,7 +944,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Subtotal', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[subtotal]"
+                                                       name="woofc_localization[subtotal]"
                                                        value="<?php echo esc_attr( self::localization( 'subtotal' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Subtotal', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -926,7 +953,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Coupon code', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[coupon_code]"
+                                                       name="woofc_localization[coupon_code]"
                                                        value="<?php echo esc_attr( self::localization( 'coupon_code' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Coupon code', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -935,7 +962,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Coupon apply', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[coupon_apply]"
+                                                       name="woofc_localization[coupon_apply]"
                                                        value="<?php echo esc_attr( self::localization( 'coupon_apply' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Apply', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -944,7 +971,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Shipping', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[shipping]"
+                                                       name="woofc_localization[shipping]"
                                                        value="<?php echo esc_attr( self::localization( 'shipping' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Shipping', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -953,7 +980,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Total', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[total]"
+                                                       name="woofc_localization[total]"
                                                        value="<?php echo esc_attr( self::localization( 'total' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Total', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -961,7 +988,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         <tr>
                                             <th><?php esc_html_e( 'Cart', 'woo-fly-cart' ); ?></th>
                                             <td>
-                                                <input type="text" class="regular-text" name="_woofc_localization[cart]"
+                                                <input type="text" class="regular-text" name="woofc_localization[cart]"
                                                        value="<?php echo esc_attr( self::localization( 'cart' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Cart', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -970,7 +997,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Checkout', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[checkout]"
+                                                       name="woofc_localization[checkout]"
                                                        value="<?php echo esc_attr( self::localization( 'checkout' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Checkout', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -979,7 +1006,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Continue shopping', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[continue]"
+                                                       name="woofc_localization[continue]"
                                                        value="<?php echo esc_attr( self::localization( 'continue' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'Continue shopping', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -988,7 +1015,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'Cross sells', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[cross_sells]"
+                                                       name="woofc_localization[cross_sells]"
                                                        value="<?php echo esc_attr( self::localization( 'cross_sells' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'You may be interested in&hellip;', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -997,7 +1024,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <th><?php esc_html_e( 'There are no products', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
-                                                       name="_woofc_localization[no_products]"
+                                                       name="woofc_localization[no_products]"
                                                        value="<?php echo esc_attr( self::localization( 'no_products' ) ); ?>"
                                                        placeholder="<?php esc_attr_e( 'There are no products in the cart!', 'woo-fly-cart' ); ?>"/>
                                             </td>
@@ -1079,6 +1106,13 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						return '';
 					}
 
+					// settings
+					$link       = self::get_setting( 'link', 'yes' );
+					$plus_minus = self::get_setting( 'plus_minus', 'yes' ) === 'yes';
+					$remove     = self::get_setting( 'remove', 'yes' ) === 'yes';
+					$suggested  = self::get_setting( 'suggested', 'cross_sells' );
+					$related    = $suggested_products = array();
+
 					$cart_html = '<div class="woofc-inner woofc-cart-area">';
 					$cart_html .= apply_filters( 'woofc_above_area_content', '' );
 					$cart_html .= '<div class="woofc-area-top"><span>' . self::localization( 'heading', esc_html__( 'Shopping cart', 'woo-fly-cart' ) ) . '</span>';
@@ -1088,7 +1122,6 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					$cart_html .= '</div><!-- woofc-area-top -->';
-
 					$cart_html .= '<div class="woofc-area-mid woofc-items">';
 					$cart_html .= apply_filters( 'woofc_above_items_content', '' );
 
@@ -1101,9 +1134,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						}
 					}
 
-					$items     = WC()->cart->get_cart();
-					$related   = $suggested_products = array();
-					$suggested = self::get_setting( 'suggested', 'cross_sells' );
+					$items = WC()->cart->get_cart();
 
 					if ( is_array( $items ) && ( count( $items ) > 0 ) ) {
 						if ( apply_filters( 'woofc_cart_items_reverse', self::get_setting( 'reverse_items', 'yes' ) === 'yes' ) ) {
@@ -1112,18 +1143,18 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 						foreach ( $items as $cart_item_key => $cart_item ) {
 							if ( ! isset( $cart_item['bundled_by'] ) && apply_filters( 'woocommerce_widget_cart_item_visible', true, $cart_item, $cart_item_key ) ) {
-								$_link         = self::get_setting( 'link', 'yes' );
 								$_product      = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
 								$_product_id   = apply_filters( 'woocommerce_cart_item_product_id', $cart_item['product_id'], $cart_item, $cart_item_key );
 								$_product_link = apply_filters( 'woocommerce_cart_item_permalink', $_product->is_visible() ? $_product->get_permalink( $cart_item ) : '', $cart_item, $cart_item_key );
+								$_class        = $remove ? 'woofc-item woofc-item-has-remove' : 'woofc-item';
 
-								$cart_html .= '<div class="' . esc_attr( apply_filters( 'woocommerce_cart_item_class', 'woofc-item', $cart_item, $cart_item_key ) ) . '" data-key="' . esc_attr( $cart_item_key ) . '" data-name="' . esc_attr( $_product->get_name() ) . '">';
+								$cart_html .= '<div class="' . esc_attr( apply_filters( 'woocommerce_cart_item_class', $_class, $cart_item, $cart_item_key ) ) . '" data-key="' . esc_attr( $cart_item_key ) . '" data-name="' . esc_attr( $_product->get_name() ) . '">';
 								$cart_html .= apply_filters( 'woofc_above_item_inner', '', $cart_item );
 								$cart_html .= '<div class="woofc-item-inner">';
 								$cart_html .= '<div class="woofc-item-thumb">';
 
-								if ( ( $_link !== 'no' ) && ! empty( $_product_link ) ) {
-									$cart_item_thumbnail = sprintf( '<a ' . ( $_link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $_link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_image() );
+								if ( ( $link !== 'no' ) && ! empty( $_product_link ) ) {
+									$cart_item_thumbnail = sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_image() );
 								} else {
 									$cart_item_thumbnail = $_product->get_image();
 								}
@@ -1141,8 +1172,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 								$cart_html .= '<span class="woofc-item-title">';
 
-								if ( ( $_link !== 'no' ) && ! empty( $_product_link ) ) {
-									$cart_item_name = sprintf( '<a ' . ( $_link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $_link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_name() );
+								if ( ( $link !== 'no' ) && ! empty( $_product_link ) ) {
+									$cart_item_name = sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_name() );
 								} else {
 									$cart_item_name = $_product->get_name();
 								}
@@ -1170,7 +1201,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$min_value = apply_filters( 'woocommerce_quantity_input_min', $_product->get_min_purchase_quantity(), $_product );
 								$max_value = apply_filters( 'woocommerce_quantity_input_max', $_product->get_max_purchase_quantity(), $_product );
 
-								if ( $_product->is_sold_individually() || ( $max_value && $min_value === $max_value ) || ! empty( $cart_item['woosb_parent_id'] ) || ! empty( $cart_item['wooco_parent_id'] ) ) {
+								if ( $_product->is_sold_individually() || ( $max_value && $min_value === $max_value ) || ! empty( $cart_item['woosb_parent_id'] ) || ! empty( $cart_item['wooco_parent_id'] ) || ! empty( $cart_item['woofs_parent_id'] ) ) {
 									$cart_item_quantity = $cart_item['quantity'];
 								} else {
 									$cart_item_qty            = isset( $cart_item['quantity'] ) ? wc_stock_amount( wp_unslash( $cart_item['quantity'] ) ) : $_product->get_min_purchase_quantity();
@@ -1186,11 +1217,20 @@ if ( ! function_exists( 'woofc_init' ) ) {
 											'max_value'   => $max_value
 										)
 									), $_product, false );
-									$cart_item_quantity       = '<span class="woofc-item-qty-minus">-</span>' . $cart_item_quantity_input . '<span class="woofc-item-qty-plus">+</span>';
+
+									if ( $plus_minus ) {
+										$cart_item_quantity = '<span class="woofc-item-qty-minus">-</span>' . $cart_item_quantity_input . '<span class="woofc-item-qty-plus">+</span>';
+									} else {
+										$cart_item_quantity = $cart_item_quantity_input;
+									}
 								}
 
-								$cart_html .= '<div class="woofc-item-qty"><div class="woofc-item-qty-inner">' . apply_filters( 'woocommerce_cart_item_quantity', $cart_item_quantity, $cart_item_key, $cart_item ) . '</div></div><!-- /.woofc-item-qty -->';
-								$cart_html .= apply_filters( 'woocommerce_cart_item_remove_link', '<span class="woofc-item-remove"><span class="hint--left" aria-label="' . esc_attr( self::localization( 'remove', esc_html__( 'Remove', 'woo-fly-cart' ) ) ) . '"><i class="woofc-icon-icon10"></i></span></span>', $cart_item_key );
+								$cart_html .= '<div class="woofc-item-qty ' . ( $plus_minus ? 'woofc-item-qty-plus-minus' : '' ) . '"><div class="woofc-item-qty-inner">' . apply_filters( 'woocommerce_cart_item_quantity', $cart_item_quantity, $cart_item_key, $cart_item ) . '</div></div><!-- /.woofc-item-qty -->';
+
+								if ( $remove ) {
+									$cart_html .= apply_filters( 'woocommerce_cart_item_remove_link', '<span class="woofc-item-remove"><span class="hint--left" aria-label="' . esc_attr( self::localization( 'remove', esc_html__( 'Remove', 'woo-fly-cart' ) ) ) . '"><i class="woofc-icon-icon10"></i></span></span>', $cart_item_key );
+								}
+
 								$cart_html .= '</div><!-- /.woofc-item-inner -->';
 								$cart_html .= apply_filters( 'woofc_below_item_inner', '', $cart_item );
 								$cart_html .= '</div><!-- /.woofc-item -->';

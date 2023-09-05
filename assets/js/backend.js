@@ -4,6 +4,8 @@
   $(function() {
     $('.woofc_color_picker').wpColorPicker();
     $('#woofc_count_icon').fontIconPicker();
+
+    woofc_init_options();
   });
 
   // choose background image
@@ -21,11 +23,9 @@
 
     // Create the media frame.
     woofc_file_frame = wp.media.frames.woofc_file_frame = wp.media({
-      title: 'Select a image to upload',
-      button: {
+      title: 'Select a image to upload', button: {
         text: 'Use this image',
-      },
-      multiple: false,	// Set to true to allow multiple files to be selected
+      }, multiple: false,	// Set to true to allow multiple files to be selected
     });
 
     // When an image is selected, run a callback.
@@ -49,4 +49,29 @@
     // Finally, open the modal
     woofc_file_frame.open();
   });
+
+  $(document).
+      on('change',
+          'select.woofc_style, select.woofc_instant_checkout, select.woofc_suggested',
+          function() {
+            woofc_init_options();
+          });
+
+  function woofc_init_options() {
+    var style = $('select.woofc_style').val();
+    var instant_checkout = $('select.woofc_instant_checkout').val();
+    var suggested = $('select.woofc_suggested').val();
+
+    // style
+    $('.woofc_hide_if_style').hide();
+    $('.woofc_show_if_style_' + style).show();
+
+    // instant_checkout
+    $('.woofc_hide_if_instant_checkout').hide();
+    $('.woofc_show_if_instant_checkout_' + instant_checkout).show();
+
+    // suggested
+    $('.woofc_hide_if_suggested').hide();
+    $('.woofc_show_if_suggested_' + suggested).show();
+  }
 })(jQuery);
