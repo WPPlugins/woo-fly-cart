@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.4.0
+Version: 5.4.1
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 7.4
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.0' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.1' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -44,8 +44,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 		if ( ! class_exists( 'WPCleverWoofc' ) && class_exists( 'WC_Product' ) ) {
 			class WPCleverWoofc {
-				protected static $settings = array();
-				protected static $localization = array();
+				protected static $settings = [];
+				protected static $localization = [];
 				protected static $instance = null;
 
 				public static function instance() {
@@ -138,13 +138,13 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					if ( apply_filters( 'woofc_perfect_scrollbar', self::get_setting( 'perfect_scrollbar', 'yes' ) ) === 'yes' ) {
 						wp_enqueue_style( 'perfect-scrollbar', WOOFC_URI . 'assets/perfect-scrollbar/css/perfect-scrollbar.min.css' );
 						wp_enqueue_style( 'perfect-scrollbar-wpc', WOOFC_URI . 'assets/perfect-scrollbar/css/custom-theme.css' );
-						wp_enqueue_script( 'perfect-scrollbar', WOOFC_URI . 'assets/perfect-scrollbar/js/perfect-scrollbar.jquery.min.js', array( 'jquery' ), WOOFC_VERSION, true );
+						wp_enqueue_script( 'perfect-scrollbar', WOOFC_URI . 'assets/perfect-scrollbar/js/perfect-scrollbar.jquery.min.js', [ 'jquery' ], WOOFC_VERSION, true );
 					}
 
 					// slick
 					if ( ( apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ) ) === 'yes' ) && ! empty( self::get_setting( 'suggested', [] ) ) ) {
 						wp_enqueue_style( 'slick', WOOFC_URI . 'assets/slick/slick.css' );
-						wp_enqueue_script( 'slick', WOOFC_URI . 'assets/slick/slick.min.js', array( 'jquery' ), WOOFC_VERSION, true );
+						wp_enqueue_script( 'slick', WOOFC_URI . 'assets/slick/slick.min.js', [ 'jquery' ], WOOFC_VERSION, true );
 					}
 
 					// main
@@ -153,7 +153,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					// css
-					wp_enqueue_style( 'woofc-frontend', WOOFC_URI . 'assets/css/frontend.css', array(), WOOFC_VERSION );
+					wp_enqueue_style( 'woofc-frontend', WOOFC_URI . 'assets/css/frontend.css', [], WOOFC_VERSION );
 					$color      = self::get_setting( 'color', '#cc6055' );
 					$bg_image   = self::get_setting( 'bg_image', '' ) !== '' ? wp_get_attachment_url( self::get_setting( 'bg_image', '' ) ) : '';
 					$inline_css = ".woofc-area.woofc-style-01 .woofc-inner, .woofc-area.woofc-style-03 .woofc-inner, .woofc-area.woofc-style-02 .woofc-area-bot .woofc-action .woofc-action-inner > div a:hover, .woofc-area.woofc-style-04 .woofc-area-bot .woofc-action .woofc-action-inner > div a:hover {
@@ -183,8 +183,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					wp_add_inline_style( 'woofc-frontend', $inline_css );
 
 					// js
-					wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', array( 'jquery', ), WOOFC_VERSION, true );
-					wp_localize_script( 'woofc-frontend', 'woofc_vars', array(
+					wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', [ 'jquery', ], WOOFC_VERSION, true );
+					wp_localize_script( 'woofc-frontend', 'woofc_vars', [
 							'ajax_url'              => admin_url( 'admin-ajax.php' ),
 							'nonce'                 => wp_create_nonce( 'woofc-security' ),
 							'scrollbar'             => self::get_setting( 'perfect_scrollbar', 'yes' ),
@@ -201,7 +201,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							'manual_show'           => self::get_setting( 'manual_show', '' ),
 							'reload'                => self::get_setting( 'reload', 'no' ),
 							'slick'                 => apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ) ),
-							'slick_params'          => apply_filters( 'woofc_slick_params', json_encode( apply_filters( 'woofc_slick_params_arr', array(
+							'slick_params'          => apply_filters( 'woofc_slick_params', json_encode( apply_filters( 'woofc_slick_params_arr', [
 								'slidesToShow'   => 1,
 								'slidesToScroll' => 1,
 								'dots'           => true,
@@ -209,30 +209,30 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								'autoplay'       => false,
 								'autoplaySpeed'  => 3000,
 								'rtl'            => is_rtl()
-							) ) ) ),
+							] ) ) ),
 							'is_cart'               => is_cart(),
 							'is_checkout'           => is_checkout(),
 							'cart_url'              => ( ( self::get_setting( 'hide_cart_checkout', 'no' ) === 'yes' ) && ( is_cart() || is_checkout() ) ) ? wc_get_cart_url() : '',
 							'hide_count_empty'      => self::get_setting( 'count_hide_empty', 'no' ),
 							'wc_checkout_js'        => defined( 'WC_PLUGIN_FILE' ) ? plugins_url( 'assets/js/frontend/checkout.js', WC_PLUGIN_FILE ) : '',
-						)
+						]
 					);
 				}
 
 				function admin_enqueue_scripts( $hook ) {
-					wp_enqueue_style( 'woofc-backend', WOOFC_URI . 'assets/css/backend.css', array(), WOOFC_VERSION );
+					wp_enqueue_style( 'woofc-backend', WOOFC_URI . 'assets/css/backend.css', [], WOOFC_VERSION );
 
 					if ( strpos( $hook, 'woofc' ) ) {
 						add_thickbox();
 						wp_enqueue_media();
 						wp_enqueue_style( 'wp-color-picker' );
 						wp_enqueue_style( 'fonticonpicker', WOOFC_URI . 'assets/fonticonpicker/css/jquery.fonticonpicker.css' );
-						wp_enqueue_script( 'fonticonpicker', WOOFC_URI . 'assets/fonticonpicker/js/jquery.fonticonpicker.min.js', array( 'jquery' ) );
+						wp_enqueue_script( 'fonticonpicker', WOOFC_URI . 'assets/fonticonpicker/js/jquery.fonticonpicker.min.js', [ 'jquery' ] );
 						wp_enqueue_style( 'woofc-fonts', WOOFC_URI . 'assets/css/fonts.css' );
-						wp_enqueue_script( 'woofc-backend', WOOFC_URI . 'assets/js/backend.js', array(
+						wp_enqueue_script( 'woofc-backend', WOOFC_URI . 'assets/js/backend.js', [
 							'jquery',
 							'wp-color-picker'
-						) );
+						] );
 					}
 				}
 
@@ -260,9 +260,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					if ( $plugin === $file ) {
-						$row_meta = array(
+						$row_meta = [
 							'support' => '<a href="' . esc_url( WOOFC_DISCUSSION ) . '" target="_blank">' . esc_html__( 'Community support', 'woo-fly-cart' ) . '</a>',
-						);
+						];
 
 						return array_merge( $links, $row_meta );
 					}
@@ -279,10 +279,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function admin_menu() {
-					add_submenu_page( 'wpclever', esc_html__( 'WPC Fly Cart', 'woo-fly-cart' ), esc_html__( 'Fly Cart', 'woo-fly-cart' ), 'manage_options', 'wpclever-woofc', array(
+					add_submenu_page( 'wpclever', esc_html__( 'WPC Fly Cart', 'woo-fly-cart' ), esc_html__( 'Fly Cart', 'woo-fly-cart' ), 'manage_options', 'wpclever-woofc', [
 						$this,
 						'admin_menu_content'
-					) );
+					] );
 				}
 
 				function admin_menu_content() {
@@ -443,13 +443,13 @@ if ( ! function_exists( 'woofc_init' ) ) {
 											<th><?php esc_html_e( 'Style', 'woo-fly-cart' ); ?></th>
 											<td>
 												<?php
-												$styles = apply_filters( 'woofc_styles', array(
+												$styles = apply_filters( 'woofc_styles', [
 													'01' => esc_html__( 'Color background', 'woo-fly-cart' ),
 													'02' => esc_html__( 'White background', 'woo-fly-cart' ),
 													'03' => esc_html__( 'Color background, no thumbnail', 'woo-fly-cart' ),
 													'04' => esc_html__( 'White background, no thumbnail', 'woo-fly-cart' ),
 													'05' => esc_html__( 'Background image', 'woo-fly-cart' ),
-												) );
+												] );
 
 												echo '<select name="woofc_settings[style]" class="woofc_style">';
 
@@ -498,7 +498,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 													<option value="yes_blank" <?php selected( $link, 'yes_blank' ); ?>><?php esc_html_e( 'Yes, open in the new tab', 'woo-fly-cart' ); ?></option>
 													<option value="yes_popup" <?php selected( $link, 'yes_popup' ); ?>><?php esc_html_e( 'Yes, open quick view popup', 'woo-fly-cart' ); ?></option>
 													<option value="no" <?php selected( $link, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-												</select> <span class="description">If you choose "Open quick view popup", please install <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=woo-smart-quick-view&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Smart Quick View">WPC Smart Quick View</a> to make it work.</span>
+												</select> <span class="description">If you choose "Open quick view popup", please install <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=woo-smart-quick-view&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Smart Quick View">WPC Smart Quick View</a> to make it work.</span>
 											</td>
 										</tr>
 										<tr>
@@ -548,7 +548,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												<select name="woofc_settings[save_for_later]">
 													<option value="yes" <?php selected( $save_for_later, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
 													<option value="no" <?php selected( $save_for_later, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-												</select> <span class="description">Show/hide the save for later button for each product. If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wc-save-for-later&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Save For Later">WPC Save For Later</a> to make it work.</span>
+												</select> <span class="description">Show/hide the save for later button for each product. If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wc-save-for-later&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Save For Later">WPC Save For Later</a> to make it work.</span>
 											</td>
 										</tr>
 										<tr>
@@ -576,7 +576,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												<select name="woofc_settings[coupon_listing]">
 													<option value="yes" <?php selected( $coupon_listing, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
 													<option value="no" <?php selected( $coupon_listing, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-coupon-listing&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Coupon Listing">WPC Coupon Listing</a> to make it work.</span>
+												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-coupon-listing&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Coupon Listing">WPC Coupon Listing</a> to make it work.</span>
 											</td>
 										</tr>
 										<tr>
@@ -605,7 +605,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												<select name="woofc_settings[free_shipping_bar]">
 													<option value="yes" <?php selected( $free_shipping_bar, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
 													<option value="no" <?php selected( $free_shipping_bar, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-free-shipping-bar&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Free Shipping Bar">WPC Free Shipping Bar</a> to make it work.</span>
+												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-free-shipping-bar&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Free Shipping Bar">WPC Free Shipping Bar</a> to make it work.</span>
 											</td>
 										</tr>
 										<tr>
@@ -657,19 +657,19 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												if ( ! is_array( $suggested ) ) {
 													switch ( (string) $suggested ) {
 														case 'cross_sells':
-															$suggested = array( 'cross_sells' );
+															$suggested = [ 'cross_sells' ];
 															break;
 														case 'related':
-															$suggested = array( 'related' );
+															$suggested = [ 'related' ];
 															break;
 														case 'both':
-															$suggested = array( 'related', 'cross_sells' );
+															$suggested = [ 'related', 'cross_sells' ];
 															break;
 														case 'none':
-															$suggested = array();
+															$suggested = [];
 															break;
 														default:
-															$suggested = array();
+															$suggested = [];
 													}
 												}
 												?>
@@ -679,6 +679,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												</label><br/>
 												<label><input type="checkbox" name="woofc_settings[suggested][]" value="cross_sells" <?php echo esc_attr( in_array( 'cross_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Cross-sells products', 'woo-fly-cart' ); ?>
 												</label>
+												<p><span class="description">You can use
+													<a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-custom-related-products&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Custom Related Products">WPC Custom Related Products</a> or
+														<a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-smart-linked-products&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Smart Linked Products">WPC Smart Linked Products</a> plugin to configure related/upsells/cross-sells in bulk with smart conditions.</span>
+												</p>
 											</td>
 										</tr>
 										<tr>
@@ -722,7 +726,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												<select name="woofc_settings[share]">
 													<option value="yes" <?php selected( $share, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
 													<option value="no" <?php selected( $share, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-share-cart&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Share Cart">WPC Share Cart</a> to make it work.</span>
+												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-share-cart&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Share Cart">WPC Share Cart</a> to make it work.</span>
 											</td>
 										</tr>
 										<tr>
@@ -840,12 +844,12 @@ if ( ! function_exists( 'woofc_init' ) ) {
 											<th><?php esc_html_e( 'Menu', 'woo-fly-cart' ); ?></th>
 											<td>
 												<?php
-												$nav_args    = array(
+												$nav_args    = [
 													'hide_empty' => false,
 													'fields'     => 'id=>name',
-												);
+												];
 												$nav_menus   = get_terms( 'nav_menu', $nav_args );
-												$saved_menus = self::get_setting( 'menus', array() );
+												$saved_menus = self::get_setting( 'menus', [] );
 
 												foreach ( $nav_menus as $nav_id => $nav_name ) {
 													echo '<label><input type="checkbox" name="woofc_settings[menus][]" value="' . esc_attr( $nav_id ) . '" ' . ( is_array( $saved_menus ) && in_array( $nav_id, $saved_menus, false ) ? 'checked' : '' ) . '/> ' . esc_html( $nav_name ) . '</label><br/>';
@@ -1036,7 +1040,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							}
 						}
 
-						echo json_encode( array( 'action' => 'update_qty' ) );
+						echo json_encode( [ 'action' => 'update_qty' ] );
 
 						wp_die();
 					}
@@ -1080,25 +1084,25 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					$plus_minus         = self::get_setting( 'plus_minus', 'yes' ) === 'yes';
 					$remove             = self::get_setting( 'remove', 'yes' ) === 'yes';
 					$suggested          = self::get_setting( 'suggested', [] );
-					$suggested_products = array();
+					$suggested_products = [];
 
 					// backward compatibility before 5.2.2
 					if ( ! is_array( $suggested ) ) {
 						switch ( (string) $suggested ) {
 							case 'cross_sells':
-								$suggested = array( 'cross_sells' );
+								$suggested = [ 'cross_sells' ];
 								break;
 							case 'related':
-								$suggested = array( 'related' );
+								$suggested = [ 'related' ];
 								break;
 							case 'both':
-								$suggested = array( 'related', 'cross_sells' );
+								$suggested = [ 'related', 'cross_sells' ];
 								break;
 							case 'none':
-								$suggested = array();
+								$suggested = [];
 								break;
 							default:
-								$suggested = array();
+								$suggested = [];
 						}
 					}
 
@@ -1222,18 +1226,18 @@ if ( ! function_exists( 'woofc_init' ) ) {
 									$cart_item_quantity = $cart_item['quantity'];
 								} else {
 									$cart_item_qty            = isset( $cart_item['quantity'] ) ? wc_stock_amount( wp_unslash( $cart_item['quantity'] ) ) : $product->get_min_purchase_quantity();
-									$cart_item_quantity_input = woocommerce_quantity_input( array(
-										'classes'     => array( 'input-text', 'woofc-qty', 'qty', 'text' ),
+									$cart_item_quantity_input = woocommerce_quantity_input( [
+										'classes'     => [ 'input-text', 'woofc-qty', 'qty', 'text' ],
 										'input_name'  => 'woofc_qty_' . $cart_item_key,
 										'input_value' => $cart_item_qty,
 										'min_value'   => $min_value,
 										'max_value'   => $max_value,
-										'woofc_qty'   => array(
+										'woofc_qty'   => [
 											'input_value' => $cart_item_qty,
 											'min_value'   => $min_value,
 											'max_value'   => $max_value
-										)
-									), $product, false );
+										]
+									], $product, false );
 
 									if ( $plus_minus ) {
 										$cart_item_quantity = '<span class="woofc-item-qty-minus">-</span>' . $cart_item_quantity_input . '<span class="woofc-item-qty-plus">+</span>';
@@ -1427,7 +1431,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 				function nav_menu_items( $items, $args ) {
 					$selected    = false;
-					$saved_menus = self::get_setting( 'menus', array() );
+					$saved_menus = self::get_setting( 'menus', [] );
 
 					if ( ! is_array( $saved_menus ) || empty( $saved_menus ) || ! property_exists( $args, 'menu' ) ) {
 						return $items;
@@ -1522,48 +1526,48 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function wpcsm_locations( $locations ) {
-					$locations['WPC Fly Cart'] = array(
-						'woofc_above_area'    => array(
+					$locations['WPC Fly Cart'] = [
+						'woofc_above_area'    => [
 							'hook'     => 'woofc_above_area',
 							'priority' => 10,
 							'name'     => esc_html__( 'Before cart', 'woo-fly-cart' ),
-						),
-						'woofc_below_area'    => array(
+						],
+						'woofc_below_area'    => [
 							'hook'     => 'woofc_below_area',
 							'priority' => 10,
 							'name'     => esc_html__( 'After cart', 'woo-fly-cart' ),
-						),
-						'woofc_above_items'   => array(
+						],
+						'woofc_above_items'   => [
 							'hook'     => 'woofc_above_items',
 							'priority' => 10,
 							'name'     => esc_html__( 'Before cart items', 'woo-fly-cart' ),
-						),
-						'woofc_below_items'   => array(
+						],
+						'woofc_below_items'   => [
 							'hook'     => 'woofc_below_items',
 							'priority' => 10,
 							'name'     => esc_html__( 'After cart items', 'woo-fly-cart' ),
-						),
-						'woofc_above_item'    => array(
+						],
+						'woofc_above_item'    => [
 							'hook'     => 'woofc_above_item',
 							'priority' => 10,
 							'name'     => esc_html__( 'Before cart item', 'woo-fly-cart' ),
-						),
-						'woofc_below_item'    => array(
+						],
+						'woofc_below_item'    => [
 							'hook'     => 'woofc_below_item',
 							'priority' => 10,
 							'name'     => esc_html__( 'After cart item', 'woo-fly-cart' ),
-						),
-						'woofc_above_buttons' => array(
+						],
+						'woofc_above_buttons' => [
 							'hook'     => 'woofc_above_buttons',
 							'priority' => 10,
 							'name'     => esc_html__( 'Before buttons', 'woo-fly-cart' ),
-						),
-						'woofc_below_buttons' => array(
+						],
+						'woofc_below_buttons' => [
 							'hook'     => 'woofc_below_buttons',
 							'priority' => 10,
 							'name'     => esc_html__( 'After buttons', 'woo-fly-cart' ),
-						),
-					);
+						],
+					];
 
 					return $locations;
 				}

@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, fly, cart, mini-cart, floating-cart, side-cart
 Requires at least: 4.0
 Tested up to: 6.1
-Stable tag: 5.4.0
+Stable tag: 5.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,10 +64,6 @@ Please try other plugins from us:
 - [WPC Sticky Add To Cart](https://wordpress.org/plugins/wpc-sticky-add-to-cart/ "WPC Sticky Add To Cart")
 - [WPC Smart Messages](https://wordpress.org/plugins/wpc-smart-messages/ "WPC Smart Messages")
 
-= Need support? =
-
-Visit [plugin documentation website](https://wpclever.net?utm_source=doc&utm_medium=woofc&utm_campaign=wporg "plugin documentation").
-
 == Installation ==
 
 1. Please make sure that you installed WooCommerce
@@ -77,6 +73,9 @@ Visit [plugin documentation website](https://wpclever.net?utm_source=doc&utm_med
 5. Now, whenever you add product into the cart, the mini cart will be shown
 
 == Changelog ==
+
+= 5.4.1 =
+* Fixed: Minor JS issues in the backend
 
 = 5.4.0 =
 * Added: Option to enable/disable carousel for suggested products
