@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, fly, cart, mini-cart, floating-cart, side-cart
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 5.4.7
+Stable tag: 5.4.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,9 @@ Please try other plugins from us:
 5. Now, whenever you add product into the cart, the mini cart will be shown
 
 == Changelog ==
+
+= 5.4.8 =
+* Fixed: Minor JS issue
 
 = 5.4.7 =
 * Added: Compatible with WPC Estimated Delivery Date

@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.4.7
+Version: 5.4.8
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,14 +11,14 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.2
 WC requires at least: 3.0
-WC tested up to: 7.6
+WC tested up to: 7.7
 */
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.7' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.8' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -1533,16 +1533,18 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						echo '<div class="woofc-overlay"></div>';
 					}
 
-					if ( ( isset( $_POST['add-to-cart'] ) || isset( $_GET['add-to-cart'] ) ) && ( self::get_setting( 'auto_show_normal', 'yes' ) === 'yes' ) ) {
-						?>
-						<script>
-                          jQuery(document).ready(function() {
-                            setTimeout(function() {
-                              woofc_show_cart();
-                            }, 1000);
-                          });
-						</script>
-						<?php
+					if ( self::get_setting( 'auto_show_normal', 'yes' ) === 'yes' ) {
+						if ( isset( $_POST['add-to-cart'] ) || isset( $_GET['add-to-cart'] ) || isset( $_REQUEST['product_added_to_cart'] ) ) {
+							?>
+							<script>
+                              jQuery(document).ready(function() {
+                                setTimeout(function() {
+                                  woofc_show_cart();
+                                }, 1000);
+                              });
+							</script>
+							<?php
+						}
 					}
 				}
 
