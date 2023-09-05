@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.3.3
+Version: 5.4.0
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,12 +11,12 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.1
 WC requires at least: 3.0
-WC tested up to: 7.3
+WC tested up to: 7.4
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.3.3' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.0' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -142,7 +142,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					// slick
-					if ( ( apply_filters( 'woofc_slick', 'yes' ) === 'yes' ) && ! empty( self::get_setting( 'suggested', [] ) ) ) {
+					if ( ( apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ) ) === 'yes' ) && ! empty( self::get_setting( 'suggested', [] ) ) ) {
 						wp_enqueue_style( 'slick', WOOFC_URI . 'assets/slick/slick.css' );
 						wp_enqueue_script( 'slick', WOOFC_URI . 'assets/slick/slick.min.js', array( 'jquery' ), WOOFC_VERSION, true );
 					}
@@ -200,7 +200,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							'removed_text'          => self::localization( 'removed', esc_html__( '%s was removed.', 'woo-fly-cart' ) ),
 							'manual_show'           => self::get_setting( 'manual_show', '' ),
 							'reload'                => self::get_setting( 'reload', 'no' ),
-							'slick'                 => apply_filters( 'woofc_slick', 'yes' ),
+							'slick'                 => apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ) ),
 							'slick_params'          => apply_filters( 'woofc_slick_params', json_encode( apply_filters( 'woofc_slick_params_arr', array(
 								'slidesToShow'   => 1,
 								'slidesToScroll' => 1,
@@ -288,46 +288,39 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				function admin_menu_content() {
 					$active_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'settings';
 					?>
-                    <div class="wpclever_settings_page wrap">
-                        <h1 class="wpclever_settings_page_title"><?php echo esc_html__( 'WPC Fly Cart', 'woo-fly-cart' ) . ' ' . WOOFC_VERSION; ?></h1>
-                        <div class="wpclever_settings_page_desc about-text">
-                            <p>
+					<div class="wpclever_settings_page wrap">
+						<h1 class="wpclever_settings_page_title"><?php echo esc_html__( 'WPC Fly Cart', 'woo-fly-cart' ) . ' ' . WOOFC_VERSION; ?></h1>
+						<div class="wpclever_settings_page_desc about-text">
+							<p>
 								<?php printf( esc_html__( 'Thank you for using our plugin! If you are satisfied, please reward it a full five-star %s rating.', 'woo-fly-cart' ), '<span style="color:#ffb900">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' ); ?>
-                                <br/>
-                                <a href="<?php echo esc_url( WOOFC_REVIEWS ); ?>"
-                                   target="_blank"><?php esc_html_e( 'Reviews', 'woo-fly-cart' ); ?></a> | <a
-                                        href="<?php echo esc_url( WOOFC_CHANGELOG ); ?>"
-                                        target="_blank"><?php esc_html_e( 'Changelog', 'woo-fly-cart' ); ?></a>
-                                | <a href="<?php echo esc_url( WOOFC_DISCUSSION ); ?>"
-                                     target="_blank"><?php esc_html_e( 'Discussion', 'woo-fly-cart' ); ?></a>
-                            </p>
-                        </div>
+								<br/>
+								<a href="<?php echo esc_url( WOOFC_REVIEWS ); ?>" target="_blank"><?php esc_html_e( 'Reviews', 'woo-fly-cart' ); ?></a> |
+								<a href="<?php echo esc_url( WOOFC_CHANGELOG ); ?>" target="_blank"><?php esc_html_e( 'Changelog', 'woo-fly-cart' ); ?></a> |
+								<a href="<?php echo esc_url( WOOFC_DISCUSSION ); ?>" target="_blank"><?php esc_html_e( 'Discussion', 'woo-fly-cart' ); ?></a>
+							</p>
+						</div>
 						<?php if ( isset( $_GET['settings-updated'] ) && $_GET['settings-updated'] ) { ?>
-                            <div class="notice notice-success is-dismissible">
-                                <p><?php esc_html_e( 'Settings updated.', 'woo-fly-cart' ); ?></p>
-                            </div>
+							<div class="notice notice-success is-dismissible">
+								<p><?php esc_html_e( 'Settings updated.', 'woo-fly-cart' ); ?></p>
+							</div>
 						<?php } ?>
-                        <div class="wpclever_settings_page_nav">
-                            <h2 class="nav-tab-wrapper">
-                                <a href="<?php echo admin_url( 'admin.php?page=wpclever-woofc&tab=settings' ); ?>"
-                                   class="<?php echo esc_attr( $active_tab === 'settings' ? 'nav-tab nav-tab-active' : 'nav-tab' ); ?>">
+						<div class="wpclever_settings_page_nav">
+							<h2 class="nav-tab-wrapper">
+								<a href="<?php echo admin_url( 'admin.php?page=wpclever-woofc&tab=settings' ); ?>" class="<?php echo esc_attr( $active_tab === 'settings' ? 'nav-tab nav-tab-active' : 'nav-tab' ); ?>">
 									<?php esc_html_e( 'Settings', 'woo-fly-cart' ); ?>
-                                </a>
-                                <a href="<?php echo admin_url( 'admin.php?page=wpclever-woofc&tab=localization' ); ?>"
-                                   class="<?php echo esc_attr( $active_tab === 'localization' ? 'nav-tab nav-tab-active' : 'nav-tab' ); ?>">
+								</a>
+								<a href="<?php echo admin_url( 'admin.php?page=wpclever-woofc&tab=localization' ); ?>" class="<?php echo esc_attr( $active_tab === 'localization' ? 'nav-tab nav-tab-active' : 'nav-tab' ); ?>">
 									<?php esc_html_e( 'Localization', 'woo-fly-cart' ); ?>
-                                </a>
-                                <a href="<?php echo admin_url( 'admin.php?page=wpclever-woofc&tab=premium' ); ?>"
-                                   class="<?php echo esc_attr( $active_tab === 'premium' ? 'nav-tab nav-tab-active' : 'nav-tab' ); ?>"
-                                   style="color: #c9356e">
+								</a>
+								<a href="<?php echo admin_url( 'admin.php?page=wpclever-woofc&tab=premium' ); ?>" class="<?php echo esc_attr( $active_tab === 'premium' ? 'nav-tab nav-tab-active' : 'nav-tab' ); ?>" style="color: #c9356e">
 									<?php esc_html_e( 'Premium Version', 'woo-fly-cart' ); ?>
-                                </a>
-                                <a href="<?php echo admin_url( 'admin.php?page=wpclever-kit' ); ?>" class="nav-tab">
+								</a>
+								<a href="<?php echo admin_url( 'admin.php?page=wpclever-kit' ); ?>" class="nav-tab">
 									<?php esc_html_e( 'Essential Kit', 'woo-fly-cart' ); ?>
-                                </a>
-                            </h2>
-                        </div>
-                        <div class="wpclever_settings_page_content">
+								</a>
+							</h2>
+						</div>
+						<div class="wpclever_settings_page_content">
 							<?php if ( $active_tab === 'settings' ) {
 								$default_style         = apply_filters( 'woofc_default_style', '01' );
 								$auto_show_ajax        = self::get_setting( 'auto_show_ajax', 'yes' );
@@ -356,6 +349,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$instant_checkout      = self::get_setting( 'instant_checkout', 'no' );
 								$instant_checkout_open = self::get_setting( 'instant_checkout_open', 'no' );
 								$suggested             = self::get_setting( 'suggested', [] );
+								$suggested_carousel    = self::get_setting( 'suggested_carousel', 'yes' );
 								$empty                 = self::get_setting( 'empty', 'no' );
 								$confirm_empty         = self::get_setting( 'confirm_empty', 'no' );
 								$share                 = self::get_setting( 'share', 'yes' );
@@ -368,86 +362,86 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$count_position        = self::get_setting( 'count_position', 'bottom-left' );
 								$count_hide_empty      = self::get_setting( 'count_hide_empty', 'no' );
 								?>
-                                <form method="post" action="options.php">
-                                    <table class="form-table">
-                                        <tr class="heading">
-                                            <th><?php esc_html_e( 'General', 'woo-fly-cart' ); ?></th>
-                                            <td><?php esc_html_e( 'General settings for the fly cart.', 'woo-fly-cart' ); ?></td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Open on AJAX add to cart', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[auto_show_ajax]">
-                                                    <option value="yes" <?php selected( $auto_show_ajax, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $auto_show_ajax, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php printf( esc_html__( 'The fly cart will be opened immediately after whenever click to AJAX Add to cart buttons? See %s "Add to cart behaviour" setting %s', 'woo-fly-cart' ), '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=products&section=display' ) . '" target="_blank">', '</a>.' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Open on normal add to cart', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[auto_show_normal]">
-                                                    <option value="yes" <?php selected( $auto_show_normal, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $auto_show_normal, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'The fly cart will be opened immediately after whenever click to normal Add to cart buttons (AJAX is not enable) or Add to cart button in single product page?', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Reverse items', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[reverse_items]">
-                                                    <option value="yes" <?php selected( $reverse_items, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $reverse_items, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Overlay layer', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[overlay_layer]">
-                                                    <option value="yes" <?php selected( $overlay_layer, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $overlay_layer, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'If you hide the overlay layer, the buyer still can work on your site when the fly cart is opening.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row"><?php esc_html_e( 'Use perfect-scrollbar', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[perfect_scrollbar]">
-                                                    <option value="yes" <?php selected( $perfect_scrollbar, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $perfect_scrollbar, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php printf( esc_html__( 'Read more about %s', 'woo-fly-cart' ), '<a href="https://github.com/mdbootstrap/perfect-scrollbar" target="_blank">perfect-scrollbar</a>' ); ?>.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Position', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[position]">
-                                                    <option value="01" <?php selected( $position, '01' ); ?>><?php esc_html_e( 'Right', 'woo-fly-cart' ); ?></option>
-                                                    <option value="02" <?php selected( $position, '02' ); ?>><?php esc_html_e( 'Left', 'woo-fly-cart' ); ?></option>
-                                                    <option value="03" <?php selected( $position, '03' ); ?>><?php esc_html_e( 'Top', 'woo-fly-cart' ); ?></option>
-                                                    <option value="04" <?php selected( $position, '04' ); ?>><?php esc_html_e( 'Bottom', 'woo-fly-cart' ); ?></option>
-                                                    <option value="05" <?php selected( $position, '05' ); ?>><?php esc_html_e( 'Center', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Effect', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[effect]">
-                                                    <option value="yes" <?php selected( $effect, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $effect, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Enable/disable slide effect.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Style', 'woo-fly-cart' ); ?></th>
-                                            <td>
+								<form method="post" action="options.php">
+									<table class="form-table">
+										<tr class="heading">
+											<th><?php esc_html_e( 'General', 'woo-fly-cart' ); ?></th>
+											<td><?php esc_html_e( 'General settings for the fly cart.', 'woo-fly-cart' ); ?></td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Open on AJAX add to cart', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[auto_show_ajax]">
+													<option value="yes" <?php selected( $auto_show_ajax, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $auto_show_ajax, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php printf( esc_html__( 'The fly cart will be opened immediately after whenever click to AJAX Add to cart buttons? See %s "Add to cart behaviour" setting %s', 'woo-fly-cart' ), '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=products&section=display' ) . '" target="_blank">', '</a>.' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Open on normal add to cart', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[auto_show_normal]">
+													<option value="yes" <?php selected( $auto_show_normal, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $auto_show_normal, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'The fly cart will be opened immediately after whenever click to normal Add to cart buttons (AJAX is not enable) or Add to cart button in single product page?', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Reverse items', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[reverse_items]">
+													<option value="yes" <?php selected( $reverse_items, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $reverse_items, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Overlay layer', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[overlay_layer]">
+													<option value="yes" <?php selected( $overlay_layer, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $overlay_layer, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'If you hide the overlay layer, the buyer still can work on your site when the fly cart is opening.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th scope="row"><?php esc_html_e( 'Use perfect-scrollbar', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[perfect_scrollbar]">
+													<option value="yes" <?php selected( $perfect_scrollbar, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $perfect_scrollbar, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php printf( esc_html__( 'Read more about %s', 'woo-fly-cart' ), '<a href="https://github.com/mdbootstrap/perfect-scrollbar" target="_blank">perfect-scrollbar</a>' ); ?>.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Position', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[position]">
+													<option value="01" <?php selected( $position, '01' ); ?>><?php esc_html_e( 'Right', 'woo-fly-cart' ); ?></option>
+													<option value="02" <?php selected( $position, '02' ); ?>><?php esc_html_e( 'Left', 'woo-fly-cart' ); ?></option>
+													<option value="03" <?php selected( $position, '03' ); ?>><?php esc_html_e( 'Top', 'woo-fly-cart' ); ?></option>
+													<option value="04" <?php selected( $position, '04' ); ?>><?php esc_html_e( 'Bottom', 'woo-fly-cart' ); ?></option>
+													<option value="05" <?php selected( $position, '05' ); ?>><?php esc_html_e( 'Center', 'woo-fly-cart' ); ?></option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Effect', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[effect]">
+													<option value="yes" <?php selected( $effect, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $effect, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Enable/disable slide effect.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Style', 'woo-fly-cart' ); ?></th>
+											<td>
 												<?php
 												$styles = apply_filters( 'woofc_styles', array(
 													'01' => esc_html__( 'Color background', 'woo-fly-cart' ),
@@ -465,217 +459,199 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 												echo '</select>';
 												?>
-                                            </td>
-                                        </tr>
-                                        <tr class="woofc_hide_if_style woofc_show_if_style_01 woofc_show_if_style_02 woofc_show_if_style_03 woofc_show_if_style_04">
-                                            <th><?php esc_html_e( 'Color', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" name="woofc_settings[color]" id="woofc_color"
-                                                       value="<?php echo self::get_setting( 'color', '#cc6055' ); ?>"
-                                                       class="woofc_color_picker"/>
-                                                <span class="description"><?php printf( esc_html__( 'Background or text color of selected style, default %s', 'woo-fly-cart' ), '<code>#cc6055</code>' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr class="woofc_hide_if_style woofc_show_if_style_05">
-                                            <th><?php esc_html_e( 'Background image', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <div class="woofc_image_preview" id="woofc_image_preview">
+											</td>
+										</tr>
+										<tr class="woofc_hide_if_style woofc_show_if_style_01 woofc_show_if_style_02 woofc_show_if_style_03 woofc_show_if_style_04">
+											<th><?php esc_html_e( 'Color', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" name="woofc_settings[color]" id="woofc_color" value="<?php echo self::get_setting( 'color', '#cc6055' ); ?>" class="woofc_color_picker"/>
+												<span class="description"><?php printf( esc_html__( 'Background or text color of selected style, default %s', 'woo-fly-cart' ), '<code>#cc6055</code>' ); ?></span>
+											</td>
+										</tr>
+										<tr class="woofc_hide_if_style woofc_show_if_style_05">
+											<th><?php esc_html_e( 'Background image', 'woo-fly-cart' ); ?></th>
+											<td>
+												<div class="woofc_image_preview" id="woofc_image_preview">
 													<?php if ( self::get_setting( 'bg_image', '' ) !== '' ) {
 														echo '<img src="' . wp_get_attachment_url( self::get_setting( 'bg_image', '' ) ) . '"/>';
 													} ?>
-                                                </div>
-                                                <input id="woofc_upload_image_button" type="button" class="button"
-                                                       value="<?php esc_html_e( 'Upload image', 'woo-fly-cart' ); ?>"/>
-                                                <input type="hidden" name="woofc_settings[bg_image]"
-                                                       id="woofc_image_attachment_url"
-                                                       value="<?php echo self::get_setting( 'bg_image', '' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Close button', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[close]">
-                                                    <option value="yes" <?php selected( $close, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $close, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Show/hide the close button.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Link to individual product', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[link]">
-                                                    <option value="yes" <?php selected( $link, 'yes' ); ?>><?php esc_html_e( 'Yes, open in the same tab', 'woo-fly-cart' ); ?></option>
-                                                    <option value="yes_blank" <?php selected( $link, 'yes_blank' ); ?>><?php esc_html_e( 'Yes, open in the new tab', 'woo-fly-cart' ); ?></option>
-                                                    <option value="yes_popup" <?php selected( $link, 'yes_popup' ); ?>><?php esc_html_e( 'Yes, open quick view popup', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $link, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description">If you choose "Open quick view popup", please install <a
-                                                            href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=woo-smart-quick-view&TB_iframe=true&width=800&height=550' ) ); ?>"
-                                                            class="thickbox" title="Install WPC Smart Quick View">WPC Smart Quick View</a> to make it work.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Item price', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[price]">
-                                                    <option value="no" <?php selected( $price, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                    <option value="price" <?php selected( $price, 'price' ); ?>><?php esc_html_e( 'Price', 'woo-fly-cart' ); ?></option>
-                                                    <option value="subtotal" <?php selected( $price, 'subtotal' ); ?>><?php esc_html_e( 'Subtotal', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Show/hide the item price or subtotal under title.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Item data', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[data]">
-                                                    <option value="yes" <?php selected( $data, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $data, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Show/hide the item data under title.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Plus/minus button', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[plus_minus]">
-                                                    <option value="yes" <?php selected( $plus_minus, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $plus_minus, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Show/hide the plus/minus button.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Item remove', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[remove]">
-                                                    <option value="yes" <?php selected( $remove, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $remove, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Show/hide the remove button for each item.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Save for later', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[save_for_later]">
-                                                    <option value="yes" <?php selected( $save_for_later, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $save_for_later, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description">Show/hide the save for later button for each product. If you enable this option, please install and activate <a
-                                                            href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wc-save-for-later&TB_iframe=true&width=800&height=550' ) ); ?>"
-                                                            class="thickbox" title="Install WPC Save For Later">WPC Save For Later</a> to make it work.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Subtotal', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[subtotal]">
-                                                    <option value="yes" <?php selected( $subtotal, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $subtotal, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Coupon', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[coupon]">
-                                                    <option value="yes" <?php selected( $coupon, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $coupon, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Coupon listing', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[coupon_listing]">
-                                                    <option value="yes" <?php selected( $coupon_listing, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $coupon_listing, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description">If you enable this option, please install and activate <a
-                                                            href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-coupon-listing&TB_iframe=true&width=800&height=550' ) ); ?>"
-                                                            class="thickbox" title="Install WPC Coupon Listing">WPC Coupon Listing</a> to make it work.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Shipping cost', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[shipping_cost]">
-                                                    <option value="yes" <?php selected( $shipping_cost, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $shipping_cost, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Shipping calculator', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[shipping_calculator]">
-                                                    <option value="yes" <?php selected( $shipping_calculator, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $shipping_calculator, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Free shipping bar', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[free_shipping_bar]">
-                                                    <option value="yes" <?php selected( $free_shipping_bar, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $free_shipping_bar, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description">If you enable this option, please install and activate <a
-                                                            href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-free-shipping-bar&TB_iframe=true&width=800&height=550' ) ); ?>"
-                                                            class="thickbox" title="Install WPC Free Shipping Bar">WPC Free Shipping Bar</a> to make it work.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Total', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[total]">
-                                                    <option value="yes" <?php selected( $total, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $total, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Action buttons', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[buttons]">
-                                                    <option value="01" <?php selected( $buttons, '01' ); ?>><?php esc_html_e( 'Cart & Checkout', 'woo-fly-cart' ); ?></option>
-                                                    <option value="02" <?php selected( $buttons, '02' ); ?>><?php esc_html_e( 'Cart only', 'woo-fly-cart' ); ?></option>
-                                                    <option value="03" <?php selected( $buttons, '03' ); ?>><?php esc_html_e( 'Checkout only', 'woo-fly-cart' ); ?></option>
-                                                    <option value="hide" <?php selected( $buttons, 'hide' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Instant checkout', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[instant_checkout]"
-                                                        class="woofc_instant_checkout">
-                                                    <option value="yes" <?php selected( $instant_checkout, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $instant_checkout, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'If enable this option, buyer can checkout directly on the fly cart.', 'woo-fly-cart' ); ?></span>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
-                                            </td>
-                                        </tr>
-                                        <tr class="woofc_hide_if_instant_checkout woofc_show_if_instant_checkout_yes">
-                                            <th><?php esc_html_e( 'Open instant checkout immediately', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[instant_checkout_open]">
-                                                    <option value="yes" <?php selected( $instant_checkout_open, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $instant_checkout_open, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Open instant checkout form immediately after adding a product to the cart.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Suggested products', 'woo-fly-cart' ); ?></th>
-                                            <td>
+												</div>
+												<input id="woofc_upload_image_button" type="button" class="button" value="<?php esc_html_e( 'Upload image', 'woo-fly-cart' ); ?>"/>
+												<input type="hidden" name="woofc_settings[bg_image]" id="woofc_image_attachment_url" value="<?php echo self::get_setting( 'bg_image', '' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Close button', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[close]">
+													<option value="yes" <?php selected( $close, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $close, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Show/hide the close button.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Link to individual product', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[link]">
+													<option value="yes" <?php selected( $link, 'yes' ); ?>><?php esc_html_e( 'Yes, open in the same tab', 'woo-fly-cart' ); ?></option>
+													<option value="yes_blank" <?php selected( $link, 'yes_blank' ); ?>><?php esc_html_e( 'Yes, open in the new tab', 'woo-fly-cart' ); ?></option>
+													<option value="yes_popup" <?php selected( $link, 'yes_popup' ); ?>><?php esc_html_e( 'Yes, open quick view popup', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $link, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select> <span class="description">If you choose "Open quick view popup", please install <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=woo-smart-quick-view&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Smart Quick View">WPC Smart Quick View</a> to make it work.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Item price', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[price]">
+													<option value="no" <?php selected( $price, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+													<option value="price" <?php selected( $price, 'price' ); ?>><?php esc_html_e( 'Price', 'woo-fly-cart' ); ?></option>
+													<option value="subtotal" <?php selected( $price, 'subtotal' ); ?>><?php esc_html_e( 'Subtotal', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Show/hide the item price or subtotal under title.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Item data', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[data]">
+													<option value="yes" <?php selected( $data, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $data, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Show/hide the item data under title.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Plus/minus button', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[plus_minus]">
+													<option value="yes" <?php selected( $plus_minus, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $plus_minus, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Show/hide the plus/minus button.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Item remove', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[remove]">
+													<option value="yes" <?php selected( $remove, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $remove, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Show/hide the remove button for each item.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Save for later', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[save_for_later]">
+													<option value="yes" <?php selected( $save_for_later, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $save_for_later, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select> <span class="description">Show/hide the save for later button for each product. If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wc-save-for-later&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Save For Later">WPC Save For Later</a> to make it work.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Subtotal', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[subtotal]">
+													<option value="yes" <?php selected( $subtotal, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $subtotal, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Coupon', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[coupon]">
+													<option value="yes" <?php selected( $coupon, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $coupon, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span style="color: #c9356e">This feature is available for Premium Version only.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Coupon listing', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[coupon_listing]">
+													<option value="yes" <?php selected( $coupon_listing, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $coupon_listing, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-coupon-listing&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Coupon Listing">WPC Coupon Listing</a> to make it work.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Shipping cost', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[shipping_cost]">
+													<option value="yes" <?php selected( $shipping_cost, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $shipping_cost, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span style="color: #c9356e">This feature is available for Premium Version only.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Shipping calculator', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[shipping_calculator]">
+													<option value="yes" <?php selected( $shipping_calculator, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $shipping_calculator, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span style="color: #c9356e">This feature is available for Premium Version only.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Free shipping bar', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[free_shipping_bar]">
+													<option value="yes" <?php selected( $free_shipping_bar, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $free_shipping_bar, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-free-shipping-bar&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Free Shipping Bar">WPC Free Shipping Bar</a> to make it work.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Total', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[total]">
+													<option value="yes" <?php selected( $total, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $total, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Action buttons', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[buttons]">
+													<option value="01" <?php selected( $buttons, '01' ); ?>><?php esc_html_e( 'Cart & Checkout', 'woo-fly-cart' ); ?></option>
+													<option value="02" <?php selected( $buttons, '02' ); ?>><?php esc_html_e( 'Cart only', 'woo-fly-cart' ); ?></option>
+													<option value="03" <?php selected( $buttons, '03' ); ?>><?php esc_html_e( 'Checkout only', 'woo-fly-cart' ); ?></option>
+													<option value="hide" <?php selected( $buttons, 'hide' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Instant checkout', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[instant_checkout]" class="woofc_instant_checkout">
+													<option value="yes" <?php selected( $instant_checkout, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $instant_checkout, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'If enable this option, buyer can checkout directly on the fly cart.', 'woo-fly-cart' ); ?></span>
+												<span style="color: #c9356e">This feature is available for Premium Version only.</span>
+											</td>
+										</tr>
+										<tr class="woofc_hide_if_instant_checkout woofc_show_if_instant_checkout_yes">
+											<th><?php esc_html_e( 'Open instant checkout immediately', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[instant_checkout_open]">
+													<option value="yes" <?php selected( $instant_checkout_open, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $instant_checkout_open, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Open instant checkout form immediately after adding a product to the cart.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Suggested products', 'woo-fly-cart' ); ?></th>
+											<td>
 												<?php
 												// backward compatibility before 5.2.2
 												if ( ! is_array( $suggested ) ) {
@@ -697,144 +673,143 @@ if ( ! function_exists( 'woofc_init' ) ) {
 													}
 												}
 												?>
-                                                <label><input type="checkbox" name="woofc_settings[suggested][]"
-                                                              value="related" <?php echo esc_attr( in_array( 'related', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Related products', 'woo-fly-cart' ); ?>
-                                                </label><br/>
-                                                <label><input type="checkbox" name="woofc_settings[suggested][]"
-                                                              value="cross_sells" <?php echo esc_attr( in_array( 'cross_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Cross-Sells products', 'woo-fly-cart' ); ?>
-                                                </label><br/>
-                                                <label><input type="checkbox" name="woofc_settings[suggested][]"
-                                                              value="up_sells" <?php echo esc_attr( in_array( 'up_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Up-Sells products', 'woo-fly-cart' ); ?>
-                                                </label><br/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Suggested products limit', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="number" min="1" step="1"
-                                                       name="woofc_settings[suggested_limit]"
-                                                       value="<?php echo esc_attr( self::get_setting( 'suggested_limit', 10 ) ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Empty cart', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[empty]">
-                                                    <option value="yes" <?php selected( $empty, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $empty, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Show/hide the empty cart button under the product list.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Confirm empty', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[confirm_empty]">
-                                                    <option value="yes" <?php selected( $confirm_empty, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $confirm_empty, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Enable/disable confirm before emptying the cart.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Share cart', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[share]">
-                                                    <option value="yes" <?php selected( $share, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $share, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description">If you enable this option, please install and activate <a
-                                                            href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-share-cart&TB_iframe=true&width=800&height=550' ) ); ?>"
-                                                            class="thickbox" title="Install WPC Share Cart">WPC Share Cart</a> to make it work.</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Continue shopping', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[continue]">
-                                                    <option value="yes" <?php selected( $continue, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $continue, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Show/hide the continue shopping button at the end of fly cart.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Continue shopping URL', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="url" class="regular-text code"
-                                                       name="woofc_settings[continue_url]"
-                                                       value="<?php echo self::get_setting( 'continue_url', '' ); ?>"/>
-                                                <span class="description"><?php esc_html_e( 'Custom URL for "continue shopping" button. By default, only close the fly cart when clicking on this button.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Confirm remove', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[confirm_remove]">
-                                                    <option value="yes" <?php selected( $confirm_remove, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $confirm_remove, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Enable/disable confirm before removing a product.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Undo remove', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[undo_remove]">
-                                                    <option value="yes" <?php selected( $undo_remove, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $undo_remove, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Enable/disable undo after removing a product.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Reload the cart', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[reload]">
-                                                    <option value="yes" <?php selected( $reload, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $reload, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'The cart will be reloaded when opening the page? If you use the cache for your site, please turn on this option.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Hide on Cart & Checkout', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[hide_cart_checkout]">
-                                                    <option value="yes" <?php selected( $hide_cart_checkout, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $hide_cart_checkout, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Hide the fly cart on the Cart and Checkout page.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr class="heading">
-                                            <th><?php esc_html_e( 'Bubble', 'woo-fly-cart' ); ?></th>
-                                            <td><?php esc_html_e( 'Settings for the bubble.', 'woo-fly-cart' ); ?></td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Enable', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[count]">
-                                                    <option value="yes" <?php selected( $count, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $count, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Position', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[count_position]">
-                                                    <option value="top-left" <?php selected( $count_position, 'top-left' ); ?>><?php esc_html_e( 'Top Left', 'woo-fly-cart' ); ?></option>
-                                                    <option value="top-right" <?php selected( $count_position, 'top-right' ); ?>><?php esc_html_e( 'Top Right', 'woo-fly-cart' ); ?></option>
-                                                    <option value="bottom-left" <?php selected( $count_position, 'bottom-left' ); ?>><?php esc_html_e( 'Bottom Left', 'woo-fly-cart' ); ?></option>
-                                                    <option value="bottom-right" <?php selected( $count_position, 'bottom-right' ); ?>><?php esc_html_e( 'Bottom Right', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Icon', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select id="woofc_count_icon" name="woofc_settings[count_icon]">
+												<label><input type="checkbox" name="woofc_settings[suggested][]" value="related" <?php echo esc_attr( in_array( 'related', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Related products', 'woo-fly-cart' ); ?>
+												</label><br/>
+												<label><input type="checkbox" name="woofc_settings[suggested][]" value="up_sells" <?php echo esc_attr( in_array( 'up_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Upsells products', 'woo-fly-cart' ); ?>
+												</label><br/>
+												<label><input type="checkbox" name="woofc_settings[suggested][]" value="cross_sells" <?php echo esc_attr( in_array( 'cross_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Cross-sells products', 'woo-fly-cart' ); ?>
+												</label>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Suggested products limit', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="number" min="1" step="1" name="woofc_settings[suggested_limit]" value="<?php echo esc_attr( self::get_setting( 'suggested_limit', 10 ) ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Suggested products carousel', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[suggested_carousel]">
+													<option value="yes" <?php selected( $suggested_carousel, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $suggested_carousel, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Empty cart', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[empty]">
+													<option value="yes" <?php selected( $empty, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $empty, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Show/hide the empty cart button under the product list.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Confirm empty', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[confirm_empty]">
+													<option value="yes" <?php selected( $confirm_empty, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $confirm_empty, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Enable/disable confirm before emptying the cart.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Share cart', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[share]">
+													<option value="yes" <?php selected( $share, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $share, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select> <span class="description">If you enable this option, please install and activate <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-share-cart&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="Install WPC Share Cart">WPC Share Cart</a> to make it work.</span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Continue shopping', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[continue]">
+													<option value="yes" <?php selected( $continue, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $continue, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Show/hide the continue shopping button at the end of fly cart.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Continue shopping URL', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="url" class="regular-text code" name="woofc_settings[continue_url]" value="<?php echo self::get_setting( 'continue_url', '' ); ?>"/>
+												<span class="description"><?php esc_html_e( 'Custom URL for "continue shopping" button. By default, only close the fly cart when clicking on this button.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Confirm remove', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[confirm_remove]">
+													<option value="yes" <?php selected( $confirm_remove, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $confirm_remove, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Enable/disable confirm before removing a product.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Undo remove', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[undo_remove]">
+													<option value="yes" <?php selected( $undo_remove, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $undo_remove, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Enable/disable undo after removing a product.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Reload the cart', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[reload]">
+													<option value="yes" <?php selected( $reload, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $reload, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'The cart will be reloaded when opening the page? If you use the cache for your site, please turn on this option.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Hide on Cart & Checkout', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[hide_cart_checkout]">
+													<option value="yes" <?php selected( $hide_cart_checkout, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $hide_cart_checkout, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Hide the fly cart on the Cart and Checkout page.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr class="heading">
+											<th><?php esc_html_e( 'Bubble', 'woo-fly-cart' ); ?></th>
+											<td><?php esc_html_e( 'Settings for the bubble.', 'woo-fly-cart' ); ?></td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Enable', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[count]">
+													<option value="yes" <?php selected( $count, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $count, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Position', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[count_position]">
+													<option value="top-left" <?php selected( $count_position, 'top-left' ); ?>><?php esc_html_e( 'Top Left', 'woo-fly-cart' ); ?></option>
+													<option value="top-right" <?php selected( $count_position, 'top-right' ); ?>><?php esc_html_e( 'Top Right', 'woo-fly-cart' ); ?></option>
+													<option value="bottom-left" <?php selected( $count_position, 'bottom-left' ); ?>><?php esc_html_e( 'Bottom Left', 'woo-fly-cart' ); ?></option>
+													<option value="bottom-right" <?php selected( $count_position, 'bottom-right' ); ?>><?php esc_html_e( 'Bottom Right', 'woo-fly-cart' ); ?></option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Icon', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select id="woofc_count_icon" name="woofc_settings[count_icon]">
 													<?php
 													for ( $i = 1; $i <= 16; $i ++ ) {
 														if ( self::get_setting( 'count_icon', 'woofc-icon-cart7' ) === 'woofc-icon-cart' . $i ) {
@@ -844,26 +819,26 @@ if ( ! function_exists( 'woofc_init' ) ) {
 														}
 													}
 													?>
-                                                </select>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Hide if empty', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <select name="woofc_settings[count_hide_empty]">
-                                                    <option value="yes" <?php selected( $count_hide_empty, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $count_hide_empty, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Hide the bubble if the cart is empty?', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr class="heading">
-                                            <th><?php esc_html_e( 'Menu', 'woo-fly-cart' ); ?></th>
-                                            <td><?php esc_html_e( 'Settings for cart menu item.', 'woo-fly-cart' ); ?></td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Menu', 'woo-fly-cart' ); ?></th>
-                                            <td>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Hide if empty', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[count_hide_empty]">
+													<option value="yes" <?php selected( $count_hide_empty, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $count_hide_empty, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Hide the bubble if the cart is empty?', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr class="heading">
+											<th><?php esc_html_e( 'Menu', 'woo-fly-cart' ); ?></th>
+											<td><?php esc_html_e( 'Settings for cart menu item.', 'woo-fly-cart' ); ?></td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Menu', 'woo-fly-cart' ); ?></th>
+											<td>
 												<?php
 												$nav_args    = array(
 													'hide_empty' => false,
@@ -876,244 +851,178 @@ if ( ! function_exists( 'woofc_init' ) ) {
 													echo '<label><input type="checkbox" name="woofc_settings[menus][]" value="' . esc_attr( $nav_id ) . '" ' . ( is_array( $saved_menus ) && in_array( $nav_id, $saved_menus, false ) ? 'checked' : '' ) . '/> ' . esc_html( $nav_name ) . '</label><br/>';
 												}
 												?>
-                                                <span class="description"><?php esc_html_e( 'Choose the menu(s) you want to add the cart at the end.', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Custom menu', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_settings[manual_show]"
-                                                       value="<?php echo self::get_setting( 'manual_show', '' ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'button class or id', 'woo-fly-cart' ); ?>"/>
-                                                <span class="description"><?php printf( esc_html__( 'The class or id of the custom menu. When clicking on it, the fly cart will show up. Example %s or %s', 'woo-fly-cart' ), '<code>.fly-cart-btn</code>', '<code>#fly-cart-btn</code>' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr class="heading">
-                                            <th colspan="2"><?php esc_html_e( 'Suggestion', 'woo-fly-cart' ); ?></th>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2">
-                                                To display custom engaging real-time messages on any wished positions,
-                                                please install <a
-                                                        href="https://wordpress.org/plugins/wpc-smart-messages/"
-                                                        target="_blank">WPC Smart Messages for WooCommerce</a> plugin.
-                                                It's free and
-                                                available now on the WordPress repository.
-                                            </td>
-                                        </tr>
-                                        <tr class="submit">
-                                            <th colspan="2">
-												<?php settings_fields( 'woofc_settings' ); ?>
-												<?php submit_button(); ?>
-                                            </th>
-                                        </tr>
-                                    </table>
-                                </form>
+												<span class="description"><?php esc_html_e( 'Choose the menu(s) you want to add the cart at the end.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Custom menu', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_settings[manual_show]" value="<?php echo self::get_setting( 'manual_show', '' ); ?>" placeholder="<?php esc_attr_e( 'button class or id', 'woo-fly-cart' ); ?>"/>
+												<span class="description"><?php printf( esc_html__( 'The class or id of the custom menu. When clicking on it, the fly cart will show up. Example %s or %s', 'woo-fly-cart' ), '<code>.fly-cart-btn</code>', '<code>#fly-cart-btn</code>' ); ?></span>
+											</td>
+										</tr>
+										<tr class="heading">
+											<th colspan="2"><?php esc_html_e( 'Suggestion', 'woo-fly-cart' ); ?></th>
+										</tr>
+										<tr>
+											<td colspan="2">
+												To display custom engaging real-time messages on any wished positions, please install
+												<a href="https://wordpress.org/plugins/wpc-smart-messages/" target="_blank">WPC Smart Messages for WooCommerce</a> plugin. It's free and available now on the WordPress repository.
+											</td>
+										</tr>
+										<tr class="submit">
+											<th colspan="2">
+												<?php settings_fields( 'woofc_settings' ); ?><?php submit_button(); ?>
+											</th>
+										</tr>
+									</table>
+								</form>
 							<?php } elseif ( $active_tab === 'localization' ) { ?>
-                                <form method="post" action="options.php">
-                                    <table class="form-table">
-                                        <tr class="heading">
-                                            <th scope="row"><?php esc_html_e( 'Localization', 'woo-fly-cart' ); ?></th>
-                                            <td>
+								<form method="post" action="options.php">
+									<table class="form-table">
+										<tr class="heading">
+											<th scope="row"><?php esc_html_e( 'Localization', 'woo-fly-cart' ); ?></th>
+											<td>
 												<?php esc_html_e( 'Leave blank to use the default text and its equivalent translation in multiple languages.', 'woo-fly-cart' ); ?>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Cart heading', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[heading]"
-                                                       value="<?php echo esc_attr( self::localization( 'heading' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Shopping cart', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Close', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[close]"
-                                                       value="<?php echo esc_attr( self::localization( 'close' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Close', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Remove', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[remove]"
-                                                       value="<?php echo esc_attr( self::localization( 'remove' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Remove', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Confirm remove', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[remove_confirm]"
-                                                       value="<?php echo esc_attr( self::localization( 'remove_confirm' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Do you want to remove this item?', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Undo remove', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[remove_undo]"
-                                                       value="<?php echo esc_attr( self::localization( 'remove_undo' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Undo?', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Removed', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[removed]"
-                                                       value="<?php echo esc_attr( self::localization( 'removed' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( '%s was removed.', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Empty cart', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[empty]"
-                                                       value="<?php echo esc_attr( self::localization( 'empty' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Empty cart', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Confirm empty', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[empty_confirm]"
-                                                       value="<?php echo esc_attr( self::localization( 'empty_confirm' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Do you want to empty the cart?', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Share cart', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[share]"
-                                                       value="<?php echo esc_attr( self::localization( 'share' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Share cart', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Subtotal', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[subtotal]"
-                                                       value="<?php echo esc_attr( self::localization( 'subtotal' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Subtotal', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Coupon code', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[coupon_code]"
-                                                       value="<?php echo esc_attr( self::localization( 'coupon_code' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Coupon code', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Coupon apply', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[coupon_apply]"
-                                                       value="<?php echo esc_attr( self::localization( 'coupon_apply' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Apply', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Shipping', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[shipping]"
-                                                       value="<?php echo esc_attr( self::localization( 'shipping' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Shipping', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Total', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[total]"
-                                                       value="<?php echo esc_attr( self::localization( 'total' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Total', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Cart', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text" name="woofc_localization[cart]"
-                                                       value="<?php echo esc_attr( self::localization( 'cart' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Cart', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Checkout', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[checkout]"
-                                                       value="<?php echo esc_attr( self::localization( 'checkout' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Checkout', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Continue shopping', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[continue]"
-                                                       value="<?php echo esc_attr( self::localization( 'continue' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'Continue shopping', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Suggested products', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[cross_sells]"
-                                                       value="<?php echo esc_attr( self::localization( 'cross_sells' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'You may be interested in&hellip;', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'There are no products', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" class="regular-text"
-                                                       name="woofc_localization[no_products]"
-                                                       value="<?php echo esc_attr( self::localization( 'no_products' ) ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'There are no products in the cart!', 'woo-fly-cart' ); ?>"/>
-                                            </td>
-                                        </tr>
-                                        <tr class="submit">
-                                            <th colspan="2">
-												<?php settings_fields( 'woofc_localization' ); ?>
-												<?php submit_button(); ?>
-                                            </th>
-                                        </tr>
-                                    </table>
-                                </form>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Cart heading', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[heading]" value="<?php echo esc_attr( self::localization( 'heading' ) ); ?>" placeholder="<?php esc_attr_e( 'Shopping cart', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Close', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[close]" value="<?php echo esc_attr( self::localization( 'close' ) ); ?>" placeholder="<?php esc_attr_e( 'Close', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Remove', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[remove]" value="<?php echo esc_attr( self::localization( 'remove' ) ); ?>" placeholder="<?php esc_attr_e( 'Remove', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Confirm remove', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[remove_confirm]" value="<?php echo esc_attr( self::localization( 'remove_confirm' ) ); ?>" placeholder="<?php esc_attr_e( 'Do you want to remove this item?', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Undo remove', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[remove_undo]" value="<?php echo esc_attr( self::localization( 'remove_undo' ) ); ?>" placeholder="<?php esc_attr_e( 'Undo?', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Removed', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[removed]" value="<?php echo esc_attr( self::localization( 'removed' ) ); ?>" placeholder="<?php esc_attr_e( '%s was removed.', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Empty cart', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[empty]" value="<?php echo esc_attr( self::localization( 'empty' ) ); ?>" placeholder="<?php esc_attr_e( 'Empty cart', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Confirm empty', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[empty_confirm]" value="<?php echo esc_attr( self::localization( 'empty_confirm' ) ); ?>" placeholder="<?php esc_attr_e( 'Do you want to empty the cart?', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Share cart', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[share]" value="<?php echo esc_attr( self::localization( 'share' ) ); ?>" placeholder="<?php esc_attr_e( 'Share cart', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Subtotal', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[subtotal]" value="<?php echo esc_attr( self::localization( 'subtotal' ) ); ?>" placeholder="<?php esc_attr_e( 'Subtotal', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Coupon code', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[coupon_code]" value="<?php echo esc_attr( self::localization( 'coupon_code' ) ); ?>" placeholder="<?php esc_attr_e( 'Coupon code', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Coupon apply', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[coupon_apply]" value="<?php echo esc_attr( self::localization( 'coupon_apply' ) ); ?>" placeholder="<?php esc_attr_e( 'Apply', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Shipping', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[shipping]" value="<?php echo esc_attr( self::localization( 'shipping' ) ); ?>" placeholder="<?php esc_attr_e( 'Shipping', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Total', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[total]" value="<?php echo esc_attr( self::localization( 'total' ) ); ?>" placeholder="<?php esc_attr_e( 'Total', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Cart', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[cart]" value="<?php echo esc_attr( self::localization( 'cart' ) ); ?>" placeholder="<?php esc_attr_e( 'Cart', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Checkout', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[checkout]" value="<?php echo esc_attr( self::localization( 'checkout' ) ); ?>" placeholder="<?php esc_attr_e( 'Checkout', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Continue shopping', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[continue]" value="<?php echo esc_attr( self::localization( 'continue' ) ); ?>" placeholder="<?php esc_attr_e( 'Continue shopping', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'Suggested products', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[suggested]" value="<?php echo esc_attr( self::localization( 'suggested' ) ); ?>" placeholder="<?php esc_attr_e( 'You may be interested in&hellip;', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr>
+											<th><?php esc_html_e( 'There are no products', 'woo-fly-cart' ); ?></th>
+											<td>
+												<input type="text" class="regular-text" name="woofc_localization[no_products]" value="<?php echo esc_attr( self::localization( 'no_products' ) ); ?>" placeholder="<?php esc_attr_e( 'There are no products in the cart!', 'woo-fly-cart' ); ?>"/>
+											</td>
+										</tr>
+										<tr class="submit">
+											<th colspan="2">
+												<?php settings_fields( 'woofc_localization' ); ?><?php submit_button(); ?>
+											</th>
+										</tr>
+									</table>
+								</form>
 							<?php } elseif ( $active_tab === 'premium' ) { ?>
-                                <div class="wpclever_settings_page_content_text">
-                                    <p>Get the Premium Version just $29! <a
-                                                href="https://wpclever.net/downloads/fly-cart?utm_source=pro&utm_medium=woofc&utm_campaign=wporg"
-                                                target="_blank">https://wpclever.net/downloads/fly-cart</a>
-                                    </p>
-                                    <p><strong>Extra features for Premium Version:</strong></p>
-                                    <ul style="margin-bottom: 0">
-                                        <li>- Enable coupon form.</li>
-                                        <li>- Enable shipping cost and shipping calculator.</li>
-                                        <li>- Enable instant checkout.</li>
-                                        <li>- Get lifetime update & premium support.</li>
-                                    </ul>
-                                </div>
+								<div class="wpclever_settings_page_content_text">
+									<p>Get the Premium Version just $29!
+										<a href="https://wpclever.net/downloads/fly-cart?utm_source=pro&utm_medium=woofc&utm_campaign=wporg" target="_blank">https://wpclever.net/downloads/fly-cart</a>
+									</p>
+									<p><strong>Extra features for Premium Version:</strong></p>
+									<ul style="margin-bottom: 0">
+										<li>- Enable coupon form.</li>
+										<li>- Enable shipping cost and shipping calculator.</li>
+										<li>- Enable instant checkout.</li>
+										<li>- Get lifetime update & premium support.</li>
+									</ul>
+								</div>
 							<?php } ?>
-                        </div>
-                    </div>
+						</div>
+					</div>
 					<?php
 				}
 
@@ -1431,28 +1340,28 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							$suggested_products = apply_filters( 'woofc_suggested_products', $suggested_products );
 
 							if ( ! empty( $suggested_products ) ) {
-								echo apply_filters( 'woofc_above_cross_sells_content', '' );
-								echo '<div class="woofc-cross-sells">';
-								echo '<div class="woofc-cross-sells-heading"><span>' . self::localization( 'cross_sells', esc_html__( 'You may be interested in&hellip;', 'woo-fly-cart' ) ) . '</span></div>';
-								echo '<div class="woofc-cross-sells-products ' . ( count( $suggested_products ) > 1 ? 'woofc-cross-sells-products-slick' : '' ) . '">';
+								echo apply_filters( 'woofc_above_suggested_content', '' );
+								echo '<div class="woofc-suggested">';
+								echo '<div class="woofc-suggested-heading"><span>' . self::localization( 'suggested', esc_html__( 'You may be interested in&hellip;', 'woo-fly-cart' ) ) . '</span></div>';
+								echo '<div class="woofc-suggested-products ' . ( ( count( $suggested_products ) > 1 ) && ( apply_filters( 'woofc_slick', self::get_setting( 'suggested_carousel', 'yes' ) ) === 'yes' ) ? 'woofc-suggested-products-slick' : '' ) . '">';
 
 								foreach ( $suggested_products as $suggested_product_id ) {
 									$suggested_product = wc_get_product( $suggested_product_id );
 
 									if ( $suggested_product ) {
-										echo '<div class="woofc-cross-sells-product">';
-										echo '<div class="woofc-cross-sells-product-image">' . $suggested_product->get_image() . '</div>';
-										echo '<div class="woofc-cross-sells-product-info">';
-										echo '<div class="woofc-cross-sells-product-name"><a href="' . esc_url( $suggested_product->get_permalink() ) . '">' . $suggested_product->get_name() . '</a></div>';
-										echo '<div class="woofc-cross-sells-product-price">' . $suggested_product->get_price_html() . '</div>';
-										echo '<div class="woofc-cross-sells-product-atc">' . do_shortcode( '[add_to_cart style="" show_price="false" id="' . esc_attr( $suggested_product->get_id() ) . '"]' ) . '</div>';
+										echo '<div class="woofc-suggested-product">';
+										echo '<div class="woofc-suggested-product-image">' . $suggested_product->get_image() . '</div>';
+										echo '<div class="woofc-suggested-product-info">';
+										echo '<div class="woofc-suggested-product-name"><a href="' . esc_url( $suggested_product->get_permalink() ) . '">' . $suggested_product->get_name() . '</a></div>';
+										echo '<div class="woofc-suggested-product-price">' . $suggested_product->get_price_html() . '</div>';
+										echo '<div class="woofc-suggested-product-atc">' . do_shortcode( '[add_to_cart style="" show_price="false" id="' . esc_attr( $suggested_product->get_id() ) . '"]' ) . '</div>';
 										echo '</div>';
 										echo '</div>';
 									}
 								}
 
 								echo '</div></div>';
-								echo apply_filters( 'woofc_below_cross_sells_content', '' );
+								echo apply_filters( 'woofc_below_suggested_content', '' );
 							}
 						}
 					}
@@ -1581,13 +1490,13 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 					if ( ( isset( $_POST['add-to-cart'] ) || isset( $_GET['add-to-cart'] ) ) && ( self::get_setting( 'auto_show_normal', 'yes' ) === 'yes' ) ) {
 						?>
-                        <script>
+						<script>
                           jQuery(document).ready(function() {
                             setTimeout(function() {
                               woofc_show_cart();
                             }, 1000);
                           });
-                        </script>
+						</script>
 						<?php
 					}
 				}
@@ -1690,9 +1599,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 if ( ! function_exists( 'woofc_notice_wc' ) ) {
 	function woofc_notice_wc() {
 		?>
-        <div class="error">
-            <p><strong>WPC Fly Cart</strong> requires WooCommerce version 3.0 or greater.</p>
-        </div>
+		<div class="error">
+			<p><strong>WPC Fly Cart</strong> requires WooCommerce version 3.0 or greater.</p>
+		</div>
 		<?php
 	}
 }

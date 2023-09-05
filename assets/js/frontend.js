@@ -370,15 +370,14 @@ function woofc_perfect_scrollbar() {
 
 function woofc_slick() {
   if (woofc_vars.slick === 'yes') {
-    // cross sells
-    if (jQuery('.woofc-cross-sells-product').length > 1) {
-      if (jQuery('.woofc-cross-sells-products').hasClass('slick-initialized')) {
+    if (jQuery('.woofc-suggested-product').length > 1) {
+      if (jQuery('.woofc-suggested-products').hasClass('slick-initialized')) {
         // unslick first
-        jQuery('.woofc-cross-sells-products').slick('unslick');
+        jQuery('.woofc-suggested-products').slick('unslick');
       }
 
       // init slick
-      jQuery('.woofc-cross-sells-products').
+      jQuery('.woofc-suggested-products').
           slick(JSON.parse(woofc_vars.slick_params));
     }
 

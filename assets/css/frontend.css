@@ -254,36 +254,44 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
 
 /* cross sells */
 
-.woofc-area .woofc-cross-sells {
+.woofc-area .woofc-suggested {
     padding: 0 20px;
     margin-top: 15px;
     color: #ffffff;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-products-slick {
+.woofc-area .woofc-suggested .woofc-suggested-products-slick {
     display: none;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-products-slick.slick-initialized {
+.woofc-area .woofc-suggested .woofc-suggested-products-slick.slick-initialized {
     display: block;
 }
 
-.woofc-area .woofc-cross-sells a {
+.woofc-suggested-products:not(.woofc-suggested-products-slick) .woofc-suggested-product {
+    margin-bottom: 10px;
+}
+
+.woofc-suggested-products:not(.woofc-suggested-products-slick) .woofc-suggested-product:last-child {
+    margin-bottom: 0;
+}
+
+.woofc-area .woofc-suggested a {
     color: #ffffff;
     outline: none;
 }
 
-.woofc-area .woofc-cross-sells-heading {
+.woofc-area .woofc-suggested-heading {
     text-align: center;
     margin-bottom: 10px;
     overflow: hidden;
 }
 
-.woofc-area .woofc-cross-sells-heading span {
+.woofc-area .woofc-suggested-heading span {
     position: relative;
 }
 
-.woofc-area .woofc-cross-sells-heading span:before {
+.woofc-area .woofc-suggested-heading span:before {
     content: '';
     width: 1000px;
     height: 1px;
@@ -295,7 +303,7 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     transform: translateX(-100%);
 }
 
-.woofc-area .woofc-cross-sells-heading span:after {
+.woofc-area .woofc-suggested-heading span:after {
     content: '';
     width: 1000px;
     height: 1px;
@@ -308,11 +316,11 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     transform: translateX(100%);
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells-heading span:before, .woofc-area.woofc-style-02 .woofc-cross-sells-heading span:after, .woofc-area.woofc-style-04 .woofc-cross-sells-heading span:before, .woofc-area.woofc-style-04 .woofc-cross-sells-heading span:after {
+.woofc-area.woofc-style-02 .woofc-suggested-heading span:before, .woofc-area.woofc-style-02 .woofc-suggested-heading span:after, .woofc-area.woofc-style-04 .woofc-suggested-heading span:before, .woofc-area.woofc-style-04 .woofc-suggested-heading span:after {
     background-color: rgba(0, 0, 0, .5);
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product {
+.woofc-area .woofc-suggested .woofc-suggested-product {
     display: flex !important;
     align-items: center;
     outline: none;
@@ -320,49 +328,49 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     margin-right: -5px;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-image {
+.woofc-area .woofc-suggested .woofc-suggested-product-image {
     width: 100px;
     flex: 0 0 100px;
     margin: 0 5px;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-info {
+.woofc-area .woofc-suggested .woofc-suggested-product-info {
     flex-grow: 1;
     margin: 0 5px;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-name {
+.woofc-area .woofc-suggested .woofc-suggested-product-name {
     font-weight: 700;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-image img {
+.woofc-area .woofc-suggested .woofc-suggested-product-image img {
     width: 100%;
     height: auto;
     border-radius: 0;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-price {
+.woofc-area .woofc-suggested .woofc-suggested-product-price {
     opacity: .5;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-price * {
+.woofc-area .woofc-suggested .woofc-suggested-product-price * {
     color: inherit;
     font-size: inherit;
     font-weight: inherit;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_inline {
+.woofc-area .woofc-suggested .woofc-suggested-product-atc .add_to_cart_inline {
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
     font-size: 0;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_inline del, .woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_inline ins, .woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_inline .price, .woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_inline .amount {
+.woofc-area .woofc-suggested .woofc-suggested-product-atc .add_to_cart_inline del, .woofc-area .woofc-suggested .woofc-suggested-product-atc .add_to_cart_inline ins, .woofc-area .woofc-suggested .woofc-suggested-product-atc .add_to_cart_inline .price, .woofc-area .woofc-suggested .woofc-suggested-product-atc .add_to_cart_inline .amount {
     display: none;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .button {
+.woofc-area .woofc-suggested .woofc-suggested-product-atc .button {
     margin-top: 5px;
     font-size: 12px;
     height: 32px;
@@ -383,26 +391,26 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     transition: all 0.5s;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .button:hover {
+.woofc-area .woofc-suggested .woofc-suggested-product-atc .button:hover {
     color: #ffffff;
     background-color: transparent;
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells, .woofc-area.woofc-style-04 .woofc-cross-sells {
+.woofc-area.woofc-style-02 .woofc-suggested, .woofc-area.woofc-style-04 .woofc-suggested {
     color: #222222;
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells a, .woofc-area.woofc-style-04 .woofc-cross-sells a {
+.woofc-area.woofc-style-02 .woofc-suggested a, .woofc-area.woofc-style-04 .woofc-suggested a {
     color: #222222;
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells .woofc-cross-sells-product-atc .button, .woofc-area.woofc-style-04 .woofc-cross-sells .woofc-cross-sells-product-atc .button {
+.woofc-area.woofc-style-02 .woofc-suggested .woofc-suggested-product-atc .button, .woofc-area.woofc-style-04 .woofc-suggested .woofc-suggested-product-atc .button {
     color: #222222;
     border: 1px solid #eeeeee;
     background-color: #eeeeee;
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells .woofc-cross-sells-product-atc .button:hover, .woofc-area.woofc-style-04 .woofc-cross-sells .woofc-cross-sells-product-atc .button:hover {
+.woofc-area.woofc-style-02 .woofc-suggested .woofc-suggested-product-atc .button:hover, .woofc-area.woofc-style-04 .woofc-suggested .woofc-suggested-product-atc .button:hover {
     color: #222222;
     border: 1px solid #222222;
     background-color: transparent;
