@@ -3369,7 +3369,7 @@ body.rtl .woofc-area.woofc-style-04 .woofc-area-mid .woofc-item .woofc-item-inne
     perspective: 1000px;
 }
 
-.woofc-count.woofc-count-hide {
+body.woocommerce-cart .woofc-count-hide-cart-checkout, body.woocommerce-checkout .woofc-count-hide-cart-checkout, .woofc-count.woofc-count-hide-empty {
     display: none !important;
 }
 

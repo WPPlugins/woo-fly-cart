@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.0.7
+Version: 5.0.8
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 6.7
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.7' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.8' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -1386,12 +1386,12 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					$icon        = get_option( '_woofc_count_icon', 'woofc-icon-cart7' );
 					$count_class = 'woofc-count woofc-count-' . get_option( '_woofc_count_position', 'bottom-left' );
 
-					if ( ( get_option( '_woofc_hide_cart_checkout', 'no' ) === 'yes' ) && ( is_cart() || is_checkout() ) ) {
-						$count_class .= ' woofc-count-hide';
+					if ( ( get_option( '_woofc_hide_cart_checkout', 'no' ) === 'yes' ) ) {
+						$count_class .= ' woofc-count-hide-cart-checkout';
 					}
 
 					if ( ( get_option( '_woofc_count_hide_empty', 'no' ) === 'yes' ) && ( $count <= 0 ) ) {
-						$count_class .= ' woofc-count-hide';
+						$count_class .= ' woofc-count-hide-empty';
 					}
 
 					$cart_count .= '<div id="woofc-count" class="' . esc_attr( $count_class ) . '">';
