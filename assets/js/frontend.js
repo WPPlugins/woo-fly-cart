@@ -10,6 +10,15 @@
     }
   });
 
+  // Quick view
+  $(document).
+      on('click touch',
+          '#woofc-area .woosq-link, #woofc-area .woosq-btn',
+          function(e) {
+            woofc_hide_cart();
+            e.preventDefault();
+          });
+
   // Auto show
   $(document.body).on('added_to_cart', function() {
     if (woofc_vars.auto_show === 'yes') {
