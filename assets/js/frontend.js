@@ -19,13 +19,19 @@
           });
 
   // Auto show
-  $(document.body).on('added_to_cart', function() {
-    if (woofc_vars.auto_show === 'yes') {
-      setTimeout(function() {
-        woofc_show_cart();
-      }, 100);
-    }
-  });
+  $(document.body).
+      on('added_to_cart', function(e, fragments, cart_hash, $button) {
+        if (woofc_vars.auto_show === 'yes') {
+          setTimeout(function() {
+            woofc_show_cart();
+          }, 100);
+        }
+
+        if ($button.closest('.woofc-save-for-later').length) {
+          // refresh again
+          $(document.body).trigger('wc_fragment_refresh');
+        }
+      });
 
   $(document.body).on('wc_fragments_loaded', function() {
     woofc_cart_loaded();

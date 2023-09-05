@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.1.2
+Version: 5.1.3
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 6.9
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.2' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.3' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -1303,7 +1303,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								}
 
 								if ( ( get_option( '_woofc_save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {
-									$cart_html .= '<span class="woofc-item-save">' . do_shortcode( '[woosl product_id="' . $_product_id . '" cart_item_key="' . $cart_item_key . '" context="woofc"]' ) . '</span>';
+									$cart_html .= '<span class="woofc-item-save">' . do_shortcode( '[woosl product_id="' . ( $cart_item['variation_id'] ?: $_product_id ) . '" cart_item_key="' . $cart_item_key . '" context="woofc"]' ) . '</span>';
 								}
 
 								$cart_html .= apply_filters( 'woofc_below_item_info', '', $_product );
