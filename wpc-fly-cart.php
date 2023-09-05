@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.1.3
+Version: 5.1.4
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,12 +11,12 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.0
 WC requires at least: 3.0
-WC tested up to: 6.9
+WC tested up to: 7.0
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.3' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.4' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -155,22 +155,23 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					// js
 					wp_enqueue_script( 'woofc-frontend', WOOFC_URI . 'assets/js/frontend.js', array( 'jquery', ), WOOFC_VERSION, true );
 					wp_localize_script( 'woofc-frontend', 'woofc_vars', array(
-							'ajax_url'            => admin_url( 'admin-ajax.php' ),
-							'nonce'               => wp_create_nonce( 'woofc-security' ),
-							'scrollbar'           => get_option( '_woofc_perfect_scrollbar', 'yes' ),
-							'auto_show'           => get_option( '_woofc_auto_show_ajax', 'yes' ),
-							'undo_remove'         => get_option( '_woofc_undo_remove', 'yes' ),
-							'confirm_remove'      => get_option( '_woofc_confirm_remove', 'no' ),
-							'instant_checkout'    => get_option( '_woofc_instant_checkout', 'no' ),
-							'confirm_empty'       => get_option( '_woofc_confirm_empty', 'no' ),
-							'confirm_empty_text'  => self::localization( 'empty_confirm', esc_html__( 'Do you want to empty the cart?', 'woo-fly-cart' ) ),
-							'confirm_remove_text' => self::localization( 'remove_confirm', esc_html__( 'Do you want to remove this item?', 'woo-fly-cart' ) ),
-							'undo_remove_text'    => self::localization( 'remove_undo', esc_html__( 'Undo?', 'woo-fly-cart' ) ),
-							'removed_text'        => self::localization( 'removed', esc_html__( '%s was removed.', 'woo-fly-cart' ) ),
-							'manual_show'         => get_option( '_woofc_manual_show', '' ),
-							'reload'              => get_option( '_woofc_reload', 'no' ),
-							'slick'               => apply_filters( 'woofc_slick', 'yes' ),
-							'slick_params'        => apply_filters( 'woofc_slick_params', json_encode( apply_filters( 'woofc_slick_params_arr', array(
+							'ajax_url'              => admin_url( 'admin-ajax.php' ),
+							'nonce'                 => wp_create_nonce( 'woofc-security' ),
+							'scrollbar'             => get_option( '_woofc_perfect_scrollbar', 'yes' ),
+							'auto_show'             => get_option( '_woofc_auto_show_ajax', 'yes' ),
+							'undo_remove'           => get_option( '_woofc_undo_remove', 'yes' ),
+							'confirm_remove'        => get_option( '_woofc_confirm_remove', 'no' ),
+							'instant_checkout'      => get_option( '_woofc_instant_checkout', 'no' ),
+							'instant_checkout_open' => get_option( '_woofc_instant_checkout_open', 'no' ),
+							'confirm_empty'         => get_option( '_woofc_confirm_empty', 'no' ),
+							'confirm_empty_text'    => self::localization( 'empty_confirm', esc_html__( 'Do you want to empty the cart?', 'woo-fly-cart' ) ),
+							'confirm_remove_text'   => self::localization( 'remove_confirm', esc_html__( 'Do you want to remove this item?', 'woo-fly-cart' ) ),
+							'undo_remove_text'      => self::localization( 'remove_undo', esc_html__( 'Undo?', 'woo-fly-cart' ) ),
+							'removed_text'          => self::localization( 'removed', esc_html__( '%s was removed.', 'woo-fly-cart' ) ),
+							'manual_show'           => get_option( '_woofc_manual_show', '' ),
+							'reload'                => get_option( '_woofc_reload', 'no' ),
+							'slick'                 => apply_filters( 'woofc_slick', 'yes' ),
+							'slick_params'          => apply_filters( 'woofc_slick_params', json_encode( apply_filters( 'woofc_slick_params_arr', array(
 								'slidesToShow'   => 1,
 								'slidesToScroll' => 1,
 								'dots'           => true,
@@ -179,11 +180,11 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								'autoplaySpeed'  => 3000,
 								'rtl'            => is_rtl()
 							) ) ) ),
-							'is_cart'             => is_cart(),
-							'is_checkout'         => is_checkout(),
-							'cart_url'            => ( ( get_option( '_woofc_hide_cart_checkout', 'no' ) === 'yes' ) && ( is_cart() || is_checkout() ) ) ? wc_get_cart_url() : '',
-							'hide_count_empty'    => get_option( '_woofc_count_hide_empty', 'no' ),
-							'wc_checkout_js'      => defined( 'WC_PLUGIN_FILE' ) ? plugins_url( 'assets/js/frontend/checkout.js', WC_PLUGIN_FILE ) : '',
+							'is_cart'               => is_cart(),
+							'is_checkout'           => is_checkout(),
+							'cart_url'              => ( ( get_option( '_woofc_hide_cart_checkout', 'no' ) === 'yes' ) && ( is_cart() || is_checkout() ) ) ? wc_get_cart_url() : '',
+							'hide_count_empty'      => get_option( '_woofc_count_hide_empty', 'no' ),
+							'wc_checkout_js'        => defined( 'WC_PLUGIN_FILE' ) ? plugins_url( 'assets/js/frontend/checkout.js', WC_PLUGIN_FILE ) : '',
 						)
 					);
 				}
@@ -266,6 +267,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					register_setting( 'woofc_settings', '_woofc_total' );
 					register_setting( 'woofc_settings', '_woofc_buttons' );
 					register_setting( 'woofc_settings', '_woofc_instant_checkout' );
+					register_setting( 'woofc_settings', '_woofc_instant_checkout_open' );
 					register_setting( 'woofc_settings', '_woofc_suggested' );
 					register_setting( 'woofc_settings', '_woofc_suggested_limit' );
 					register_setting( 'woofc_settings', '_woofc_empty' );
@@ -709,6 +711,21 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     </option>
                                                 </select>
                                                 <span class="description"><?php esc_html_e( 'If enable this option, buyer can checkout directly on the fly cart.', 'woo-fly-cart' ); ?></span>
+                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th><?php esc_html_e( 'Open instant checkout immediately', 'woo-fly-cart' ); ?></th>
+                                            <td>
+                                                <select name="_woofc_instant_checkout_open">
+                                                    <option value="yes" <?php echo esc_attr( get_option( '_woofc_instant_checkout_open', 'no' ) === 'yes' ? 'selected' : '' ); ?>>
+														<?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?>
+                                                    </option>
+                                                    <option value="no" <?php echo esc_attr( get_option( '_woofc_instant_checkout_open', 'no' ) === 'no' ? 'selected' : '' ); ?>>
+														<?php esc_html_e( 'No', 'woo-fly-cart' ); ?>
+                                                    </option>
+                                                </select>
+                                                <span class="description"><?php esc_html_e( 'Open instant checkout form immediately after adding a product to the cart.', 'woo-fly-cart' ); ?></span>
                                                 <span style="color: #c9356e">This feature is available for Premium Version only.</span>
                                             </td>
                                         </tr>
@@ -1162,6 +1179,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                     <ul style="margin-bottom: 0">
                                         <li>- Enable coupon form.</li>
                                         <li>- Enable shipping cost and shipping calculator.</li>
+                                        <li>- Enable instant checkout.</li>
                                         <li>- Enable suggested products.</li>
                                         <li>- Get lifetime update & premium support.</li>
                                     </ul>
