@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.0.6
+Version: 5.0.7
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,12 +11,12 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.0
 WC requires at least: 3.0
-WC tested up to: 6.6
+WC tested up to: 6.7
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.6' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.7' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -51,6 +51,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					add_action( 'wp_footer', [ $this, 'footer' ] );
 					add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
 					add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
+					add_action( 'admin_init', [ $this, 'register_settings' ] );
 					add_action( 'admin_menu', [ $this, 'admin_menu' ] );
 					add_filter( 'plugin_action_links', [ $this, 'action_links' ], 10, 2 );
 					add_filter( 'plugin_row_meta', [ $this, 'row_meta' ], 10, 2 );
@@ -231,6 +232,51 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					return (array) $links;
 				}
 
+				function register_settings() {
+					// settings
+					register_setting( 'woofc_settings', '_woofc_auto_show_ajax' );
+					register_setting( 'woofc_settings', '_woofc_auto_show_normal' );
+					register_setting( 'woofc_settings', '_woofc_manual_show' );
+					register_setting( 'woofc_settings', '_woofc_reverse_items' );
+					register_setting( 'woofc_settings', '_woofc_overlay_layer' );
+					register_setting( 'woofc_settings', '_woofc_perfect_scrollbar' );
+					register_setting( 'woofc_settings', '_woofc_position' );
+					register_setting( 'woofc_settings', '_woofc_effect' );
+					register_setting( 'woofc_settings', '_woofc_style' );
+					register_setting( 'woofc_settings', '_woofc_color' );
+					register_setting( 'woofc_settings', '_woofc_bg_image' );
+					register_setting( 'woofc_settings', '_woofc_close' );
+					register_setting( 'woofc_settings', '_woofc_link' );
+					register_setting( 'woofc_settings', '_woofc_price' );
+					register_setting( 'woofc_settings', '_woofc_data' );
+					register_setting( 'woofc_settings', '_woofc_subtotal' );
+					register_setting( 'woofc_settings', '_woofc_coupon' );
+					register_setting( 'woofc_settings', '_woofc_shipping_cost' );
+					register_setting( 'woofc_settings', '_woofc_shipping_calculator' );
+					register_setting( 'woofc_settings', '_woofc_free_shipping_bar' );
+					register_setting( 'woofc_settings', '_woofc_total' );
+					register_setting( 'woofc_settings', '_woofc_buttons' );
+					register_setting( 'woofc_settings', '_woofc_instant_checkout' );
+					register_setting( 'woofc_settings', '_woofc_suggested' );
+					register_setting( 'woofc_settings', '_woofc_suggested_limit' );
+					register_setting( 'woofc_settings', '_woofc_empty' );
+					register_setting( 'woofc_settings', '_woofc_share' );
+					register_setting( 'woofc_settings', '_woofc_continue' );
+					register_setting( 'woofc_settings', '_woofc_continue_url' );
+					register_setting( 'woofc_settings', '_woofc_confirm_remove' );
+					register_setting( 'woofc_settings', '_woofc_undo_remove' );
+					register_setting( 'woofc_settings', '_woofc_reload' );
+					register_setting( 'woofc_settings', '_woofc_hide_cart_checkout' );
+					register_setting( 'woofc_settings', '_woofc_menus' );
+					register_setting( 'woofc_settings', '_woofc_count' );
+					register_setting( 'woofc_settings', '_woofc_count_position' );
+					register_setting( 'woofc_settings', '_woofc_count_icon' );
+					register_setting( 'woofc_settings', '_woofc_count_hide_empty' );
+
+					// localization
+					register_setting( 'woofc_localization', '_woofc_localization' );
+				}
+
 				function admin_menu() {
 					add_submenu_page( 'wpclever', esc_html__( 'WPC Fly Cart', 'woo-fly-cart' ), esc_html__( 'Fly Cart', 'woo-fly-cart' ), 'manage_options', 'wpclever-woofc', array(
 						$this,
@@ -255,6 +301,11 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                      target="_blank"><?php esc_html_e( 'Discussion', 'woo-fly-cart' ); ?></a>
                             </p>
                         </div>
+						<?php if ( isset( $_GET['settings-updated'] ) && $_GET['settings-updated'] ) { ?>
+                            <div class="notice notice-success is-dismissible">
+                                <p><?php esc_html_e( 'Settings updated.', 'woo-fly-cart' ); ?></p>
+                            </div>
+						<?php } ?>
                         <div class="wpclever_settings_page_nav">
                             <h2 class="nav-tab-wrapper">
                                 <a href="<?php echo admin_url( 'admin.php?page=wpclever-woofc&tab=settings' ); ?>"
@@ -278,7 +329,6 @@ if ( ! function_exists( 'woofc_init' ) ) {
                         <div class="wpclever_settings_page_content">
 							<?php if ( $active_tab === 'settings' ) { ?>
                                 <form method="post" action="options.php">
-									<?php wp_nonce_field( 'update-options' ); ?>
                                     <table class="form-table">
                                         <tr class="heading">
                                             <th><?php esc_html_e( 'General', 'woo-fly-cart' ); ?></th>
@@ -854,18 +904,14 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         </tr>
                                         <tr class="submit">
                                             <th colspan="2">
-                                                <input type="submit" name="submit" class="button button-primary"
-                                                       value="<?php esc_html_e( 'Update Options', 'woo-fly-cart' ); ?>"/>
-                                                <input type="hidden" name="action" value="update"/>
-                                                <input type="hidden" name="page_options"
-                                                       value="_woofc_auto_show_ajax,_woofc_auto_show_normal,_woofc_manual_show,_woofc_reverse_items,_woofc_overlay_layer,_woofc_perfect_scrollbar,_woofc_position,_woofc_effect,_woofc_style,_woofc_color,_woofc_bg_image,_woofc_close,_woofc_link,_woofc_price,_woofc_data,_woofc_subtotal,_woofc_coupon,_woofc_shipping_cost,_woofc_shipping_calculator,_woofc_free_shipping_bar,_woofc_total,_woofc_buttons,_woofc_instant_checkout,_woofc_suggested,_woofc_suggested_limit,_woofc_empty,_woofc_share,_woofc_continue,_woofc_continue_url,_woofc_confirm_remove,_woofc_undo_remove,_woofc_reload,_woofc_hide_cart_checkout,_woofc_menus,_woofc_count,_woofc_count_position,_woofc_count_icon,_woofc_count_hide_empty"/>
+												<?php settings_fields( 'woofc_settings' ); ?>
+												<?php submit_button(); ?>
                                             </th>
                                         </tr>
                                     </table>
                                 </form>
 							<?php } elseif ( $active_tab === 'localization' ) { ?>
                                 <form method="post" action="options.php">
-									<?php wp_nonce_field( 'update-options' ); ?>
                                     <table class="form-table">
                                         <tr class="heading">
                                             <th scope="row"><?php esc_html_e( 'Localization', 'woo-fly-cart' ); ?></th>
@@ -1036,10 +1082,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         </tr>
                                         <tr class="submit">
                                             <th colspan="2">
-                                                <input type="submit" name="submit" class="button button-primary"
-                                                       value="<?php esc_attr_e( 'Update Options', 'woo-fly-cart' ); ?>"/>
-                                                <input type="hidden" name="action" value="update"/>
-                                                <input type="hidden" name="page_options" value="_woofc_localization"/>
+												<?php settings_fields( 'woofc_localization' ); ?>
+												<?php submit_button(); ?>
                                             </th>
                                         </tr>
                                     </table>
