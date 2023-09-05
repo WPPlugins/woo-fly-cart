@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.0.9
+Version: 5.1.0
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,12 +11,12 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.0
 WC requires at least: 3.0
-WC tested up to: 6.8
+WC tested up to: 6.9
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.9' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.1.0' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -45,6 +45,15 @@ if ( ! function_exists( 'woofc_init' ) ) {
 		if ( ! class_exists( 'WPCleverWoofc' ) && class_exists( 'WC_Product' ) ) {
 			class WPCleverWoofc {
 				protected static $localization = array();
+				protected static $instance = null;
+
+				public static function instance() {
+					if ( is_null( self::$instance ) ) {
+						self::$instance = new self();
+					}
+
+					return self::$instance;
+				}
 
 				function __construct() {
 					add_action( 'init', [ $this, 'init' ] );
@@ -1547,7 +1556,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 			}
 
-			new WPCleverWoofc();
+			return WPCleverWoofc::instance();
 		}
 	}
 }
@@ -1561,4 +1570,3 @@ if ( ! function_exists( 'woofc_notice_wc' ) ) {
 		<?php
 	}
 }
-
