@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.2.1
+Version: 5.2.2
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 7.1
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.2.1' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.2.2' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -92,8 +92,12 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				public static function get_setting( $name, $default = false ) {
-					if ( ! empty( self::$settings ) && isset( self::$settings[ $name ] ) ) {
-						$setting = self::$settings[ $name ];
+					if ( ! empty( self::$settings ) ) {
+						if ( isset( self::$settings[ $name ] ) ) {
+							$setting = self::$settings[ $name ];
+						} else {
+							$setting = $default;
+						}
 					} else {
 						$setting = get_option( '_woofc_' . $name, $default );
 					}
@@ -130,7 +134,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					// slick
-					if ( ( apply_filters( 'woofc_slick', 'yes' ) === 'yes' ) && ( self::get_setting( 'suggested', 'cross_sells' ) !== 'none' ) ) {
+					if ( ( apply_filters( 'woofc_slick', 'yes' ) === 'yes' ) && ! empty( self::get_setting( 'suggested', [] ) ) ) {
 						wp_enqueue_style( 'slick', WOOFC_URI . 'assets/slick/slick.css' );
 						wp_enqueue_script( 'slick', WOOFC_URI . 'assets/slick/slick.min.js', array( 'jquery' ), WOOFC_VERSION, true );
 					}
@@ -342,7 +346,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$buttons               = self::get_setting( 'buttons', '01' );
 								$instant_checkout      = self::get_setting( 'instant_checkout', 'no' );
 								$instant_checkout_open = self::get_setting( 'instant_checkout_open', 'no' );
-								$suggested             = self::get_setting( 'suggested', 'cross_sells' );
+								$suggested             = self::get_setting( 'suggested', [] );
 								$empty                 = self::get_setting( 'empty', 'no' );
 								$confirm_empty         = self::get_setting( 'confirm_empty', 'no' );
 								$share                 = self::get_setting( 'share', 'yes' );
@@ -653,20 +657,44 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         <tr>
                                             <th><?php esc_html_e( 'Suggested products', 'woo-fly-cart' ); ?></th>
                                             <td>
-                                                <select name="woofc_settings[suggested]" class="woofc_suggested">
-                                                    <option value="cross_sells" <?php selected( $suggested, 'cross_sells' ); ?>><?php esc_html_e( 'Cross sells products', 'woo-fly-cart' ); ?></option>
-                                                    <option value="related" <?php selected( $suggested, 'related' ); ?>><?php esc_html_e( 'Related products', 'woo-fly-cart' ); ?></option>
-                                                    <option value="both" <?php selected( $suggested, 'both' ); ?>><?php esc_html_e( 'Cross sells & Related products', 'woo-fly-cart' ); ?></option>
-                                                    <option value="none" <?php selected( $suggested, 'none' ); ?>><?php esc_html_e( 'None', 'woo-fly-cart' ); ?></option>
-                                                </select>
+												<?php
+												// backward compatibility before 5.2.2
+												if ( ! is_array( $suggested ) ) {
+													switch ( (string) $suggested ) {
+														case 'cross_sells':
+															$suggested = array( 'cross_sells' );
+															break;
+														case 'related':
+															$suggested = array( 'related' );
+															break;
+														case 'both':
+															$suggested = array( 'related', 'cross_sells' );
+															break;
+														case 'none':
+															$suggested = array();
+															break;
+														default:
+															$suggested = array();
+													}
+												}
+												?>
+                                                <label><input type="checkbox" name="woofc_settings[suggested][]"
+                                                              value="related" <?php echo esc_attr( in_array( 'related', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Related products', 'woo-fly-cart' ); ?>
+                                                </label><br/>
+                                                <label><input type="checkbox" name="woofc_settings[suggested][]"
+                                                              value="cross_sells" <?php echo esc_attr( in_array( 'cross_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Cross-Sells products', 'woo-fly-cart' ); ?>
+                                                </label><br/>
+                                                <label><input type="checkbox" name="woofc_settings[suggested][]"
+                                                              value="up_sells" <?php echo esc_attr( in_array( 'up_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Up-Sells products', 'woo-fly-cart' ); ?>
+                                                </label><br/>
                                             </td>
                                         </tr>
-                                        <tr class="woofc_hide_if_suggested woofc_show_if_suggested_cross_sells woofc_show_if_suggested_related woofc_show_if_suggested_both">
+                                        <tr>
                                             <th><?php esc_html_e( 'Suggested products limit', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="number" min="1" step="1"
                                                        name="woofc_settings[suggested_limit]"
-                                                       value="<?php echo self::get_setting( 'suggested_limit', 10 ); ?>"/>
+                                                       value="<?php echo esc_attr( self::get_setting( 'suggested_limit', 10 ) ); ?>"/>
                                             </td>
                                         </tr>
                                         <tr>
@@ -826,7 +854,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												$saved_menus = self::get_setting( 'menus', array() );
 
 												foreach ( $nav_menus as $nav_id => $nav_name ) {
-													echo '<input type="checkbox" name="woofc_settings[menus][]" value="' . esc_attr( $nav_id ) . '" ' . ( is_array( $saved_menus ) && in_array( $nav_id, $saved_menus, false ) ? 'checked' : '' ) . '/><label>' . $nav_name . '</label><br/>';
+													echo '<label><input type="checkbox" name="woofc_settings[menus][]" value="' . esc_attr( $nav_id ) . '" ' . ( is_array( $saved_menus ) && in_array( $nav_id, $saved_menus, false ) ? 'checked' : '' ) . '/> ' . esc_html( $nav_name ) . '</label><br/>';
 												}
 												?>
                                                 <span class="description"><?php esc_html_e( 'Choose the menu(s) you want to add the cart at the end.', 'woo-fly-cart' ); ?></span>
@@ -1012,7 +1040,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <th><?php esc_html_e( 'Cross sells', 'woo-fly-cart' ); ?></th>
+                                            <th><?php esc_html_e( 'Suggested products', 'woo-fly-cart' ); ?></th>
                                             <td>
                                                 <input type="text" class="regular-text"
                                                        name="woofc_localization[cross_sells]"
@@ -1107,11 +1135,31 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					// settings
-					$link       = self::get_setting( 'link', 'yes' );
-					$plus_minus = self::get_setting( 'plus_minus', 'yes' ) === 'yes';
-					$remove     = self::get_setting( 'remove', 'yes' ) === 'yes';
-					$suggested  = self::get_setting( 'suggested', 'cross_sells' );
-					$related    = $suggested_products = array();
+					$link               = self::get_setting( 'link', 'yes' );
+					$plus_minus         = self::get_setting( 'plus_minus', 'yes' ) === 'yes';
+					$remove             = self::get_setting( 'remove', 'yes' ) === 'yes';
+					$suggested          = self::get_setting( 'suggested', [] );
+					$suggested_products = array();
+
+					// backward compatibility before 5.2.2
+					if ( ! is_array( $suggested ) ) {
+						switch ( (string) $suggested ) {
+							case 'cross_sells':
+								$suggested = array( 'cross_sells' );
+								break;
+							case 'related':
+								$suggested = array( 'related' );
+								break;
+							case 'both':
+								$suggested = array( 'related', 'cross_sells' );
+								break;
+							case 'none':
+								$suggested = array();
+								break;
+							default:
+								$suggested = array();
+						}
+					}
 
 					$cart_html = '<div class="woofc-inner woofc-cart-area">';
 					$cart_html .= apply_filters( 'woofc_above_area_content', '' );
@@ -1160,8 +1208,18 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								}
 
 								// add suggested products
-								if ( $suggested === 'related' || $suggested === 'both' ) {
-									$related = array_merge( $related, wc_get_related_products( $_product->get_id(), 3 ) );
+								if ( is_array( $suggested ) && ! empty( $suggested ) ) {
+									if ( in_array( 'related', $suggested ) ) {
+										$suggested_products = array_merge( $suggested_products, wc_get_related_products( $_product_id ) );
+									}
+
+									if ( in_array( 'cross_sells', $suggested ) ) {
+										$suggested_products = array_merge( $suggested_products, $_product->get_cross_sell_ids() );
+									}
+
+									if ( in_array( 'up_sells', $suggested ) ) {
+										$suggested_products = array_merge( $suggested_products, $_product->get_upsell_ids() );
+									}
 								}
 
 								$cart_html .= apply_filters( 'woocommerce_cart_item_thumbnail', $cart_item_thumbnail, $cart_item, $cart_item_key );
@@ -1301,14 +1359,14 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							$cart_html .= '<div class="woofc-save-for-later">' . do_shortcode( '[woosl_list context="woofc"]' ) . '</div>';
 						}
 
-						if ( $suggested !== 'none' ) {
-							if ( $suggested === 'cross_sells' || $suggested === 'both' || self::get_setting( 'cross_sells', 'yes' ) === 'yes' ) {
-								$suggested_products = WC()->cart->get_cross_sells();
+						if ( ! empty( $suggested ) ) {
+							$suggested_products = array_unique( $suggested_products );
+							$suggested_limit    = (int) self::get_setting( 'suggested_limit', 10 );
+
+							if ( $suggested_limit ) {
+								$suggested_products = array_slice( $suggested_products, 0, $suggested_limit );
 							}
 
-							$suggested_limit    = self::get_setting( 'suggested_limit', 10 );
-							$suggested_products = array_unique( array_merge( $suggested_products, $related ) );
-							$suggested_products = $suggested_limit > 0 ? array_slice( $suggested_products, 0, $suggested_limit ) : $suggested_products;
 							$suggested_products = apply_filters( 'woofc_suggested_products', $suggested_products );
 
 							if ( ! empty( $suggested_products ) ) {

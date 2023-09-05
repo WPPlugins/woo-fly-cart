@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, fly, cart, mini-cart, floating-cart, side-cart
 Requires at least: 4.0
 Tested up to: 6.1
-Stable tag: 5.2.1
+Stable tag: 5.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,9 @@ Visit [plugin documentation website](https://wpclever.net?utm_source=doc&utm_med
 5. Now, whenever you add product into the cart, the mini cart will be shown
 
 == Changelog ==
+
+= 5.2.2 =
+* Added: New options for Suggested products
 
 = 5.2.1 =
 * Added: Option to show/hide plus and minus button

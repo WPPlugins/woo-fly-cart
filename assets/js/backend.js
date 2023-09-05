@@ -50,17 +50,14 @@
     woofc_file_frame.open();
   });
 
-  $(document).
-      on('change',
-          'select.woofc_style, select.woofc_instant_checkout, select.woofc_suggested',
-          function() {
-            woofc_init_options();
-          });
+  $(document).on('change', 'select.woofc_style, select.woofc_instant_checkout',
+      function() {
+        woofc_init_options();
+      });
 
   function woofc_init_options() {
     var style = $('select.woofc_style').val();
     var instant_checkout = $('select.woofc_instant_checkout').val();
-    var suggested = $('select.woofc_suggested').val();
 
     // style
     $('.woofc_hide_if_style').hide();
@@ -69,9 +66,5 @@
     // instant_checkout
     $('.woofc_hide_if_instant_checkout').hide();
     $('.woofc_show_if_instant_checkout_' + instant_checkout).show();
-
-    // suggested
-    $('.woofc_hide_if_suggested').hide();
-    $('.woofc_show_if_suggested_' + suggested).show();
   }
 })(jQuery);

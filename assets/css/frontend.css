@@ -544,6 +544,11 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     margin-right: 5px;
 }
 
+.woofc-area .wpcfb-wrap {
+    display: block;
+    width: 100%;
+}
+
 .woofc-area .woofc-area-mid .woofc-item .woofc-item-inner .woofc-item-qty .quantity {
     width: auto !important;
     min-width: 0 !important;
