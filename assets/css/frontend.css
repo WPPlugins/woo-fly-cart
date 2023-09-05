@@ -40,7 +40,6 @@
 }
 
 .woofc-area {
-    font-family: "Open Sans", Helvetica, Arial, sans-serif;
     font-size: 14px;
     padding: 0;
     height: 100%;
@@ -70,10 +69,6 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     -ms-transition: none !important;
     -o-transition: none !important;
     transition: none !important;
-}
-
-.woofc-area a, .woofc-area input, .woofc-area p {
-    font-family: "Open Sans", Helvetica, Arial, sans-serif;
 }
 
 .woofc-area .woofc-item-data dl, .woofc-area .woofc-item-data p {
@@ -179,7 +174,7 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     display: none;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_button {
+.woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .button {
     margin-top: 5px;
     font-size: 12px;
     height: 32px;
@@ -200,7 +195,7 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     transition: all 0.5s;
 }
 
-.woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_button:hover {
+.woofc-area .woofc-cross-sells .woofc-cross-sells-product-atc .button:hover {
     color: #ffffff;
     background-color: transparent;
 }
@@ -224,6 +219,7 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     border-radius: 4px;
     padding: 0;
     font-size: 0;
+    border: none;
     background-color: rgba(255, 255, 255, .5);
     outline: none;
     overflow: hidden;
@@ -241,13 +237,13 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     color: #222222;
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_button, .woofc-area.woofc-style-04 .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_button {
+.woofc-area.woofc-style-02 .woofc-cross-sells .woofc-cross-sells-product-atc .button, .woofc-area.woofc-style-04 .woofc-cross-sells .woofc-cross-sells-product-atc .button {
     color: #222222;
     border: 1px solid #eeeeee;
     background-color: #eeeeee;
 }
 
-.woofc-area.woofc-style-02 .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_button:hover, .woofc-area.woofc-style-04 .woofc-cross-sells .woofc-cross-sells-product-atc .add_to_cart_button:hover {
+.woofc-area.woofc-style-02 .woofc-cross-sells .woofc-cross-sells-product-atc .button:hover, .woofc-area.woofc-style-04 .woofc-cross-sells .woofc-cross-sells-product-atc .button:hover {
     color: #222222;
     border: 1px solid #222222;
     background-color: transparent;

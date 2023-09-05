@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.0.2
+Version: 5.0.3
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 6.6
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.2' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.3' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -310,15 +310,6 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     </option>
                                                 </select>
                                                 <span class="description"><?php esc_html_e( 'The fly cart will be opened immediately after whenever click to normal Add to cart buttons (AJAX is not enable) or Add to cart button in single product page?', 'woo-fly-cart' ); ?></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th><?php esc_html_e( 'Manual show up button', 'woo-fly-cart' ); ?></th>
-                                            <td>
-                                                <input type="text" name="_woofc_manual_show" class="regular-text"
-                                                       value="<?php echo get_option( '_woofc_manual_show', '' ); ?>"
-                                                       placeholder="<?php esc_attr_e( 'button class or id', 'woo-fly-cart' ); ?>"/>
-                                                <span class="description"><?php printf( esc_html__( 'The class or id of the button, when click to this button the fly cart will be show up. Example %s or %s', 'woo-fly-cart' ), '<code>.fly-cart-btn</code>', '<code>#fly-cart-btn</code>' ); ?></span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -850,6 +841,15 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												}
 												?>
                                                 <span class="description"><?php esc_html_e( 'Choose the menu(s) you want to add the cart at the end.', 'woo-fly-cart' ); ?></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th><?php esc_html_e( 'Custom menu', 'woo-fly-cart' ); ?></th>
+                                            <td>
+                                                <input type="text" name="_woofc_manual_show" class="regular-text"
+                                                       value="<?php echo get_option( '_woofc_manual_show', '' ); ?>"
+                                                       placeholder="<?php esc_attr_e( 'button class or id', 'woo-fly-cart' ); ?>"/>
+                                                <span class="description"><?php printf( esc_html__( 'The class or id of the custom menu. When clicking on it, the fly cart will show up. Example %s or %s', 'woo-fly-cart' ), '<code>.fly-cart-btn</code>', '<code>#fly-cart-btn</code>' ); ?></span>
                                             </td>
                                         </tr>
                                         <tr class="submit">
