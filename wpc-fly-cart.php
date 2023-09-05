@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.0.3
+Version: 5.0.4
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 6.6
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.3' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.0.4' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -837,7 +837,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 												$saved_menus = get_option( '_woofc_menus', array() );
 
 												foreach ( $nav_menus as $nav_id => $nav_name ) {
-													echo '<input type="checkbox" name="_woofc_menus[]" value="' . $nav_id . '" ' . ( is_array( $saved_menus ) && in_array( $nav_id, $saved_menus, false ) ? 'checked' : '' ) . '/><label>' . $nav_name . '</label><br/>';
+													echo '<input type="checkbox" name="_woofc_menus[]" value="' . esc_attr( $nav_id ) . '" ' . ( is_array( $saved_menus ) && in_array( $nav_id, $saved_menus, false ) ? 'checked' : '' ) . '/><label>' . $nav_name . '</label><br/>';
 												}
 												?>
                                                 <span class="description"><?php esc_html_e( 'Choose the menu(s) you want to add the cart at the end.', 'woo-fly-cart' ); ?></span>
@@ -1155,7 +1155,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$cart_html .= '<div class="woofc-item-thumb">';
 
 								if ( ( $_link !== 'no' ) && ! empty( $_product_link ) ) {
-									$cart_item_thumbnail = sprintf( '<a ' . ( $_link === 'yes_popup' ? 'class="woosq-link" data-id="' . $_product_id . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $_link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_image() );
+									$cart_item_thumbnail = sprintf( '<a ' . ( $_link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $_link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_image() );
 								} else {
 									$cart_item_thumbnail = $_product->get_image();
 								}
@@ -1174,7 +1174,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$cart_html .= '<span class="woofc-item-title">';
 
 								if ( ( $_link !== 'no' ) && ! empty( $_product_link ) ) {
-									$cart_item_name = sprintf( '<a ' . ( $_link === 'yes_popup' ? 'class="woosq-link" data-id="' . $_product_id . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $_link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_name() );
+									$cart_item_name = sprintf( '<a ' . ( $_link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $_link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_name() );
 								} else {
 									$cart_item_name = $_product->get_name();
 								}
@@ -1303,9 +1303,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 										$cart_html .= '<div class="woofc-cross-sells-product">';
 										$cart_html .= '<div class="woofc-cross-sells-product-image">' . $suggested_product->get_image() . '</div>';
 										$cart_html .= '<div class="woofc-cross-sells-product-info">';
-										$cart_html .= '<div class="woofc-cross-sells-product-name"><a href="' . $suggested_product->get_permalink() . '">' . $suggested_product->get_name() . '</a></div>';
+										$cart_html .= '<div class="woofc-cross-sells-product-name"><a href="' . esc_url( $suggested_product->get_permalink() ) . '">' . $suggested_product->get_name() . '</a></div>';
 										$cart_html .= '<div class="woofc-cross-sells-product-price">' . $suggested_product->get_price_html() . '</div>';
-										$cart_html .= '<div class="woofc-cross-sells-product-atc">' . do_shortcode( '[add_to_cart style="" show_price="false" id="' . $suggested_product->get_id() . '"]' ) . '</div>';
+										$cart_html .= '<div class="woofc-cross-sells-product-atc">' . do_shortcode( '[add_to_cart style="" show_price="false" id="' . esc_attr( $suggested_product->get_id() ) . '"]' ) . '</div>';
 										$cart_html .= '</div>';
 										$cart_html .= '</div>';
 									}

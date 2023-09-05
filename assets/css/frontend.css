@@ -219,6 +219,7 @@ body.woofc-show .woofc-overlay, body.woofc-show .woofc-area {
     border-radius: 4px;
     padding: 0;
     font-size: 0;
+    line-height: 0;
     border: none;
     background-color: rgba(255, 255, 255, .5);
     outline: none;
