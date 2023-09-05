@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, fly, cart, mini-cart, floating-cart, side-cart
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 5.4.6
+Stable tag: 5.4.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,7 @@ Please try other plugins from us:
 - [WPC Free Shipping Bar](https://wordpress.org/plugins/wpc-free-shipping-bar/ "WPC Free Shipping Bar")
 - [WPC Sticky Add To Cart](https://wordpress.org/plugins/wpc-sticky-add-to-cart/ "WPC Sticky Add To Cart")
 - [WPC Smart Messages](https://wordpress.org/plugins/wpc-smart-messages/ "WPC Smart Messages")
+- [WPC Estimated Delivery Date](https://wordpress.org/plugins/wpc-estimated-delivery-date/ "WPC Estimated Delivery Date")
 
 == Installation ==
 
@@ -73,6 +74,9 @@ Please try other plugins from us:
 5. Now, whenever you add product into the cart, the mini cart will be shown
 
 == Changelog ==
+
+= 5.4.7 =
+* Added: Compatible with WPC Estimated Delivery Date
 
 = 5.4.6 =
 * Fixed: Prevent reloading the page when installing a new plugin

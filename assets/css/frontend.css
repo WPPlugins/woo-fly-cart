@@ -3691,3 +3691,15 @@ body.rtl .woofc-menu-item .woofc-menu-item-inner:after {
     left: auto;
     right: 10px;
 }
+
+/* WPC Estimated Delivery Date */
+
+.woofc-item-estimated-delivery-date .wpced .wpced-inner {
+    font-size: 12px;
+}
+
+.woofc-item-estimated-delivery-date .wpced .wpced-inner:before {
+    width: 16px;
+    height: 16px;
+    background-size: 16px;
+}

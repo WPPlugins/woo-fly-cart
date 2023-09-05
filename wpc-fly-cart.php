@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.4.6
+Version: 5.4.7
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.6' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.4.7' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 
 include 'includes/wpc-dashboard.php';
 include 'includes/wpc-menu.php';
-include 'includes/wpc-kit.php';
+include 'includes/kit/wpc-kit.php';
 
 if ( ! function_exists( 'woofc_init' ) ) {
 	add_action( 'plugins_loaded', 'woofc_init', 11 );
@@ -324,45 +324,46 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						</div>
 						<div class="wpclever_settings_page_content">
 							<?php if ( $active_tab === 'settings' ) {
-								$default_style         = apply_filters( 'woofc_default_style', '01' );
-								$auto_show_ajax        = self::get_setting( 'auto_show_ajax', 'yes' );
-								$auto_show_normal      = self::get_setting( 'auto_show_normal', 'yes' );
-								$reverse_items         = self::get_setting( 'reverse_items', 'yes' );
-								$overlay_layer         = self::get_setting( 'overlay_layer', 'yes' );
-								$perfect_scrollbar     = self::get_setting( 'perfect_scrollbar', 'yes' );
-								$position              = self::get_setting( 'position', '05' );
-								$effect                = self::get_setting( 'effect', 'yes' );
-								$style                 = self::get_setting( 'style', $default_style );
-								$close                 = self::get_setting( 'close', 'yes' );
-								$link                  = self::get_setting( 'link', 'yes' );
-								$price                 = self::get_setting( 'price', 'price' );
-								$data                  = self::get_setting( 'data', 'no' );
-								$plus_minus            = self::get_setting( 'plus_minus', 'yes' );
-								$remove                = self::get_setting( 'remove', 'yes' );
-								$save_for_later        = self::get_setting( 'save_for_later', 'yes' );
-								$subtotal              = self::get_setting( 'subtotal', 'yes' );
-								$coupon                = self::get_setting( 'coupon', 'no' );
-								$coupon_listing        = self::get_setting( 'coupon_listing', 'no' );
-								$shipping_cost         = self::get_setting( 'shipping_cost', 'no' );
-								$shipping_calculator   = self::get_setting( 'shipping_calculator', 'no' );
-								$free_shipping_bar     = self::get_setting( 'free_shipping_bar', 'yes' );
-								$total                 = self::get_setting( 'total', 'yes' );
-								$buttons               = self::get_setting( 'buttons', '01' );
-								$instant_checkout      = self::get_setting( 'instant_checkout', 'no' );
-								$instant_checkout_open = self::get_setting( 'instant_checkout_open', 'no' );
-								$suggested             = self::get_setting( 'suggested', [] );
-								$suggested_carousel    = self::get_setting( 'suggested_carousel', 'yes' );
-								$empty                 = self::get_setting( 'empty', 'no' );
-								$confirm_empty         = self::get_setting( 'confirm_empty', 'no' );
-								$share                 = self::get_setting( 'share', 'yes' );
-								$continue              = self::get_setting( 'continue', 'yes' );
-								$confirm_remove        = self::get_setting( 'confirm_remove', 'no' );
-								$undo_remove           = self::get_setting( 'undo_remove', 'yes' );
-								$reload                = self::get_setting( 'reload', 'no' );
-								$hide_cart_checkout    = self::get_setting( 'hide_cart_checkout', 'no' );
-								$count                 = self::get_setting( 'count', 'yes' );
-								$count_position        = self::get_setting( 'count_position', 'bottom-left' );
-								$count_hide_empty      = self::get_setting( 'count_hide_empty', 'no' );
+								$default_style           = apply_filters( 'woofc_default_style', '01' );
+								$auto_show_ajax          = self::get_setting( 'auto_show_ajax', 'yes' );
+								$auto_show_normal        = self::get_setting( 'auto_show_normal', 'yes' );
+								$reverse_items           = self::get_setting( 'reverse_items', 'yes' );
+								$overlay_layer           = self::get_setting( 'overlay_layer', 'yes' );
+								$perfect_scrollbar       = self::get_setting( 'perfect_scrollbar', 'yes' );
+								$position                = self::get_setting( 'position', '05' );
+								$effect                  = self::get_setting( 'effect', 'yes' );
+								$style                   = self::get_setting( 'style', $default_style );
+								$close                   = self::get_setting( 'close', 'yes' );
+								$link                    = self::get_setting( 'link', 'yes' );
+								$price                   = self::get_setting( 'price', 'price' );
+								$data                    = self::get_setting( 'data', 'no' );
+								$estimated_delivery_date = self::get_setting( 'estimated_delivery_date', 'no' );
+								$plus_minus              = self::get_setting( 'plus_minus', 'yes' );
+								$remove                  = self::get_setting( 'remove', 'yes' );
+								$save_for_later          = self::get_setting( 'save_for_later', 'yes' );
+								$subtotal                = self::get_setting( 'subtotal', 'yes' );
+								$coupon                  = self::get_setting( 'coupon', 'no' );
+								$coupon_listing          = self::get_setting( 'coupon_listing', 'no' );
+								$shipping_cost           = self::get_setting( 'shipping_cost', 'no' );
+								$shipping_calculator     = self::get_setting( 'shipping_calculator', 'no' );
+								$free_shipping_bar       = self::get_setting( 'free_shipping_bar', 'yes' );
+								$total                   = self::get_setting( 'total', 'yes' );
+								$buttons                 = self::get_setting( 'buttons', '01' );
+								$instant_checkout        = self::get_setting( 'instant_checkout', 'no' );
+								$instant_checkout_open   = self::get_setting( 'instant_checkout_open', 'no' );
+								$suggested               = self::get_setting( 'suggested', [] );
+								$suggested_carousel      = self::get_setting( 'suggested_carousel', 'yes' );
+								$empty                   = self::get_setting( 'empty', 'no' );
+								$confirm_empty           = self::get_setting( 'confirm_empty', 'no' );
+								$share                   = self::get_setting( 'share', 'yes' );
+								$continue                = self::get_setting( 'continue', 'yes' );
+								$confirm_remove          = self::get_setting( 'confirm_remove', 'no' );
+								$undo_remove             = self::get_setting( 'undo_remove', 'yes' );
+								$reload                  = self::get_setting( 'reload', 'no' );
+								$hide_cart_checkout      = self::get_setting( 'hide_cart_checkout', 'no' );
+								$count                   = self::get_setting( 'count', 'yes' );
+								$count_position          = self::get_setting( 'count_position', 'bottom-left' );
+								$count_hide_empty        = self::get_setting( 'count_hide_empty', 'no' );
 								?>
 								<form method="post" action="options.php">
 									<table class="form-table">
@@ -504,6 +505,16 @@ if ( ! function_exists( 'woofc_init' ) ) {
 											</td>
 										</tr>
 										<tr>
+											<th><?php esc_html_e( 'Item data', 'woo-fly-cart' ); ?></th>
+											<td>
+												<select name="woofc_settings[data]">
+													<option value="yes" <?php selected( $data, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $data, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												</select>
+												<span class="description"><?php esc_html_e( 'Show/hide the item data under title.', 'woo-fly-cart' ); ?></span>
+											</td>
+										</tr>
+										<tr>
 											<th><?php esc_html_e( 'Item price', 'woo-fly-cart' ); ?></th>
 											<td>
 												<select name="woofc_settings[price]">
@@ -515,13 +526,13 @@ if ( ! function_exists( 'woofc_init' ) ) {
 											</td>
 										</tr>
 										<tr>
-											<th><?php esc_html_e( 'Item data', 'woo-fly-cart' ); ?></th>
+											<th><?php esc_html_e( 'Item estimated delivery date', 'woo-fly-cart' ); ?></th>
 											<td>
-												<select name="woofc_settings[data]">
-													<option value="yes" <?php selected( $data, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
-													<option value="no" <?php selected( $data, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
+												<select name="woofc_settings[estimated_delivery_date]">
+													<option value="yes" <?php selected( $estimated_delivery_date, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
+													<option value="no" <?php selected( $estimated_delivery_date, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
 												</select>
-												<span class="description"><?php esc_html_e( 'Show/hide the item data under title.', 'woo-fly-cart' ); ?></span>
+												<span class="description"><?php esc_html_e( 'Show/hide the item estimated delivery date.', 'woo-fly-cart' ); ?> Please install <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-estimated-delivery-date&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Estimated Delivery Date">WPC Estimated Delivery Date</a> to make it work.</span>
 											</td>
 										</tr>
 										<tr>
@@ -1214,6 +1225,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 									echo '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $product ), $cart_item, $cart_item_key ) . '</span>';
 								} elseif ( self::get_setting( 'price', 'price' ) === 'subtotal' ) {
 									echo '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $product, $cart_item['quantity'] ), $cart_item, $cart_item_key ) . '</span>';
+								}
+
+								if ( ( self::get_setting( 'estimated_delivery_date', 'no' ) === 'yes' ) && class_exists( 'WPCleverWpced' ) ) {
+									echo apply_filters( 'woofc_cart_item_estimated_delivery_date', '<span class="woofc-item-estimated-delivery-date">' . do_shortcode( '[wpced]' ) . '</span>', $cart_item );
 								}
 
 								if ( ( self::get_setting( 'save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the WPC Fly Cart for WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPC Fly Cart for WooCommerce 5.4.6\n"
+"Project-Id-Version: WPC Fly Cart for WooCommerce 5.4.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-fly-cart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-04-25T08:27:01+00:00\n"
+"POT-Creation-Date: 2023-05-04T04:01:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: woo-fly-cart\n"
@@ -35,22 +35,22 @@ msgid "https://wpclever.net"
 msgstr ""
 
 #: wpc-fly-cart.php:199
-#: wpc-fly-cart.php:940
+#: wpc-fly-cart.php:951
 msgid "Do you want to empty the cart?"
 msgstr ""
 
 #: wpc-fly-cart.php:200
-#: wpc-fly-cart.php:916
+#: wpc-fly-cart.php:927
 msgid "Do you want to remove this item?"
 msgstr ""
 
 #: wpc-fly-cart.php:201
-#: wpc-fly-cart.php:922
+#: wpc-fly-cart.php:933
 msgid "Undo?"
 msgstr ""
 
 #: wpc-fly-cart.php:202
-#: wpc-fly-cart.php:928
+#: wpc-fly-cart.php:939
 msgid "%s was removed."
 msgstr ""
 
@@ -98,7 +98,7 @@ msgid "Settings updated."
 msgstr ""
 
 #: wpc-fly-cart.php:315
-#: wpc-fly-cart.php:890
+#: wpc-fly-cart.php:901
 msgid "Localization"
 msgstr ""
 
@@ -106,34 +106,16 @@ msgstr ""
 msgid "Essential Kit"
 msgstr ""
 
-#: wpc-fly-cart.php:370
+#: wpc-fly-cart.php:371
 msgid "General"
 msgstr ""
 
-#: wpc-fly-cart.php:371
+#: wpc-fly-cart.php:372
 msgid "General settings for the fly cart."
 msgstr ""
 
-#: wpc-fly-cart.php:374
+#: wpc-fly-cart.php:375
 msgid "Open on AJAX add to cart"
-msgstr ""
-
-#: wpc-fly-cart.php:377
-#: wpc-fly-cart.php:387
-#: wpc-fly-cart.php:397
-#: wpc-fly-cart.php:416
-#: wpc-fly-cart.php:438
-#: wpc-fly-cart.php:637
-#: wpc-fly-cart.php:648
-#: wpc-fly-cart.php:700
-#: wpc-fly-cart.php:719
-#: wpc-fly-cart.php:755
-#: wpc-fly-cart.php:765
-#: wpc-fly-cart.php:775
-#: wpc-fly-cart.php:785
-#: wpc-fly-cart.php:799
-#: wpc-fly-cart.php:835
-msgid "Yes"
 msgstr ""
 
 #: wpc-fly-cart.php:378
@@ -141,594 +123,622 @@ msgstr ""
 #: wpc-fly-cart.php:398
 #: wpc-fly-cart.php:417
 #: wpc-fly-cart.php:439
-#: wpc-fly-cart.php:502
-#: wpc-fly-cart.php:638
-#: wpc-fly-cart.php:649
-#: wpc-fly-cart.php:701
-#: wpc-fly-cart.php:720
-#: wpc-fly-cart.php:756
+#: wpc-fly-cart.php:648
+#: wpc-fly-cart.php:659
+#: wpc-fly-cart.php:711
+#: wpc-fly-cart.php:730
 #: wpc-fly-cart.php:766
 #: wpc-fly-cart.php:776
 #: wpc-fly-cart.php:786
-#: wpc-fly-cart.php:800
-#: wpc-fly-cart.php:836
+#: wpc-fly-cart.php:796
+#: wpc-fly-cart.php:810
+#: wpc-fly-cart.php:846
+msgid "Yes"
+msgstr ""
+
+#: wpc-fly-cart.php:379
+#: wpc-fly-cart.php:389
+#: wpc-fly-cart.php:399
+#: wpc-fly-cart.php:418
+#: wpc-fly-cart.php:440
+#: wpc-fly-cart.php:503
+#: wpc-fly-cart.php:649
+#: wpc-fly-cart.php:660
+#: wpc-fly-cart.php:712
+#: wpc-fly-cart.php:731
+#: wpc-fly-cart.php:767
+#: wpc-fly-cart.php:777
+#: wpc-fly-cart.php:787
+#: wpc-fly-cart.php:797
+#: wpc-fly-cart.php:811
+#: wpc-fly-cart.php:847
 msgid "No"
 msgstr ""
 
-#: wpc-fly-cart.php:380
+#: wpc-fly-cart.php:381
 msgid "The fly cart will be opened immediately after whenever click to AJAX Add to cart buttons? See %s \"Add to cart behaviour\" setting %s"
 msgstr ""
 
-#: wpc-fly-cart.php:384
+#: wpc-fly-cart.php:385
 msgid "Open on normal add to cart"
 msgstr ""
 
-#: wpc-fly-cart.php:390
+#: wpc-fly-cart.php:391
 msgid "The fly cart will be opened immediately after whenever click to normal Add to cart buttons (AJAX is not enable) or Add to cart button in single product page?"
 msgstr ""
 
-#: wpc-fly-cart.php:394
+#: wpc-fly-cart.php:395
 msgid "Reverse items"
 msgstr ""
 
-#: wpc-fly-cart.php:403
+#: wpc-fly-cart.php:404
 msgid "Overlay layer"
-msgstr ""
-
-#: wpc-fly-cart.php:406
-#: wpc-fly-cart.php:489
-#: wpc-fly-cart.php:521
-#: wpc-fly-cart.php:531
-#: wpc-fly-cart.php:541
-#: wpc-fly-cart.php:551
-#: wpc-fly-cart.php:560
-#: wpc-fly-cart.php:569
-#: wpc-fly-cart.php:579
-#: wpc-fly-cart.php:588
-#: wpc-fly-cart.php:598
-#: wpc-fly-cart.php:608
-#: wpc-fly-cart.php:617
-#: wpc-fly-cart.php:709
-#: wpc-fly-cart.php:729
-#: wpc-fly-cart.php:738
-msgid "Show"
 msgstr ""
 
 #: wpc-fly-cart.php:407
 #: wpc-fly-cart.php:490
-#: wpc-fly-cart.php:510
-#: wpc-fly-cart.php:522
+#: wpc-fly-cart.php:511
 #: wpc-fly-cart.php:532
 #: wpc-fly-cart.php:542
 #: wpc-fly-cart.php:552
-#: wpc-fly-cart.php:561
-#: wpc-fly-cart.php:570
+#: wpc-fly-cart.php:562
+#: wpc-fly-cart.php:571
 #: wpc-fly-cart.php:580
-#: wpc-fly-cart.php:589
+#: wpc-fly-cart.php:590
 #: wpc-fly-cart.php:599
 #: wpc-fly-cart.php:609
-#: wpc-fly-cart.php:618
+#: wpc-fly-cart.php:619
+#: wpc-fly-cart.php:628
+#: wpc-fly-cart.php:720
+#: wpc-fly-cart.php:740
+#: wpc-fly-cart.php:749
+msgid "Show"
+msgstr ""
+
+#: wpc-fly-cart.php:408
+#: wpc-fly-cart.php:491
+#: wpc-fly-cart.php:512
+#: wpc-fly-cart.php:521
+#: wpc-fly-cart.php:533
+#: wpc-fly-cart.php:543
+#: wpc-fly-cart.php:553
+#: wpc-fly-cart.php:563
+#: wpc-fly-cart.php:572
+#: wpc-fly-cart.php:581
+#: wpc-fly-cart.php:591
+#: wpc-fly-cart.php:600
+#: wpc-fly-cart.php:610
+#: wpc-fly-cart.php:620
 #: wpc-fly-cart.php:629
-#: wpc-fly-cart.php:710
-#: wpc-fly-cart.php:730
-#: wpc-fly-cart.php:739
+#: wpc-fly-cart.php:640
+#: wpc-fly-cart.php:721
+#: wpc-fly-cart.php:741
+#: wpc-fly-cart.php:750
 msgid "Hide"
 msgstr ""
 
-#: wpc-fly-cart.php:409
+#: wpc-fly-cart.php:410
 msgid "If you hide the overlay layer, the buyer still can work on your site when the fly cart is opening."
 msgstr ""
 
-#: wpc-fly-cart.php:413
+#: wpc-fly-cart.php:414
 msgid "Use perfect-scrollbar"
 msgstr ""
 
-#: wpc-fly-cart.php:419
+#: wpc-fly-cart.php:420
 msgid "Read more about %s"
 msgstr ""
 
-#: wpc-fly-cart.php:423
-#: wpc-fly-cart.php:805
+#: wpc-fly-cart.php:424
+#: wpc-fly-cart.php:816
 msgid "Position"
 msgstr ""
 
-#: wpc-fly-cart.php:426
+#: wpc-fly-cart.php:427
 msgid "Right"
 msgstr ""
 
-#: wpc-fly-cart.php:427
+#: wpc-fly-cart.php:428
 msgid "Left"
 msgstr ""
 
-#: wpc-fly-cart.php:428
+#: wpc-fly-cart.php:429
 msgid "Top"
 msgstr ""
 
-#: wpc-fly-cart.php:429
+#: wpc-fly-cart.php:430
 msgid "Bottom"
 msgstr ""
 
-#: wpc-fly-cart.php:430
+#: wpc-fly-cart.php:431
 msgid "Center"
 msgstr ""
 
-#: wpc-fly-cart.php:435
+#: wpc-fly-cart.php:436
 msgid "Effect"
 msgstr ""
 
-#: wpc-fly-cart.php:441
+#: wpc-fly-cart.php:442
 msgid "Enable/disable slide effect."
 msgstr ""
 
-#: wpc-fly-cart.php:445
+#: wpc-fly-cart.php:446
 msgid "Style"
 msgstr ""
 
-#: wpc-fly-cart.php:449
+#: wpc-fly-cart.php:450
 msgid "Color background"
 msgstr ""
 
-#: wpc-fly-cart.php:450
+#: wpc-fly-cart.php:451
 msgid "White background"
 msgstr ""
 
-#: wpc-fly-cart.php:451
+#: wpc-fly-cart.php:452
 msgid "Color background, no thumbnail"
 msgstr ""
 
-#: wpc-fly-cart.php:452
+#: wpc-fly-cart.php:453
 msgid "White background, no thumbnail"
 msgstr ""
 
-#: wpc-fly-cart.php:453
-#: wpc-fly-cart.php:474
+#: wpc-fly-cart.php:454
+#: wpc-fly-cart.php:475
 msgid "Background image"
 msgstr ""
 
-#: wpc-fly-cart.php:467
+#: wpc-fly-cart.php:468
 msgid "Color"
 msgstr ""
 
-#: wpc-fly-cart.php:470
+#: wpc-fly-cart.php:471
 msgid "Background or text color of selected style, default %s"
 msgstr ""
 
-#: wpc-fly-cart.php:481
+#: wpc-fly-cart.php:482
 msgid "Upload image"
 msgstr ""
 
-#: wpc-fly-cart.php:486
+#: wpc-fly-cart.php:487
 msgid "Close button"
 msgstr ""
 
-#: wpc-fly-cart.php:492
+#: wpc-fly-cart.php:493
 msgid "Show/hide the close button."
 msgstr ""
 
-#: wpc-fly-cart.php:496
+#: wpc-fly-cart.php:497
 msgid "Link to individual product"
 msgstr ""
 
-#: wpc-fly-cart.php:499
+#: wpc-fly-cart.php:500
 msgid "Yes, open in the same tab"
 msgstr ""
 
-#: wpc-fly-cart.php:500
+#: wpc-fly-cart.php:501
 msgid "Yes, open in the new tab"
 msgstr ""
 
-#: wpc-fly-cart.php:501
+#: wpc-fly-cart.php:502
 msgid "Yes, open quick view popup"
 msgstr ""
 
-#: wpc-fly-cart.php:507
-msgid "Item price"
-msgstr ""
-
-#: wpc-fly-cart.php:511
-msgid "Price"
-msgstr ""
-
-#: wpc-fly-cart.php:512
-#: wpc-fly-cart.php:557
-#: wpc-fly-cart.php:950
-#: wpc-fly-cart.php:952
-#: wpc-fly-cart.php:1305
-msgid "Subtotal"
-msgstr ""
-
-#: wpc-fly-cart.php:514
-msgid "Show/hide the item price or subtotal under title."
-msgstr ""
-
-#: wpc-fly-cart.php:518
+#: wpc-fly-cart.php:508
 msgid "Item data"
 msgstr ""
 
-#: wpc-fly-cart.php:524
+#: wpc-fly-cart.php:514
 msgid "Show/hide the item data under title."
 msgstr ""
 
-#: wpc-fly-cart.php:528
+#: wpc-fly-cart.php:518
+msgid "Item price"
+msgstr ""
+
+#: wpc-fly-cart.php:522
+msgid "Price"
+msgstr ""
+
+#: wpc-fly-cart.php:523
+#: wpc-fly-cart.php:568
+#: wpc-fly-cart.php:961
+#: wpc-fly-cart.php:963
+#: wpc-fly-cart.php:1320
+msgid "Subtotal"
+msgstr ""
+
+#: wpc-fly-cart.php:525
+msgid "Show/hide the item price or subtotal under title."
+msgstr ""
+
+#: wpc-fly-cart.php:529
+msgid "Item estimated delivery date"
+msgstr ""
+
+#: wpc-fly-cart.php:535
+msgid "Show/hide the item estimated delivery date."
+msgstr ""
+
+#: wpc-fly-cart.php:539
 msgid "Plus/minus button"
 msgstr ""
 
-#: wpc-fly-cart.php:534
+#: wpc-fly-cart.php:545
 msgid "Show/hide the plus/minus button."
 msgstr ""
 
-#: wpc-fly-cart.php:538
+#: wpc-fly-cart.php:549
 msgid "Item remove"
 msgstr ""
 
-#: wpc-fly-cart.php:544
+#: wpc-fly-cart.php:555
 msgid "Show/hide the remove button for each item."
 msgstr ""
 
-#: wpc-fly-cart.php:548
+#: wpc-fly-cart.php:559
 msgid "Save for later"
 msgstr ""
 
-#: wpc-fly-cart.php:566
+#: wpc-fly-cart.php:577
 msgid "Coupon"
 msgstr ""
 
-#: wpc-fly-cart.php:576
+#: wpc-fly-cart.php:587
 msgid "Coupon listing"
 msgstr ""
 
-#: wpc-fly-cart.php:585
+#: wpc-fly-cart.php:596
 msgid "Shipping cost"
 msgstr ""
 
-#: wpc-fly-cart.php:595
+#: wpc-fly-cart.php:606
 msgid "Shipping calculator"
 msgstr ""
 
-#: wpc-fly-cart.php:605
+#: wpc-fly-cart.php:616
 msgid "Free shipping bar"
 msgstr ""
 
-#: wpc-fly-cart.php:614
-#: wpc-fly-cart.php:974
-#: wpc-fly-cart.php:976
-#: wpc-fly-cart.php:1315
+#: wpc-fly-cart.php:625
+#: wpc-fly-cart.php:985
+#: wpc-fly-cart.php:987
+#: wpc-fly-cart.php:1330
 msgid "Total"
 msgstr ""
 
-#: wpc-fly-cart.php:623
+#: wpc-fly-cart.php:634
 msgid "Action buttons"
 msgstr ""
 
-#: wpc-fly-cart.php:626
+#: wpc-fly-cart.php:637
 msgid "Cart & Checkout"
 msgstr ""
 
-#: wpc-fly-cart.php:627
+#: wpc-fly-cart.php:638
 msgid "Cart only"
 msgstr ""
 
-#: wpc-fly-cart.php:628
+#: wpc-fly-cart.php:639
 msgid "Checkout only"
 msgstr ""
 
-#: wpc-fly-cart.php:634
+#: wpc-fly-cart.php:645
 msgid "Instant checkout"
 msgstr ""
 
-#: wpc-fly-cart.php:640
+#: wpc-fly-cart.php:651
 msgid "If enable this option, buyer can checkout directly on the fly cart."
 msgstr ""
 
-#: wpc-fly-cart.php:645
+#: wpc-fly-cart.php:656
 msgid "Open instant checkout immediately"
 msgstr ""
 
-#: wpc-fly-cart.php:651
+#: wpc-fly-cart.php:662
 msgid "Open instant checkout form immediately after adding a product to the cart."
 msgstr ""
 
-#: wpc-fly-cart.php:655
-#: wpc-fly-cart.php:998
+#: wpc-fly-cart.php:666
+#: wpc-fly-cart.php:1009
 msgid "Suggested products"
 msgstr ""
 
-#: wpc-fly-cart.php:678
+#: wpc-fly-cart.php:689
 msgid "Related products"
 msgstr ""
 
-#: wpc-fly-cart.php:680
+#: wpc-fly-cart.php:691
 msgid "Upsells products"
 msgstr ""
 
-#: wpc-fly-cart.php:682
+#: wpc-fly-cart.php:693
 msgid "Cross-sells products"
 msgstr ""
 
-#: wpc-fly-cart.php:691
+#: wpc-fly-cart.php:702
 msgid "Suggested products limit"
 msgstr ""
 
-#: wpc-fly-cart.php:697
+#: wpc-fly-cart.php:708
 msgid "Suggested products carousel"
 msgstr ""
 
-#: wpc-fly-cart.php:706
-#: wpc-fly-cart.php:932
-#: wpc-fly-cart.php:934
-#: wpc-fly-cart.php:1293
+#: wpc-fly-cart.php:717
+#: wpc-fly-cart.php:943
+#: wpc-fly-cart.php:945
+#: wpc-fly-cart.php:1308
 msgid "Empty cart"
 msgstr ""
 
-#: wpc-fly-cart.php:712
+#: wpc-fly-cart.php:723
 msgid "Show/hide the empty cart button under the product list."
 msgstr ""
 
-#: wpc-fly-cart.php:716
-#: wpc-fly-cart.php:938
+#: wpc-fly-cart.php:727
+#: wpc-fly-cart.php:949
 msgid "Confirm empty"
 msgstr ""
 
-#: wpc-fly-cart.php:722
+#: wpc-fly-cart.php:733
 msgid "Enable/disable confirm before emptying the cart."
 msgstr ""
 
-#: wpc-fly-cart.php:726
-#: wpc-fly-cart.php:944
-#: wpc-fly-cart.php:946
-#: wpc-fly-cart.php:1297
+#: wpc-fly-cart.php:737
+#: wpc-fly-cart.php:955
+#: wpc-fly-cart.php:957
+#: wpc-fly-cart.php:1312
 msgid "Share cart"
 msgstr ""
 
-#: wpc-fly-cart.php:735
-#: wpc-fly-cart.php:992
-#: wpc-fly-cart.php:994
-#: wpc-fly-cart.php:1400
+#: wpc-fly-cart.php:746
+#: wpc-fly-cart.php:1003
+#: wpc-fly-cart.php:1005
+#: wpc-fly-cart.php:1415
 msgid "Continue shopping"
 msgstr ""
 
-#: wpc-fly-cart.php:741
+#: wpc-fly-cart.php:752
 msgid "Show/hide the continue shopping button at the end of fly cart."
 msgstr ""
 
-#: wpc-fly-cart.php:745
+#: wpc-fly-cart.php:756
 msgid "Continue shopping URL"
 msgstr ""
 
-#: wpc-fly-cart.php:748
+#: wpc-fly-cart.php:759
 msgid "Custom URL for \"continue shopping\" button. By default, only close the fly cart when clicking on this button."
 msgstr ""
 
-#: wpc-fly-cart.php:752
-#: wpc-fly-cart.php:914
+#: wpc-fly-cart.php:763
+#: wpc-fly-cart.php:925
 msgid "Confirm remove"
 msgstr ""
 
-#: wpc-fly-cart.php:758
+#: wpc-fly-cart.php:769
 msgid "Enable/disable confirm before removing a product."
 msgstr ""
 
-#: wpc-fly-cart.php:762
-#: wpc-fly-cart.php:920
+#: wpc-fly-cart.php:773
+#: wpc-fly-cart.php:931
 msgid "Undo remove"
 msgstr ""
 
-#: wpc-fly-cart.php:768
+#: wpc-fly-cart.php:779
 msgid "Enable/disable undo after removing a product."
 msgstr ""
 
-#: wpc-fly-cart.php:772
+#: wpc-fly-cart.php:783
 msgid "Reload the cart"
 msgstr ""
 
-#: wpc-fly-cart.php:778
+#: wpc-fly-cart.php:789
 msgid "The cart will be reloaded when opening the page? If you use the cache for your site, please turn on this option."
 msgstr ""
 
-#: wpc-fly-cart.php:782
+#: wpc-fly-cart.php:793
 msgid "Hide on Cart & Checkout"
 msgstr ""
 
-#: wpc-fly-cart.php:788
+#: wpc-fly-cart.php:799
 msgid "Hide the fly cart on the Cart and Checkout page."
 msgstr ""
 
-#: wpc-fly-cart.php:792
+#: wpc-fly-cart.php:803
 msgid "Bubble"
 msgstr ""
 
-#: wpc-fly-cart.php:793
+#: wpc-fly-cart.php:804
 msgid "Settings for the bubble."
 msgstr ""
 
-#: wpc-fly-cart.php:796
+#: wpc-fly-cart.php:807
 msgid "Enable"
 msgstr ""
 
-#: wpc-fly-cart.php:808
+#: wpc-fly-cart.php:819
 msgid "Top Left"
 msgstr ""
 
-#: wpc-fly-cart.php:809
+#: wpc-fly-cart.php:820
 msgid "Top Right"
 msgstr ""
 
-#: wpc-fly-cart.php:810
+#: wpc-fly-cart.php:821
 msgid "Bottom Left"
 msgstr ""
 
-#: wpc-fly-cart.php:811
+#: wpc-fly-cart.php:822
 msgid "Bottom Right"
 msgstr ""
 
-#: wpc-fly-cart.php:816
+#: wpc-fly-cart.php:827
 msgid "Icon"
 msgstr ""
 
-#: wpc-fly-cart.php:832
+#: wpc-fly-cart.php:843
 msgid "Hide if empty"
 msgstr ""
 
-#: wpc-fly-cart.php:838
+#: wpc-fly-cart.php:849
 msgid "Hide the bubble if the cart is empty?"
 msgstr ""
 
-#: wpc-fly-cart.php:842
-#: wpc-fly-cart.php:846
+#: wpc-fly-cart.php:853
+#: wpc-fly-cart.php:857
 msgid "Menu"
 msgstr ""
 
-#: wpc-fly-cart.php:843
+#: wpc-fly-cart.php:854
 msgid "Settings for cart menu item."
 msgstr ""
 
-#: wpc-fly-cart.php:860
+#: wpc-fly-cart.php:871
 msgid "Choose the menu(s) you want to add the cart at the end."
 msgstr ""
 
-#: wpc-fly-cart.php:864
+#: wpc-fly-cart.php:875
 msgid "Custom menu"
 msgstr ""
 
-#: wpc-fly-cart.php:866
+#: wpc-fly-cart.php:877
 msgid "button class or id"
 msgstr ""
 
-#: wpc-fly-cart.php:867
+#: wpc-fly-cart.php:878
 msgid "The class or id of the custom menu. When clicking on it, the fly cart will show up. Example %s or %s"
 msgstr ""
 
-#: wpc-fly-cart.php:871
+#: wpc-fly-cart.php:882
 msgid "Suggestion"
 msgstr ""
 
-#: wpc-fly-cart.php:892
+#: wpc-fly-cart.php:903
 msgid "Leave blank to use the default text and its equivalent translation in multiple languages."
 msgstr ""
 
-#: wpc-fly-cart.php:896
+#: wpc-fly-cart.php:907
 msgid "Cart heading"
 msgstr ""
 
-#: wpc-fly-cart.php:898
-#: wpc-fly-cart.php:1122
+#: wpc-fly-cart.php:909
+#: wpc-fly-cart.php:1133
 msgid "Shopping cart"
 msgstr ""
 
-#: wpc-fly-cart.php:902
-#: wpc-fly-cart.php:904
-#: wpc-fly-cart.php:1125
+#: wpc-fly-cart.php:913
+#: wpc-fly-cart.php:915
+#: wpc-fly-cart.php:1136
 msgid "Close"
 msgstr ""
 
-#: wpc-fly-cart.php:908
-#: wpc-fly-cart.php:910
-#: wpc-fly-cart.php:1258
+#: wpc-fly-cart.php:919
+#: wpc-fly-cart.php:921
+#: wpc-fly-cart.php:1273
 msgid "Remove"
 msgstr ""
 
-#: wpc-fly-cart.php:926
+#: wpc-fly-cart.php:937
 msgid "Removed"
 msgstr ""
 
-#: wpc-fly-cart.php:956
-#: wpc-fly-cart.php:958
+#: wpc-fly-cart.php:967
+#: wpc-fly-cart.php:969
 msgid "Coupon code"
 msgstr ""
 
-#: wpc-fly-cart.php:962
+#: wpc-fly-cart.php:973
 msgid "Coupon apply"
 msgstr ""
 
-#: wpc-fly-cart.php:964
+#: wpc-fly-cart.php:975
 msgid "Apply"
 msgstr ""
 
-#: wpc-fly-cart.php:968
-#: wpc-fly-cart.php:970
+#: wpc-fly-cart.php:979
+#: wpc-fly-cart.php:981
 msgid "Shipping"
 msgstr ""
 
-#: wpc-fly-cart.php:980
-#: wpc-fly-cart.php:982
-#: wpc-fly-cart.php:1323
-#: wpc-fly-cart.php:1327
+#: wpc-fly-cart.php:991
+#: wpc-fly-cart.php:993
+#: wpc-fly-cart.php:1338
+#: wpc-fly-cart.php:1342
 msgid "Cart"
 msgstr ""
 
-#: wpc-fly-cart.php:986
-#: wpc-fly-cart.php:988
-#: wpc-fly-cart.php:1323
-#: wpc-fly-cart.php:1332
+#: wpc-fly-cart.php:997
+#: wpc-fly-cart.php:999
+#: wpc-fly-cart.php:1338
+#: wpc-fly-cart.php:1347
 msgid "Checkout"
 msgstr ""
 
-#: wpc-fly-cart.php:1000
-#: wpc-fly-cart.php:1356
+#: wpc-fly-cart.php:1011
+#: wpc-fly-cart.php:1371
 msgid "You may be interested in&hellip;"
 msgstr ""
 
-#: wpc-fly-cart.php:1004
+#: wpc-fly-cart.php:1015
 msgid "There are no products"
 msgstr ""
 
-#: wpc-fly-cart.php:1006
-#: wpc-fly-cart.php:1270
+#: wpc-fly-cart.php:1017
+#: wpc-fly-cart.php:1285
 msgid "There are no products in the cart!"
 msgstr ""
 
-#: wpc-fly-cart.php:1556
+#: wpc-fly-cart.php:1571
 msgid "Before cart"
 msgstr ""
 
-#: wpc-fly-cart.php:1557
+#: wpc-fly-cart.php:1572
 msgid "After cart"
 msgstr ""
 
-#: wpc-fly-cart.php:1558
+#: wpc-fly-cart.php:1573
 msgid "Before cart items"
 msgstr ""
 
-#: wpc-fly-cart.php:1559
+#: wpc-fly-cart.php:1574
 msgid "After cart items"
 msgstr ""
 
-#: wpc-fly-cart.php:1560
+#: wpc-fly-cart.php:1575
 msgid "Before cart item"
 msgstr ""
 
-#: wpc-fly-cart.php:1561
+#: wpc-fly-cart.php:1576
 msgid "After cart item"
 msgstr ""
 
-#: wpc-fly-cart.php:1562
+#: wpc-fly-cart.php:1577
 msgid "Before cart item info"
 msgstr ""
 
-#: wpc-fly-cart.php:1563
+#: wpc-fly-cart.php:1578
 msgid "After cart item info"
 msgstr ""
 
-#: wpc-fly-cart.php:1564
+#: wpc-fly-cart.php:1579
 msgid "Before cart item name"
 msgstr ""
 
-#: wpc-fly-cart.php:1565
+#: wpc-fly-cart.php:1580
 msgid "After cart item name"
 msgstr ""
 
-#: wpc-fly-cart.php:1566
+#: wpc-fly-cart.php:1581
 msgid "Before suggested products"
 msgstr ""
 
-#: wpc-fly-cart.php:1567
+#: wpc-fly-cart.php:1582
 msgid "After suggested products"
 msgstr ""
 
-#: wpc-fly-cart.php:1568
+#: wpc-fly-cart.php:1583
 msgid "Before buttons"
 msgstr ""
 
-#: wpc-fly-cart.php:1569
+#: wpc-fly-cart.php:1584
 msgid "After buttons"
 msgstr ""
