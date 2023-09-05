@@ -27,7 +27,7 @@
           }, 100);
         }
 
-        if ($button.closest('.woofc-save-for-later').length) {
+        if ($button && $button.closest('.woofc-save-for-later').length) {
           // refresh again
           $(document.body).trigger('wc_fragment_refresh');
         }
