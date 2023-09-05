@@ -720,7 +720,7 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
 
 /* Effect 01 */
 
-.woofc-area.woofc-effect-01 {
+.woofc-area.woofc-position-01 {
     position: fixed;
     top: 0;
     left: 100%;
@@ -737,19 +737,19 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     transition: all 0.5s;
 }
 
-.woofc-area.woofc-effect-01 .woofc-inner {
+.woofc-area.woofc-position-01 .woofc-inner {
     height: 100%;
     max-height: 100%;
 }
 
-.woofc-show .woofc-area.woofc-effect-01, .woofc-area.woofc-effect-01.woofc-slide-no {
+.woofc-show .woofc-area.woofc-position-01, .woofc-area.woofc-position-01.woofc-slide-no {
     -webkit-transform: translate3d(-100%, 0, 0);
     transform: translate3d(-100%, 0, 0);
 }
 
 /* Effect 02 */
 
-.woofc-area.woofc-effect-02 {
+.woofc-area.woofc-position-02 {
     position: fixed;
     top: 0;
     left: 0;
@@ -766,19 +766,19 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     transition: all 0.5s;
 }
 
-.woofc-area.woofc-effect-02 .woofc-inner {
+.woofc-area.woofc-position-02 .woofc-inner {
     height: 100%;
     max-height: 100%;
 }
 
-.woofc-show .woofc-area.woofc-effect-02, .woofc-area.woofc-effect-02.woofc-slide-no {
+.woofc-show .woofc-area.woofc-position-02, .woofc-area.woofc-position-02.woofc-slide-no {
     -webkit-transform: translate3d(0px, 0, 0);
     transform: translate3d(0px, 0, 0);
 }
 
 /* Effect 03 */
 
-.woofc-area.woofc-effect-03 {
+.woofc-area.woofc-position-03 {
     position: fixed;
     top: -100%;
     left: 50%;
@@ -798,17 +798,17 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     -webkit-border-radius: 0;
 }
 
-.woofc-area.woofc-effect-03 .woofc-inner {
+.woofc-area.woofc-position-03 .woofc-inner {
     max-height: 80%;
 }
 
-.woofc-show .woofc-area.woofc-effect-03, .woofc-area.woofc-effect-03.woofc-slide-no {
+.woofc-show .woofc-area.woofc-position-03, .woofc-area.woofc-position-03.woofc-slide-no {
     top: 0;
 }
 
 /* Effect 04 */
 
-.woofc-area.woofc-effect-04 {
+.woofc-area.woofc-position-04 {
     position: fixed;
     bottom: -100%;
     left: 50%;
@@ -828,18 +828,18 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     -webkit-border-radius: 0;
 }
 
-.woofc-area.woofc-effect-04 .woofc-inner {
+.woofc-area.woofc-position-04 .woofc-inner {
     max-height: 80%;
     bottom: 0;
 }
 
-.woofc-show .woofc-area.woofc-effect-04, .woofc-area.woofc-effect-04.woofc-slide-no {
+.woofc-show .woofc-area.woofc-position-04, .woofc-area.woofc-position-04.woofc-slide-no {
     bottom: 0;
 }
 
 /* Effect 05 */
 
-.woofc-area.woofc-effect-05 {
+.woofc-area.woofc-position-05 {
     position: fixed;
     left: 50%;
     top: 0;
@@ -859,13 +859,13 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     transition: all 0.5s;
 }
 
-.woofc-area.woofc-effect-05 .woofc-inner {
+.woofc-area.woofc-position-05 .woofc-inner {
     max-height: 80%;
     -webkit-transform: translate3d(0, -50%, 0);
     transform: translate3d(0, -50%, 0);
 }
 
-.woofc-show .woofc-area.woofc-effect-05, .woofc-area.woofc-effect-05.woofc-slide-no {
+.woofc-show .woofc-area.woofc-position-05, .woofc-area.woofc-position-05.woofc-slide-no {
     top: 50%;
 }
 
@@ -886,7 +886,7 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     background-color: rgba(0, 0, 0, 0.2);
 }
 
-.woofc-area.woofc-style-01 .woofc-area-top span {
+.woofc-area.woofc-style-01 .woofc-area-top .woofc-area-heading {
     display: block;
     width: 100%;
     height: 100%;
@@ -1387,7 +1387,7 @@ body.rtl .woofc-area .woofc-area-mid .woofc-notices .woocommerce-message:before,
     background-color: #eeeeee;
 }
 
-.woofc-area.woofc-style-02 .woofc-area-top span {
+.woofc-area.woofc-style-02 .woofc-area-top .woofc-area-heading {
     display: block;
     width: 100%;
     height: 100%;
@@ -1915,7 +1915,7 @@ body.rtl .woofc-area.woofc-style-02 .woofc-area-mid .woofc-item .woofc-item-inne
     background-color: rgba(0, 0, 0, 0.2);
 }
 
-.woofc-area.woofc-style-03 .woofc-area-top span {
+.woofc-area.woofc-style-03 .woofc-area-top .woofc-area-heading {
     display: block;
     width: 100%;
     height: 100%;
@@ -2419,7 +2419,7 @@ body.rtl .woofc-area.woofc-style-03 .woofc-area-mid .woofc-item .woofc-item-inne
     background-color: #eeeeee;
 }
 
-.woofc-area.woofc-style-04 .woofc-area-top span {
+.woofc-area.woofc-style-04 .woofc-area-top .woofc-area-heading {
     display: block;
     width: 100%;
     height: 100%;
@@ -2969,7 +2969,7 @@ body.rtl .woofc-area.woofc-style-04 .woofc-area-mid .woofc-item .woofc-item-inne
     background-color: rgba(0, 0, 0, 0.2);
 }
 
-.woofc-area.woofc-style-05 .woofc-area-top span {
+.woofc-area.woofc-style-05 .woofc-area-top .woofc-area-heading {
     display: block;
     width: 100%;
     height: 100%;
@@ -3648,6 +3648,18 @@ body.woocommerce-cart .woofc-count-hide-cart-checkout, body.woocommerce-checkout
     position: absolute;
     left: 10px;
     top: -10px;
+}
+
+.woofc-area-count {
+    margin-left: 5px;
+}
+
+.woofc-area-count:before {
+    content: '(';
+}
+
+.woofc-area-count:after {
+    content: ')';
 }
 
 /* WPC Product Quantity */

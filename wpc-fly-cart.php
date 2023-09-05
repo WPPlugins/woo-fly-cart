@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.3.0
+Version: 5.3.1
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 7.2
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.3.0' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.3.1' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -329,6 +329,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                         </div>
                         <div class="wpclever_settings_page_content">
 							<?php if ( $active_tab === 'settings' ) {
+								$default_style         = apply_filters( 'woofc_default_style', '01' );
 								$auto_show_ajax        = self::get_setting( 'auto_show_ajax', 'yes' );
 								$auto_show_normal      = self::get_setting( 'auto_show_normal', 'yes' );
 								$reverse_items         = self::get_setting( 'reverse_items', 'yes' );
@@ -336,7 +337,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$perfect_scrollbar     = self::get_setting( 'perfect_scrollbar', 'yes' );
 								$position              = self::get_setting( 'position', '05' );
 								$effect                = self::get_setting( 'effect', 'yes' );
-								$style                 = self::get_setting( 'style', '01' );
+								$style                 = self::get_setting( 'style', $default_style );
 								$close                 = self::get_setting( 'close', 'yes' );
 								$link                  = self::get_setting( 'link', 'yes' );
 								$price                 = self::get_setting( 'price', 'price' );
@@ -447,13 +448,23 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         <tr>
                                             <th><?php esc_html_e( 'Style', 'woo-fly-cart' ); ?></th>
                                             <td>
-                                                <select name="woofc_settings[style]" class="woofc_style">
-                                                    <option value="01" <?php selected( $style, '01' ); ?>><?php esc_html_e( 'Color background', 'woo-fly-cart' ); ?></option>
-                                                    <option value="02" <?php selected( $style, '02' ); ?>><?php esc_html_e( 'White background', 'woo-fly-cart' ); ?></option>
-                                                    <option value="03" <?php selected( $style, '03' ); ?>><?php esc_html_e( 'Color background, no thumbnail', 'woo-fly-cart' ); ?></option>
-                                                    <option value="04" <?php selected( $style, '04' ); ?>><?php esc_html_e( 'White background, no thumbnail', 'woo-fly-cart' ); ?></option>
-                                                    <option value="05" <?php selected( $style, '05' ); ?>><?php esc_html_e( 'Background image', 'woo-fly-cart' ); ?></option>
-                                                </select>
+												<?php
+												$styles = apply_filters( 'woofc_styles', array(
+													'01' => esc_html__( 'Color background', 'woo-fly-cart' ),
+													'02' => esc_html__( 'White background', 'woo-fly-cart' ),
+													'03' => esc_html__( 'Color background, no thumbnail', 'woo-fly-cart' ),
+													'04' => esc_html__( 'White background, no thumbnail', 'woo-fly-cart' ),
+													'05' => esc_html__( 'Background image', 'woo-fly-cart' ),
+												) );
+
+												echo '<select name="woofc_settings[style]" class="woofc_style">';
+
+												foreach ( $styles as $k => $s ) {
+													echo '<option value="' . esc_attr( $k ) . '" ' . selected( $style, $k, false ) . '>' . esc_html( $s ) . '</option>';
+												}
+
+												echo '</select>';
+												?>
                                             </td>
                                         </tr>
                                         <tr class="woofc_hide_if_style woofc_show_if_style_01 woofc_show_if_style_02 woofc_show_if_style_03 woofc_show_if_style_04">
@@ -883,10 +894,12 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         </tr>
                                         <tr>
                                             <td colspan="2">
-                                                If you want to insert the message to some places on Fly Cart, please try
-                                                another free plugin from us <a
+                                                To display custom engaging real-time messages on any wished positions,
+                                                please install <a
                                                         href="https://wordpress.org/plugins/wpc-smart-messages/"
-                                                        target="_blank">WPC Smart Messages for WooCommerce</a>.
+                                                        target="_blank">WPC Smart Messages for WooCommerce</a> plugin.
+                                                It's free and
+                                                available now on the WordPress repository.
                                             </td>
                                         </tr>
                                         <tr class="submit">
@@ -1182,12 +1195,16 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 					ob_start();
 
+					// global product
+					global $product;
+					$global_product = $product;
+
 					echo '<div class="woofc-inner woofc-cart-area">';
 
 					do_action( 'woofc_above_area' );
 					echo apply_filters( 'woofc_above_area_content', '' );
 
-					echo '<div class="woofc-area-top"><span>' . self::localization( 'heading', esc_html__( 'Shopping cart', 'woo-fly-cart' ) ) . '</span>';
+					echo '<div class="woofc-area-top"><span class="woofc-area-heading">' . self::localization( 'heading', esc_html__( 'Shopping cart', 'woo-fly-cart' ) ) . '<span class="woofc-area-count">' . WC()->cart->get_cart_contents_count() . '</span></span>';
 
 					if ( self::get_setting( 'close', 'yes' ) === 'yes' ) {
 						echo '<div class="woofc-close hint--left" aria-label="' . esc_attr( self::localization( 'close', esc_html__( 'Close', 'woo-fly-cart' ) ) ) . '"><i class="woofc-icon-icon10"></i></div>';
@@ -1217,12 +1234,12 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 						foreach ( $items as $cart_item_key => $cart_item ) {
 							if ( ! isset( $cart_item['bundled_by'] ) && apply_filters( 'woocommerce_widget_cart_item_visible', true, $cart_item, $cart_item_key ) ) {
-								$_product      = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
-								$_product_id   = apply_filters( 'woocommerce_cart_item_product_id', $cart_item['product_id'], $cart_item, $cart_item_key );
-								$_product_link = apply_filters( 'woocommerce_cart_item_permalink', $_product->is_visible() ? $_product->get_permalink( $cart_item ) : '', $cart_item, $cart_item_key );
-								$_item_class   = $remove ? 'woofc-item woofc-item-has-remove' : 'woofc-item';
+								$product      = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
+								$product_id   = apply_filters( 'woocommerce_cart_item_product_id', $cart_item['product_id'], $cart_item, $cart_item_key );
+								$product_link = apply_filters( 'woocommerce_cart_item_permalink', $product->is_visible() ? $product->get_permalink( $cart_item ) : '', $cart_item, $cart_item_key );
+								$item_class   = $remove ? 'woofc-item woofc-item-has-remove' : 'woofc-item';
 
-								echo '<div class="' . esc_attr( apply_filters( 'woocommerce_cart_item_class', $_item_class, $cart_item, $cart_item_key ) ) . '" data-key="' . esc_attr( $cart_item_key ) . '" data-name="' . esc_attr( $_product->get_name() ) . '">';
+								echo '<div class="' . esc_attr( apply_filters( 'woocommerce_cart_item_class', $item_class, $cart_item, $cart_item_key ) ) . '" data-key="' . esc_attr( $cart_item_key ) . '" data-name="' . esc_attr( $product->get_name() ) . '">';
 
 								do_action( 'woofc_above_item', $cart_item );
 								echo apply_filters( 'woofc_above_item_inner', '', $cart_item );
@@ -1230,24 +1247,24 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								echo '<div class="woofc-item-inner">';
 								echo '<div class="woofc-item-thumb">';
 
-								if ( ( $link !== 'no' ) && ! empty( $_product_link ) ) {
-									$cart_item_thumbnail = sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_image() );
+								if ( ( $link !== 'no' ) && ! empty( $product_link ) ) {
+									$cart_item_thumbnail = sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $product_link ), $product->get_image() );
 								} else {
-									$cart_item_thumbnail = $_product->get_image();
+									$cart_item_thumbnail = $product->get_image();
 								}
 
 								// add suggested products
 								if ( is_array( $suggested ) && ! empty( $suggested ) ) {
 									if ( in_array( 'related', $suggested ) ) {
-										$suggested_products = array_merge( $suggested_products, wc_get_related_products( $_product_id ) );
+										$suggested_products = array_merge( $suggested_products, wc_get_related_products( $product_id ) );
 									}
 
 									if ( in_array( 'cross_sells', $suggested ) ) {
-										$suggested_products = array_merge( $suggested_products, $_product->get_cross_sell_ids() );
+										$suggested_products = array_merge( $suggested_products, $product->get_cross_sell_ids() );
 									}
 
 									if ( in_array( 'up_sells', $suggested ) ) {
-										$suggested_products = array_merge( $suggested_products, $_product->get_upsell_ids() );
+										$suggested_products = array_merge( $suggested_products, $product->get_upsell_ids() );
 									}
 								}
 
@@ -1256,15 +1273,15 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 								echo '<div class="woofc-item-info">';
 
-								do_action( 'woofc_above_item_info', $_product, $cart_item );
-								echo apply_filters( 'woofc_above_item_info', '', $_product, $cart_item );
+								do_action( 'woofc_above_item_info', $product, $cart_item );
+								echo apply_filters( 'woofc_above_item_info', '', $product, $cart_item );
 
 								echo '<span class="woofc-item-title">';
 
-								if ( ( $link !== 'no' ) && ! empty( $_product_link ) ) {
-									$cart_item_name = sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $_product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $_product_link ), $_product->get_name() );
+								if ( ( $link !== 'no' ) && ! empty( $product_link ) ) {
+									$cart_item_name = sprintf( '<a ' . ( $link === 'yes_popup' ? 'class="woosq-link" data-id="' . esc_attr( $product_id ) . '" data-context="woofc"' : '' ) . ' href="%s" ' . ( $link === 'yes_blank' ? 'target="_blank"' : '' ) . '>%s</a>', esc_url( $product_link ), $product->get_name() );
 								} else {
-									$cart_item_name = $_product->get_name();
+									$cart_item_name = $product->get_name();
 								}
 
 								echo apply_filters( 'woocommerce_cart_item_name', $cart_item_name, $cart_item, $cart_item_key );
@@ -1275,27 +1292,27 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								}
 
 								if ( self::get_setting( 'price', 'price' ) === 'price' ) {
-									echo '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key ) . '</span>';
+									echo '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $product ), $cart_item, $cart_item_key ) . '</span>';
 								} elseif ( self::get_setting( 'price', 'price' ) === 'subtotal' ) {
-									echo '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ) . '</span>';
+									echo '<span class="woofc-item-price">' . apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $product, $cart_item['quantity'] ), $cart_item, $cart_item_key ) . '</span>';
 								}
 
 								if ( ( self::get_setting( 'save_for_later', 'yes' ) === 'yes' ) && class_exists( 'WPCleverWoosl' ) ) {
-									echo '<span class="woofc-item-save">' . do_shortcode( '[woosl product_id="' . ( $cart_item['variation_id'] ?: $_product_id ) . '" cart_item_key="' . $cart_item_key . '" context="woofc"]' ) . '</span>';
+									echo '<span class="woofc-item-save">' . do_shortcode( '[woosl product_id="' . ( $cart_item['variation_id'] ?: $product_id ) . '" cart_item_key="' . $cart_item_key . '" context="woofc"]' ) . '</span>';
 								}
 
-								do_action( 'woofc_below_item_info', $_product, $cart_item );
-								echo apply_filters( 'woofc_below_item_info', '', $_product, $cart_item );
+								do_action( 'woofc_below_item_info', $product, $cart_item );
+								echo apply_filters( 'woofc_below_item_info', '', $product, $cart_item );
 
 								echo '</div><!-- /.woofc-item-info -->';
 
-								$min_value = apply_filters( 'woocommerce_quantity_input_min', $_product->get_min_purchase_quantity(), $_product );
-								$max_value = apply_filters( 'woocommerce_quantity_input_max', $_product->get_max_purchase_quantity(), $_product );
+								$min_value = apply_filters( 'woocommerce_quantity_input_min', $product->get_min_purchase_quantity(), $product );
+								$max_value = apply_filters( 'woocommerce_quantity_input_max', $product->get_max_purchase_quantity(), $product );
 
-								if ( $_product->is_sold_individually() || ( $max_value && $min_value === $max_value ) || ! empty( $cart_item['woosb_parent_id'] ) || ! empty( $cart_item['wooco_parent_id'] ) || ! empty( $cart_item['woofs_parent_id'] ) ) {
+								if ( $product->is_sold_individually() || ( $max_value && $min_value === $max_value ) || ! empty( $cart_item['woosb_parent_id'] ) || ! empty( $cart_item['wooco_parent_id'] ) || ! empty( $cart_item['woofs_parent_id'] ) ) {
 									$cart_item_quantity = $cart_item['quantity'];
 								} else {
-									$cart_item_qty            = isset( $cart_item['quantity'] ) ? wc_stock_amount( wp_unslash( $cart_item['quantity'] ) ) : $_product->get_min_purchase_quantity();
+									$cart_item_qty            = isset( $cart_item['quantity'] ) ? wc_stock_amount( wp_unslash( $cart_item['quantity'] ) ) : $product->get_min_purchase_quantity();
 									$cart_item_quantity_input = woocommerce_quantity_input( array(
 										'classes'     => array( 'input-text', 'woofc-qty', 'qty', 'text' ),
 										'input_name'  => 'woofc_qty_' . $cart_item_key,
@@ -1307,7 +1324,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 											'min_value'   => $min_value,
 											'max_value'   => $max_value
 										)
-									), $_product, false );
+									), $product, false );
 
 									if ( $plus_minus ) {
 										$cart_item_quantity = '<span class="woofc-item-qty-minus">-</span>' . $cart_item_quantity_input . '<span class="woofc-item-qty-plus">+</span>';
@@ -1454,6 +1471,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 					echo '</div>';
 
+					$product = $global_product;
+
 					return ob_get_clean();
 				}
 
@@ -1544,7 +1563,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						return;
 					}
 
-					echo '<div id="woofc-area" class="woofc-area woofc-effect-' . esc_attr( self::get_setting( 'position', '05' ) ) . ' woofc-slide-' . esc_attr( self::get_setting( 'effect', 'yes' ) ) . ' woofc-style-' . esc_attr( self::get_setting( 'style', '01' ) ) . '">';
+					// use 'woofc-position-' instead of 'woofc-effect-' from 5.3
+					$area_class = apply_filters( 'woofc_area_class', 'woofc-area woofc-position-' . esc_attr( self::get_setting( 'position', '05' ) ) . ' woofc-effect-' . esc_attr( self::get_setting( 'position', '05' ) ) . ' woofc-slide-' . esc_attr( self::get_setting( 'effect', 'yes' ) ) . ' woofc-style-' . esc_attr( self::get_setting( 'style', '01' ) ) );
+
+					echo '<div id="woofc-area" class="' . esc_attr( $area_class ) . '">';
 					echo self::get_cart_area();
 
 					echo '</div>';
