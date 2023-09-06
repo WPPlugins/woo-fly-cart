@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.5.6
+Version: 5.5.7
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.6' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.7' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -314,7 +314,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					$active_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'settings';
 					?>
                     <div class="wpclever_settings_page wrap">
-                        <h1 class="wpclever_settings_page_title"><?php echo esc_html__( 'WPC Fly Cart', 'woo-fly-cart' ) . ' ' . WOOFC_VERSION; ?></h1>
+                        <h1 class="wpclever_settings_page_title"><?php echo esc_html__( 'WPC Fly Cart', 'woo-fly-cart' ) . ' ' . WOOFC_VERSION . ' ' . ( defined( 'WOOFC_PREMIUM' ) ? '<span class="premium" style="display: none">' . esc_html__( 'Premium', 'woo-fly-cart' ) . '</span>' : '' ); ?></h1>
                         <div class="wpclever_settings_page_desc about-text">
                             <p>
 								<?php printf( esc_html__( 'Thank you for using our plugin! If you are satisfied, please reward it a full five-star %s rating.', 'woo-fly-cart' ), '<span style="color:#ffb900">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' ); ?>
@@ -603,7 +603,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     <option value="yes" <?php selected( $coupon, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
                                                     <option value="no" <?php selected( $coupon, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
                                                 </select>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
+                                                <span class="description" style="color: #c9356e">This feature is available for Premium Version only.</span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -622,7 +622,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     <option value="yes" <?php selected( $shipping_cost, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
                                                     <option value="no" <?php selected( $shipping_cost, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
                                                 </select>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
+                                                <span class="description" style="color: #c9356e">This feature is available for Premium Version only.</span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -632,7 +632,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     <option value="yes" <?php selected( $shipping_calculator, 'yes' ); ?>><?php esc_html_e( 'Show', 'woo-fly-cart' ); ?></option>
                                                     <option value="no" <?php selected( $shipping_calculator, 'no' ); ?>><?php esc_html_e( 'Hide', 'woo-fly-cart' ); ?></option>
                                                 </select>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
+                                                <span class="description" style="color: #c9356e">This feature is available for Premium Version only.</span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -672,7 +672,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                                     <option value="no" <?php selected( $instant_checkout, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
                                                 </select>
                                                 <span class="description"><?php esc_html_e( 'If enable this option, buyer can checkout directly on the fly cart.', 'woo-fly-cart' ); ?></span>
-                                                <span style="color: #c9356e">This feature is available for Premium Version only.</span>
+                                                <span class="description" style="color: #c9356e">This feature is available for Premium Version only.</span>
                                             </td>
                                         </tr>
                                         <tr class="woofc_hide_if_instant_checkout woofc_show_if_instant_checkout_yes">
@@ -907,7 +907,14 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                         <tr>
                                             <td colspan="2">
                                                 To display custom engaging real-time messages on any wished positions, please install
-                                                <a href="https://wordpress.org/plugins/wpc-smart-messages/" target="_blank">WPC Smart Messages for WooCommerce</a> plugin. It's free!
+                                                <a href="https://wordpress.org/plugins/wpc-smart-messages/" target="_blank">WPC Smart Messages</a> plugin. It's free!
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">
+                                                Wanna save your precious time working on variations? Try our brand-new free plugin
+                                                <a href="https://wordpress.org/plugins/wpc-variation-bulk-editor/" target="_blank">WPC Variation Bulk Editor</a> and
+                                                <a href="https://wordpress.org/plugins/wpc-variation-duplicator/" target="_blank">WPC Variation Duplicator</a>.
                                             </td>
                                         </tr>
                                         <tr class="submit">
@@ -1630,6 +1637,8 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					} else {
 						return $cart_link;
 					}
+
+					return null;
 				}
 
 				public static function woofc_get_cart_link( $echo = false ) {
