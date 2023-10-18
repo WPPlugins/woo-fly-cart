@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.5.7
+Version: 5.5.8
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.7' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.8' );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -709,16 +709,30 @@ if ( ! function_exists( 'woofc_init' ) ) {
 													}
 												}
 												?>
-                                                <label><input type="checkbox" name="woofc_settings[suggested][]" value="related" <?php echo esc_attr( in_array( 'related', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Related products', 'woo-fly-cart' ); ?>
-                                                </label><br/>
-                                                <label><input type="checkbox" name="woofc_settings[suggested][]" value="up_sells" <?php echo esc_attr( in_array( 'up_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Upsells products', 'woo-fly-cart' ); ?>
-                                                </label><br/>
-                                                <label><input type="checkbox" name="woofc_settings[suggested][]" value="cross_sells" <?php echo esc_attr( in_array( 'cross_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Cross-sells products', 'woo-fly-cart' ); ?>
-                                                </label>
-                                                <p><span class="description">You can use
+                                                <ul>
+                                                    <li>
+                                                        <label><input type="checkbox" name="woofc_settings[suggested][]" value="related" <?php echo esc_attr( in_array( 'related', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Related', 'woo-fly-cart' ); ?>
+                                                        </label></li>
+                                                    <li>
+                                                        <label><input type="checkbox" name="woofc_settings[suggested][]" value="up_sells" <?php echo esc_attr( in_array( 'up_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Upsells', 'woo-fly-cart' ); ?>
+                                                        </label></li>
+                                                    <li>
+                                                        <label><input type="checkbox" name="woofc_settings[suggested][]" value="cross_sells" <?php echo esc_attr( in_array( 'cross_sells', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Cross-sells', 'woo-fly-cart' ); ?>
+                                                        </label></li>
+                                                    <li>
+                                                        <label><input type="checkbox" name="woofc_settings[suggested][]" value="wishlist" <?php echo esc_attr( in_array( 'wishlist', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Wishlist', 'woo-fly-cart' ); ?>
+                                                        </label> <span class="description">(from
+                                                            <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=woo-smart-wishlist&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Smart Wishlist">WPC Smart Wishlist</a>)</span>
+                                                    </li>
+                                                    <li>
+                                                        <label><input type="checkbox" name="woofc_settings[suggested][]" value="compare" <?php echo esc_attr( in_array( 'compare', $suggested ) ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Compare', 'woo-fly-cart' ); ?>
+                                                        </label> <span class="description">(from
+                                                        <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=woo-smart-compare&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Smart Compare">WPC Smart Compare</a>)</span>
+                                                    </li>
+                                                </ul>
+                                                <span class="description">You can use
 													<a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-custom-related-products&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Custom Related Products">WPC Custom Related Products</a> or
 														<a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=plugin-information&plugin=wpc-smart-linked-products&TB_iframe=true&width=800&height=550' ) ); ?>" class="thickbox" title="WPC Smart Linked Products">WPC Smart Linked Products</a> plugin to configure related/upsells/cross-sells in bulk with smart conditions.</span>
-                                                </p>
                                             </td>
                                         </tr>
                                         <tr>
@@ -877,18 +891,26 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             <td><?php esc_html_e( 'Settings for cart menu item.', 'woo-fly-cart' ); ?></td>
                                         </tr>
                                         <tr>
-                                            <th><?php esc_html_e( 'Menu', 'woo-fly-cart' ); ?></th>
+                                            <th><?php esc_html_e( 'Menu(s)', 'woo-fly-cart' ); ?></th>
                                             <td>
 												<?php
-												$nav_args    = [
+												$nav_args  = [
 													'hide_empty' => false,
 													'fields'     => 'id=>name',
 												];
-												$nav_menus   = get_terms( 'nav_menu', $nav_args );
-												$saved_menus = self::get_setting( 'menus', [] );
+												$nav_menus = get_terms( 'nav_menu', $nav_args );
 
-												foreach ( $nav_menus as $nav_id => $nav_name ) {
-													echo '<label><input type="checkbox" name="woofc_settings[menus][]" value="' . esc_attr( $nav_id ) . '" ' . ( is_array( $saved_menus ) && in_array( $nav_id, $saved_menus, false ) ? 'checked' : '' ) . '/> ' . esc_html( $nav_name ) . '</label><br/>';
+												if ( $nav_menus ) {
+													echo '<ul>';
+													$saved_menus = self::get_setting( 'menus', [] );
+
+													foreach ( $nav_menus as $nav_id => $nav_name ) {
+														echo '<li><label><input type="checkbox" name="woofc_settings[menus][]" value="' . esc_attr( $nav_id ) . '" ' . ( is_array( $saved_menus ) && in_array( $nav_id, $saved_menus ) ? 'checked' : '' ) . '/> ' . esc_html( $nav_name ) . '</label></li>';
+													}
+
+													echo '</ul>';
+												} else {
+													echo '<p>' . esc_html__( 'Haven\'t any menu yet. Please go to Appearance > Menus to create one.', 'woo-fly-cart' ) . '</p>';
 												}
 												?>
                                                 <span class="description"><?php esc_html_e( 'Choose the menu(s) you want to add the cart at the end.', 'woo-fly-cart' ); ?></span>
@@ -1157,6 +1179,19 @@ if ( ! function_exists( 'woofc_init' ) ) {
 						}
 					}
 
+					if ( in_array( 'wishlist', $suggested ) && class_exists( 'WPCleverWoosw' ) ) {
+						$suggested_products = array_merge( $suggested_products, array_keys( WPCleverWoosw::get_products() ) );
+					}
+
+					if ( in_array( 'compare', $suggested ) && class_exists( 'WPCleverWoosc' ) ) {
+						$cookie = 'woosc_products_' . md5( 'woosc' . get_current_user_id() );
+
+						if ( ! empty( $_COOKIE[ $cookie ] ) ) {
+							$compare_products   = explode( ',', sanitize_text_field( $_COOKIE[ $cookie ] ) );
+							$suggested_products = array_merge( $suggested_products, $compare_products );
+						}
+					}
+
 					ob_start();
 
 					// global product
@@ -1402,7 +1437,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 						if ( ! empty( $suggested ) ) {
 							$suggested_products = array_unique( $suggested_products );
-							$suggested_products = array_diff( $suggested_products, $cart_products );
+							$suggested_products = apply_filters( 'woofc_suggested_products_before_limit', array_diff( $suggested_products, $cart_products ), $suggested_products, $cart_products );
 
 							if ( $suggested_limit = (int) self::get_setting( 'suggested_limit', 10 ) ) {
 								$suggested_products = array_slice( $suggested_products, 0, $suggested_limit );
