@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.5.8
+Version: 5.5.9
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,14 +11,13 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.3
 WC requires at least: 3.0
-WC tested up to: 8.0
+WC tested up to: 8.2
 */
-
-use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.8' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.9' );
+! defined( 'WOOFC_LITE' ) && define( 'WOOFC_LITE', __FILE__ );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOFC_DIR' ) && define( 'WOOFC_DIR', plugin_dir_path( __FILE__ ) );
@@ -29,6 +28,7 @@ defined( 'ABSPATH' ) || exit;
 
 include 'includes/dashboard/wpc-dashboard.php';
 include 'includes/kit/wpc-kit.php';
+include 'includes/hpos.php';
 
 if ( ! function_exists( 'woofc_init' ) ) {
 	add_action( 'plugins_loaded', 'woofc_init', 11 );
@@ -87,13 +87,6 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					add_action( 'wp_ajax_nopriv_woofc_undo_remove', [ $this, 'ajax_undo_remove' ] );
 					add_action( 'wp_ajax_woofc_empty_cart', [ $this, 'ajax_empty_cart' ] );
 					add_action( 'wp_ajax_nopriv_woofc_empty_cart', [ $this, 'ajax_empty_cart' ] );
-
-					// HPOS compatibility
-					add_action( 'before_woocommerce_init', function () {
-						if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
-							FeaturesUtil::declare_compatibility( 'custom_order_tables', WOOFC_FILE );
-						}
-					} );
 				}
 
 				public static function get_settings() {
@@ -245,6 +238,10 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function admin_enqueue_scripts( $hook ) {
+					if ( apply_filters( 'woofc_ignore_backend_scripts', false, $hook ) ) {
+						return null;
+					}
+
 					wp_enqueue_style( 'woofc-backend', WOOFC_URI . 'assets/css/backend.css', [], WOOFC_VERSION );
 
 					if ( strpos( $hook, 'woofc' ) ) {
@@ -1184,11 +1181,17 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					}
 
 					if ( in_array( 'compare', $suggested ) && class_exists( 'WPCleverWoosc' ) ) {
-						$cookie = 'woosc_products_' . md5( 'woosc' . get_current_user_id() );
-
-						if ( ! empty( $_COOKIE[ $cookie ] ) ) {
-							$compare_products   = explode( ',', sanitize_text_field( $_COOKIE[ $cookie ] ) );
+						if ( method_exists( 'WPCleverWoosc', 'get_products' ) ) {
+							// from woosc 6.1.4
+							$compare_products   = WPCleverWoosc::get_products();
 							$suggested_products = array_merge( $suggested_products, $compare_products );
+						} else {
+							$cookie = 'woosc_products_' . md5( 'woosc' . get_current_user_id() );
+
+							if ( ! empty( $_COOKIE[ $cookie ] ) ) {
+								$compare_products   = explode( ',', sanitize_text_field( $_COOKIE[ $cookie ] ) );
+								$suggested_products = array_merge( $suggested_products, $compare_products );
+							}
 						}
 					}
 
@@ -1443,7 +1446,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$suggested_products = array_slice( $suggested_products, 0, $suggested_limit );
 							}
 
-							$suggested_products = apply_filters( 'woofc_suggested_products', $suggested_products );
+							$suggested_products = apply_filters( 'woofc_suggested_products', $suggested_products, $cart_products );
 
 							if ( ! empty( $suggested_products ) ) {
 								do_action( 'woofc_above_suggested', $suggested_products );
