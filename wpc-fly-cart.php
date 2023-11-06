@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.5.9
+Version: 5.6.0
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 8.2
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.5.9' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.0' );
 ! defined( 'WOOFC_LITE' ) && define( 'WOOFC_LITE', __FILE__ );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
@@ -29,6 +29,26 @@ defined( 'ABSPATH' ) || exit;
 include 'includes/dashboard/wpc-dashboard.php';
 include 'includes/kit/wpc-kit.php';
 include 'includes/hpos.php';
+
+if ( ! class_exists( 'Walker_PageDropdown_Multiple' ) ) {
+	class Walker_PageDropdown_Multiple extends Walker_PageDropdown {
+		function start_el( &$output, $data_object, $depth = 0, $args = [], $current_object_id = 0 ) {
+			$page = $data_object;
+			$pad  = str_repeat( isset( $args['pad'] ) ? $args['pad'] : '--', $depth );
+
+			$output .= "\t<option class=\"level-$depth\" value=\"$page->ID\"";
+
+			if ( in_array( $page->ID, (array) $args['selected'] ) ) {
+				$output .= ' selected="selected"';
+			}
+
+			$output .= '>';
+			$title  = apply_filters( 'list_pages', $page->post_title, $page );
+			$output .= $pad . ' ' . esc_html( $title );
+			$output .= "</option>\n";
+		}
+	}
+}
 
 if ( ! function_exists( 'woofc_init' ) ) {
 	add_action( 'plugins_loaded', 'woofc_init', 11 );
@@ -120,9 +140,23 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function enqueue_scripts() {
-					// disable on some pages
 					if ( apply_filters( 'woofc_disable', false ) ) {
-						return;
+						// disable on some pages
+						return null;
+					}
+
+					global $wp_query;
+					$current_page = $wp_query->get_queried_object();
+					$hide_pages   = self::get_setting( 'hide_pages', [] );
+
+					if ( isset( self::$settings['hide_cart_checkout'] ) && ( self::$settings['hide_cart_checkout'] === 'yes' ) ) {
+						$hide_pages[] = wc_get_page_id( 'cart' );
+						$hide_pages[] = wc_get_page_id( 'checkout' );
+					}
+
+					if ( ! empty( $hide_pages ) && in_array( $current_page->ID, $hide_pages ) ) {
+						// hide on selected pages
+						return null;
 					}
 
 					// hint css
@@ -230,7 +264,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							] ) ) ),
 							'is_cart'               => is_cart(),
 							'is_checkout'           => is_checkout(),
-							'cart_url'              => ( ( self::get_setting( 'hide_cart_checkout', 'no' ) === 'yes' ) && ( is_cart() || is_checkout() ) ) ? wc_get_cart_url() : '',
+							'cart_url'              => ( ! empty( $hide_pages ) && in_array( $current_page->ID, $hide_pages ) ) ? wc_get_cart_url() : '',
 							'hide_count_empty'      => self::get_setting( 'count_hide_empty', 'no' ),
 							'wc_checkout_js'        => defined( 'WC_PLUGIN_FILE' ) ? plugins_url( 'assets/js/frontend/checkout.js', WC_PLUGIN_FILE ) : '',
 						] )
@@ -380,7 +414,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 								$confirm_remove          = self::get_setting( 'confirm_remove', 'no' );
 								$undo_remove             = self::get_setting( 'undo_remove', 'yes' );
 								$reload                  = self::get_setting( 'reload', 'no' );
-								$hide_cart_checkout      = self::get_setting( 'hide_cart_checkout', 'no' );
+								$hide_pages              = self::get_setting( 'hide_pages', [] );
 								$count                   = self::get_setting( 'count', 'yes' );
 								$count_position          = self::get_setting( 'count_position', 'bottom-left' );
 								$count_hide_empty        = self::get_setting( 'count_hide_empty', 'no' );
@@ -824,13 +858,23 @@ if ( ! function_exists( 'woofc_init' ) ) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <th><?php esc_html_e( 'Hide on Cart & Checkout', 'woo-fly-cart' ); ?></th>
+                                            <th><?php esc_html_e( 'Hide on pages', 'woo-fly-cart' ); ?></th>
                                             <td>
-                                                <select name="woofc_settings[hide_cart_checkout]">
-                                                    <option value="yes" <?php selected( $hide_cart_checkout, 'yes' ); ?>><?php esc_html_e( 'Yes', 'woo-fly-cart' ); ?></option>
-                                                    <option value="no" <?php selected( $hide_cart_checkout, 'no' ); ?>><?php esc_html_e( 'No', 'woo-fly-cart' ); ?></option>
-                                                </select>
-                                                <span class="description"><?php esc_html_e( 'Hide the fly cart on the Cart and Checkout page.', 'woo-fly-cart' ); ?></span>
+												<?php
+												if ( isset( self::$settings['hide_cart_checkout'] ) && ( self::$settings['hide_cart_checkout'] === 'yes' ) ) {
+													$hide_pages[] = wc_get_page_id( 'cart' );
+													$hide_pages[] = wc_get_page_id( 'checkout' );
+												}
+
+												$args = [
+													'echo'     => 0,
+													'name'     => 'woofc_settings[hide_pages][]',
+													'walker'   => new Walker_PageDropdown_Multiple(),
+													'selected' => $hide_pages
+												];
+												echo str_replace( '<select', '<select multiple="multiple"', wp_dropdown_pages( $args ) );
+												?>
+                                                <p class="description"><?php esc_html_e( 'Hide the fly cart on these pages.', 'woo-fly-cart' ); ?></p>
                                             </td>
                                         </tr>
                                         <tr class="heading">
@@ -1523,10 +1567,6 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					$icon        = self::get_setting( 'count_icon', 'woofc-icon-cart7' );
 					$count_class = 'woofc-count woofc-count-' . self::get_setting( 'count_position', 'bottom-left' );
 
-					if ( ( self::get_setting( 'hide_cart_checkout', 'no' ) === 'yes' ) ) {
-						$count_class .= ' woofc-count-hide-cart-checkout';
-					}
-
 					if ( ( self::get_setting( 'count_hide_empty', 'no' ) === 'yes' ) && ( $count <= 0 ) ) {
 						$count_class .= ' woofc-count-hide-empty';
 					}
@@ -1594,11 +1634,22 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 				function footer() {
 					if ( apply_filters( 'woofc_disable', false ) ) {
-						return;
+						// disable on some pages
+						return null;
 					}
 
-					if ( ( self::get_setting( 'hide_cart_checkout', 'no' ) === 'yes' ) && ( is_cart() || is_checkout() ) ) {
-						return;
+					global $wp_query;
+					$current_page = $wp_query->get_queried_object();
+					$hide_pages   = self::get_setting( 'hide_pages', [] );
+
+					if ( isset( self::$settings['hide_cart_checkout'] ) && ( self::$settings['hide_cart_checkout'] === 'yes' ) ) {
+						$hide_pages[] = wc_get_page_id( 'cart' );
+						$hide_pages[] = wc_get_page_id( 'checkout' );
+					}
+
+					if ( ! empty( $hide_pages ) && in_array( $current_page->ID, $hide_pages ) ) {
+						// hide on selected pages
+						return null;
 					}
 
 					// use 'woofc-position-' instead of 'woofc-effect-' from 5.3
