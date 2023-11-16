@@ -3,20 +3,20 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.6.0
+Version: 5.6.1
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
 Domain Path: /languages/
 Requires at least: 4.0
-Tested up to: 6.3
+Tested up to: 6.4
 WC requires at least: 3.0
 WC tested up to: 8.2
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.0' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.1' );
 ! defined( 'WOOFC_LITE' ) && define( 'WOOFC_LITE', __FILE__ );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
@@ -1137,7 +1137,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function ajax_update_qty() {
-					check_ajax_referer( 'woofc-security', 'nonce' );
+					if ( ! apply_filters( 'woofc_disable_security_check', false, 'update_qty' ) ) {
+						check_ajax_referer( 'woofc-security', 'nonce' );
+					}
 
 					if ( isset( $_POST['cart_item_key'], $_POST['cart_item_qty'] ) && ! empty( $_POST['cart_item_key'] ) ) {
 						if ( WC()->cart->get_cart_item( sanitize_text_field( $_POST['cart_item_key'] ) ) ) {
@@ -1155,7 +1157,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function ajax_remove_item() {
-					check_ajax_referer( 'woofc-security', 'nonce' );
+					if ( ! apply_filters( 'woofc_disable_security_check', false, 'remove_item' ) ) {
+						check_ajax_referer( 'woofc-security', 'nonce' );
+					}
 
 					if ( isset( $_POST['cart_item_key'] ) ) {
 						WC()->cart->remove_cart_item( sanitize_text_field( $_POST['cart_item_key'] ) );
@@ -1166,7 +1170,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function ajax_undo_remove() {
-					check_ajax_referer( 'woofc-security', 'nonce' );
+					if ( ! apply_filters( 'woofc_disable_security_check', false, 'undo_remove' ) ) {
+						check_ajax_referer( 'woofc-security', 'nonce' );
+					}
 
 					if ( isset( $_POST['item_key'] ) ) {
 						if ( WC()->cart->restore_cart_item( sanitize_text_field( $_POST['item_key'] ) ) ) {
@@ -1180,7 +1186,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function ajax_empty_cart() {
-					check_ajax_referer( 'woofc-security', 'nonce' );
+					if ( ! apply_filters( 'woofc_disable_security_check', false, 'empty_cart' ) ) {
+						check_ajax_referer( 'woofc-security', 'nonce' );
+					}
 
 					WC()->cart->empty_cart();
 					WC_AJAX::get_refreshed_fragments();
