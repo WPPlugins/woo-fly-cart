@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.6.1
+Version: 5.6.2
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -16,7 +16,7 @@ WC tested up to: 8.2
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.1' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.2' );
 ! defined( 'WOOFC_LITE' ) && define( 'WOOFC_LITE', __FILE__ );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
@@ -140,22 +140,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function enqueue_scripts() {
-					if ( apply_filters( 'woofc_disable', false ) ) {
-						// disable on some pages
-						return null;
-					}
-
-					global $wp_query;
-					$current_page = $wp_query->get_queried_object();
-					$hide_pages   = self::get_setting( 'hide_pages', [] );
-
-					if ( isset( self::$settings['hide_cart_checkout'] ) && ( self::$settings['hide_cart_checkout'] === 'yes' ) ) {
-						$hide_pages[] = wc_get_page_id( 'cart' );
-						$hide_pages[] = wc_get_page_id( 'checkout' );
-					}
-
-					if ( ! empty( $hide_pages ) && in_array( $current_page->ID, $hide_pages ) ) {
-						// hide on selected pages
+					if ( self::disable() ) {
 						return null;
 					}
 
@@ -264,7 +249,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							] ) ) ),
 							'is_cart'               => is_cart(),
 							'is_checkout'           => is_checkout(),
-							'cart_url'              => ( ! empty( $hide_pages ) && in_array( $current_page->ID, $hide_pages ) ) ? wc_get_cart_url() : '',
+							'cart_url'              => wc_get_cart_url(),
 							'hide_count_empty'      => self::get_setting( 'count_hide_empty', 'no' ),
 							'wc_checkout_js'        => defined( 'WC_PLUGIN_FILE' ) ? plugins_url( 'assets/js/frontend/checkout.js', WC_PLUGIN_FILE ) : '',
 						] )
@@ -1641,22 +1626,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 				}
 
 				function footer() {
-					if ( apply_filters( 'woofc_disable', false ) ) {
-						// disable on some pages
-						return null;
-					}
-
-					global $wp_query;
-					$current_page = $wp_query->get_queried_object();
-					$hide_pages   = self::get_setting( 'hide_pages', [] );
-
-					if ( isset( self::$settings['hide_cart_checkout'] ) && ( self::$settings['hide_cart_checkout'] === 'yes' ) ) {
-						$hide_pages[] = wc_get_page_id( 'cart' );
-						$hide_pages[] = wc_get_page_id( 'checkout' );
-					}
-
-					if ( ! empty( $hide_pages ) && in_array( $current_page->ID, $hide_pages ) ) {
-						// hide on selected pages
+					if ( self::disable() ) {
 						return null;
 					}
 
@@ -1675,6 +1645,27 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					if ( self::get_setting( 'overlay_layer', 'yes' ) === 'yes' ) {
 						echo '<div class="woofc-overlay"></div>';
 					}
+				}
+
+				function disable() {
+					global $wp_query;
+					$disable = false;
+
+					if ( $current_page = $wp_query->get_queried_object_id() ) {
+						$hide_pages = self::get_setting( 'hide_pages', [] );
+
+						if ( isset( self::$settings['hide_cart_checkout'] ) && ( self::$settings['hide_cart_checkout'] === 'yes' ) ) {
+							$hide_pages[] = wc_get_page_id( 'cart' );
+							$hide_pages[] = wc_get_page_id( 'checkout' );
+						}
+
+						if ( ! empty( $hide_pages ) && in_array( $current_page, $hide_pages ) ) {
+							// hide on selected pages
+							$disable = true;
+						}
+					}
+
+					return apply_filters( 'woofc_disable', $disable );
 				}
 
 				function cart_fragment( $fragments ) {
