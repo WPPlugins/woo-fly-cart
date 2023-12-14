@@ -3,7 +3,7 @@
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.6.2
+Version: 5.6.3
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
@@ -11,12 +11,12 @@ Domain Path: /languages/
 Requires at least: 4.0
 Tested up to: 6.4
 WC requires at least: 3.0
-WC tested up to: 8.2
+WC tested up to: 8.3
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.2' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.3' );
 ! defined( 'WOOFC_LITE' ) && define( 'WOOFC_LITE', __FILE__ );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
@@ -249,7 +249,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 							] ) ) ),
 							'is_cart'               => is_cart(),
 							'is_checkout'           => is_checkout(),
-							'cart_url'              => wc_get_cart_url(),
+							'cart_url'              => self::disable() ? wc_get_cart_url() : '',
 							'hide_count_empty'      => self::get_setting( 'count_hide_empty', 'no' ),
 							'wc_checkout_js'        => defined( 'WC_PLUGIN_FILE' ) ? plugins_url( 'assets/js/frontend/checkout.js', WC_PLUGIN_FILE ) : '',
 						] )
