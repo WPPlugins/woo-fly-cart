@@ -2,21 +2,22 @@
 /*
 Plugin Name: WPC Fly Cart for WooCommerce
 Plugin URI: https://wpclever.net/
-Description: WooCommerce interaction mini cart with many styles and effects.
-Version: 5.6.5
+Description: WPC Fly Cart is an interactive mini cart for WooCommerce. It allows users to update product quantities or remove products without reloading the page.
+Version: 5.6.6
 Author: WPClever
 Author URI: https://wpclever.net
 Text Domain: woo-fly-cart
 Domain Path: /languages/
+Requires Plugins: woocommerce
 Requires at least: 4.0
 Tested up to: 6.4
 WC requires at least: 3.0
-WC tested up to: 8.5
+WC tested up to: 8.6
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.5' );
+! defined( 'WOOFC_VERSION' ) && define( 'WOOFC_VERSION', '5.6.6' );
 ! defined( 'WOOFC_LITE' ) && define( 'WOOFC_LITE', __FILE__ );
 ! defined( 'WOOFC_FILE' ) && define( 'WOOFC_FILE', __FILE__ );
 ! defined( 'WOOFC_URI' ) && define( 'WOOFC_URI', plugin_dir_url( __FILE__ ) );
@@ -333,7 +334,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
                         <h1 class="wpclever_settings_page_title"><?php echo esc_html__( 'WPC Fly Cart', 'woo-fly-cart' ) . ' ' . WOOFC_VERSION . ' ' . ( defined( 'WOOFC_PREMIUM' ) ? '<span class="premium" style="display: none">' . esc_html__( 'Premium', 'woo-fly-cart' ) . '</span>' : '' ); ?></h1>
                         <div class="wpclever_settings_page_desc about-text">
                             <p>
-								<?php printf( esc_html__( 'Thank you for using our plugin! If you are satisfied, please reward it a full five-star %s rating.', 'woo-fly-cart' ), '<span style="color:#ffb900">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' ); ?>
+								<?php printf( /* translators: %s is the stars */ esc_html__( 'Thank you for using our plugin! If you are satisfied, please reward it a full five-star %s rating.', 'woo-fly-cart' ), '<span style="color:#ffb900">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' ); ?>
                                 <br/>
                                 <a href="<?php echo esc_url( WOOFC_REVIEWS ); ?>" target="_blank"><?php esc_html_e( 'Reviews', 'woo-fly-cart' ); ?></a> |
                                 <a href="<?php echo esc_url( WOOFC_CHANGELOG ); ?>" target="_blank"><?php esc_html_e( 'Changelog', 'woo-fly-cart' ); ?></a> |
@@ -1123,7 +1124,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 				function ajax_update_qty() {
 					if ( ! apply_filters( 'woofc_disable_security_check', false, 'update_qty' ) ) {
-						check_ajax_referer( 'woofc-security', 'nonce' );
+						if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'woofc-security' ) ) {
+							die( 'Permissions check failed!' );
+						}
 					}
 
 					if ( isset( $_POST['cart_item_key'], $_POST['cart_item_qty'] ) && ! empty( $_POST['cart_item_key'] ) ) {
@@ -1143,7 +1146,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 				function ajax_remove_item() {
 					if ( ! apply_filters( 'woofc_disable_security_check', false, 'remove_item' ) ) {
-						check_ajax_referer( 'woofc-security', 'nonce' );
+						if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'woofc-security' ) ) {
+							die( 'Permissions check failed!' );
+						}
 					}
 
 					if ( isset( $_POST['cart_item_key'] ) ) {
@@ -1156,7 +1161,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 				function ajax_undo_remove() {
 					if ( ! apply_filters( 'woofc_disable_security_check', false, 'undo_remove' ) ) {
-						check_ajax_referer( 'woofc-security', 'nonce' );
+						if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'woofc-security' ) ) {
+							die( 'Permissions check failed!' );
+						}
 					}
 
 					if ( isset( $_POST['item_key'] ) ) {
@@ -1172,7 +1179,9 @@ if ( ! function_exists( 'woofc_init' ) ) {
 
 				function ajax_empty_cart() {
 					if ( ! apply_filters( 'woofc_disable_security_check', false, 'empty_cart' ) ) {
-						check_ajax_referer( 'woofc-security', 'nonce' );
+						if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), 'woofc-security' ) ) {
+							die( 'Permissions check failed!' );
+						}
 					}
 
 					WC()->cart->empty_cart();
@@ -1238,7 +1247,7 @@ if ( ! function_exists( 'woofc_init' ) ) {
 					global $product;
 					$global_product = $product;
 
-					echo '<div class="woofc-inner woofc-cart-area">';
+					echo '<div class="woofc-inner woofc-cart-area" data-nonce="' . esc_attr( wp_create_nonce( 'woofc-security' ) ) . '">';
 
 					do_action( 'woofc_above_area' );
 					echo apply_filters( 'woofc_above_area_content', '' );

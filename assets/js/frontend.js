@@ -188,7 +188,7 @@
 
   $(document).on('click touch', '.woofc-empty-cart', function() {
     var data = {
-      action: 'woofc_empty_cart', nonce: woofc_vars.nonce,
+      action: 'woofc_empty_cart', nonce: woofc_nonce(),
     };
 
     if (woofc_vars.confirm_empty === 'yes') {
@@ -257,9 +257,7 @@
 
     var undo_key = $('body').attr('woofc-undo-key');
     var data = {
-      action: 'woofc_undo_remove',
-      item_key: undo_key,
-      nonce: woofc_vars.nonce,
+      action: 'woofc_undo_remove', item_key: undo_key, nonce: woofc_nonce(),
     };
 
     $.post(woofc_vars.ajax_url, data, function(response) {
@@ -291,7 +289,7 @@ function woofc_update_qty(cart_item_key, cart_item_qty) {
     action: 'woofc_update_qty',
     cart_item_key: cart_item_key,
     cart_item_qty: cart_item_qty,
-    nonce: woofc_vars.nonce,
+    nonce: woofc_nonce(),
   };
 
   jQuery.post(woofc_vars.ajax_url, data, function(response) {
@@ -311,7 +309,7 @@ function woofc_remove_item($item) {
   var data = {
     action: 'woofc_remove_item',
     cart_item_key: cart_item_key,
-    nonce: woofc_vars.nonce,
+    nonce: woofc_nonce(),
   };
 
   jQuery.post(woofc_vars.ajax_url, data, function(response) {
@@ -490,6 +488,16 @@ function woofc_decimal_places(num) {
       (match[1] ? match[1].length : 0)
       // Adjust for scientific notation.
       - (match[2] ? +match[2] : 0));
+}
+
+function woofc_nonce() {
+  let nonce = jQuery('.woofc-cart-area').attr('data-nonce');
+
+  if (typeof nonce === 'undefined' || nonce === false || nonce === '') {
+    nonce = woofc_vars.nonce;
+  }
+
+  return nonce;
 }
 
 function woofc_float_remainder(val, step) {

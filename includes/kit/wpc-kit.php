@@ -63,7 +63,9 @@ if ( ! class_exists( 'WPCleverKit' ) ) {
 		}
 
 		function ajax_get_essential_kit() {
-			check_ajax_referer( 'wpc_kit', 'security' );
+			if ( ! isset( $_POST['security'] ) || ! wp_verify_nonce( sanitize_key( $_POST['security'] ), 'wpc_kit' ) ) {
+				die( 'Permissions check failed!' );
+			}
 
 			if ( false === ( $plugins_arr = get_transient( 'wpclever_plugins' ) ) ) {
 				$args    = (object) [
