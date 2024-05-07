@@ -3687,6 +3687,11 @@ body.rtl .woofc-area .woofc-area-top .woofc-close {
     right: auto;
 }
 
+body.rtl .woofc-checkout-area .woofc-area-top .woofc-back {
+    right: 20px;
+    left: auto;
+}
+
 body.rtl .woofc-menu-item .woofc-menu-item-inner:after {
     left: auto;
     right: 10px;
