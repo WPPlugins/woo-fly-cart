@@ -2,10 +2,8 @@
 Contributors: wpclever
 Donate link: https://wpclever.net
 Tags: woocommerce, wpc, fly cart, mini-cart, floating-cart
-Requires at least: 4.0
-Tested up to: 6.5
-Version: 5.6.7
-Stable tag: 5.6.7
+Tested up to: 7.1
+Stable tag: 6.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +11,7 @@ WPC Fly Cart is an interactive mini cart for WooCommerce. It allows users to upd
 
 == Description ==
 
-This strongly responsive **WPC Fly Cart for WooCommerce** plugin empowers your site with the superpower of adding products to the cart without leaving the current page or reloading the page manually. In addition, users are entitled to review their order, proceed to checkout or continue shopping - all actions are triggered in just one single screen. Meanwhile, it is possible for WPC Fly Cart to be added as an overlay on any page, be it the archive or product page.
+This is strongly responsive **WPC Fly Cart for WooCommerce** plugin empowers your site with the superpower of adding products to the cart without leaving the current page or reloading the page manually. In addition, users are entitled to review their order, proceed to checkout or continue shopping - all actions are triggered in just one single screen. Meanwhile, it is possible for WPC Fly Cart to be added as an overlay on any page, be it the archive or product page.
 
 = Live demo =
 
@@ -43,7 +41,7 @@ Visit our [live demo 01](https://demo.wpclever.net/woofc/?utm_source=content&utm
 - Enable/disable shipping cost and shipping calculation
 - Lifetime access to dedicated plugin updates & customization support
 
-In order to display the Fly Cart popup on single product pages without reloading the page, please install the [WPC AJAX Add to Cart](https://wordpress.org/plugins/wpc-ajax-add-to-cart/) plugin to assist with a nicer experience.
+To display the Fly Cart popup on single product pages without reloading the page, please install the [WPC AJAX Add to Cart](https://wordpress.org/plugins/wpc-ajax-add-to-cart/) plugin to assist with a nicer experience.
 
 = Need more features? =
 
@@ -59,16 +57,127 @@ Please try other plugins from us:
 - [WPC Sticky Add To Cart](https://wordpress.org/plugins/wpc-sticky-add-to-cart/ "WPC Sticky Add To Cart")
 - [WPC Smart Messages](https://wordpress.org/plugins/wpc-smart-messages/ "WPC Smart Messages")
 - [WPC Estimated Delivery Date](https://wordpress.org/plugins/wpc-estimated-delivery-date/ "WPC Estimated Delivery Date")
+- [WPC Smart Upsell Funnel](https://wordpress.org/plugins/wpc-smart-upsell-funnel/ "WPC Smart Upsell Funnel")
 
 == Installation ==
 
 1. Please make sure that you installed WooCommerce
 2. Go to Plugins in your dashboard and select "Add New"
-3. Search for "WPC Fly Cart", Install & Activate it
+3. Search for "WPC Fly Cart," Install & Activate it
 4. Go to WPClever > Fly Cart and customize as you want
-5. Now, whenever you add product into the cart, the mini cart will be shown
+5. Now, whenever you add a product into the cart, the mini cart will be shown
 
 == Changelog ==
+
+= 6.3.2 =
+* Fixed: Suggested products slider layout and spacing on mobile and RTL sites
+* Fixed: Suggested product Add to Cart button navigating to raw wc-ajax JSON response instead of updating via AJAX
+
+= 6.3.1 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 7.1 & Woo 11.2
+
+= 6.3.0 =
+* Updated: New interface for the settings page
+
+= 6.2.4 =
+* Fixed: Load incorrect cart/checkout form
+
+= 6.2.3 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 7.0 & Woo 10.9
+
+= 6.2.2 =
+* Fixed: Minor CSS/JS issues in the backend
+
+= 6.2.1 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 7.0 & Woo 10.8
+
+= 6.2.0 =
+* Fixed: Minor CSS/JS issues in the backend
+* Updated: Compatible with WP 6.9 & Woo 10.7
+
+= 6.1.1 =
+* Fixed: Missing GPL License
+
+= 6.1.0 =
+* Updated: Optimize the code for better performance
+
+= 6.0.1 =
+* Fixed: Minor CSS/JS issues in the backend
+* Updated: Compatible with WP 6.9 & Woo 10.6
+
+= 6.0.0 =
+* Added: Confetti effect each time a product is added to the shopping cart
+
+= 5.9.9 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.9 & Woo 10.3
+
+= 5.9.8 =
+* Fixed: Some "violation of the directory" issues
+
+= 5.9.7 =
+* Added: Import/export settings
+* Updated: Compatible with WP 6.8 & Woo 10.3
+
+= 5.9.6 =
+* Fixed: Minor CSS/JS issues in the backend
+* Updated: Compatible with WP 6.8 & Woo 10.2
+
+= 5.9.5 =
+* Updated: Optimized the code
+* Fixed: Minor CSS/JS issues in the backend
+
+= 5.9.4 =
+* Fixed: Minor CSS/JS issues in the backend
+
+= 5.9.3 =
+* Fixed: Minor CSS/JS issues in the backend
+* Updated: Compatible with WP 6.8 & Woo 9.9
+
+= 5.9.2 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.8 & Woo 9.8
+
+= 5.9.1 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.7 & Woo 9.6
+
+= 5.9.0 =
+* Updated: Compatible with WPC Smart Upsell Funnel
+
+= 5.8.3 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.7 & Woo 9.5
+
+= 5.8.2 =
+* Added: Filter hook 'woofc_empty_message'
+* Updated: Optimized the code
+
+= 5.8.1 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.6 & Woo 9.3
+
+= 5.8.0 =
+* Updated: Use WC_AJAX for frontend
+
+= 5.7.2 =
+* Added: Suggested products for empty cart
+
+= 5.7.1 =
+* Added: Rounded style
+
+= 5.7.0 =
+* Added: Shortcode [woofc_cart_link] to show the cart icon with count
+* Updated: Compatible with WP 6.5 & Woo 8.9
+
+= 5.6.9 =
+* Fixed: Remove button to compatible with other themes
+
+= 5.6.8 =
+* Updated: Compatible with WP 6.5 & Woo 8.8
 
 = 5.6.7 =
 * Fixed: Don't allow fill in a quantity larger than max purchase quantity
